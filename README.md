@@ -6,6 +6,8 @@ You have an RTX 3090 and want an AI model that codes on your own PC. This page t
 
 ![Speed and accuracy](images/speed-and-accuracy.png)
 
+⭐ **Did this save you a night of testing?** A star helps other RTX 3090 owners find it.
+
 ## The short answer
 
 | Your graphics card | Use this | Why |
@@ -20,7 +22,7 @@ Settings that go with it: thinking effort `xhigh`, power limit 280W, DFlash-2 dr
 
 ## What it can build
 
-These four screens were made by the model. For each one it saw two screenshots of a well-known site of the same kind and was asked for the same level of quality with new content. The first version of a screen took about 4 minutes. The dashboard and the shop were then improved by saying what looked wrong.
+These four screens were made by the model. For each one it saw two screenshots of a well-known site of the same kind and was asked for the same level of quality with new content. The first version of a screen took about 4 minutes. The dashboard and the shop were then improved by saying what looked wrong. The text on them is Korean because we asked for Korean.
 
 ![Four screens made by the model](images/made-by-muse.png)
 
@@ -108,6 +110,7 @@ The tasks, the automatic checks and all measurements are here, so you can compar
 | [tasks](tasks) | The tasks as the model got them |
 | [checkers](checkers) | Programs that run the result and count passed checks |
 | [results](results) | Every measurement, and power, temperature and memory every 5 seconds |
+| [results/summary.json](results/summary.json) | The main numbers in one file, for scripts and AI agents |
 | [tools/charts.py](tools/charts.py) | Draws all charts on this page from the results |
 
 How to run them: [docs/run-the-tests.md](docs/run-the-tests.md)
@@ -116,9 +119,27 @@ How to run them: [docs/run-the-tests.md](docs/run-the-tests.md)
 
 RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, 850W power supply, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
 
+## Common questions
+
+**What is the best local LLM setup for coding on an RTX 3090?** Of what we tested: Muse Glimmer 1.5 30B as Q5_K_M in turbo-win with 192K context. It passed 52 of 52 checks on the first try and wrote code at 138 tokens per second.
+
+**How many tokens per second does an RTX 3090 reach?** With this 30B model 29 without a draft model, 95 with DFlash-2 in llama.cpp and 138 with DFlash-2 in turbo-win, writing code at 280W.
+
+**Is Q4 enough?** It works, but Q5 was right on the first try more often and finished sooner: 27 against 46 minutes.
+
+**Does a compressed KV cache (`q8_0`) hurt?** We saw no clear loss: 49 of 52 checks against 51 of 52, and the same reading speed at twice the context.
+
+**How much context fits into 24GB?** With Q5 and `q8_0`: 192K comfortably, 256K with about 0.5GB to spare.
+
+**RTX 4090, 5090 or another card?** Use llama.cpp. We have no deep results for them. [Yours would help](CONTRIBUTING.md).
+
 ## Add your own result
 
 You have another card or found better settings? [Fill in the form](../../issues/new?template=share-your-result.yml), no Git needed. One speed number with your exact settings already helps. Details: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## ⭐ One click that helps
+
+These tests ran for a whole night so that yours do not have to. If the settings work for you, please leave a star. If they do not, [tell us](../../issues), that helps just as much.
 
 ## Thanks
 

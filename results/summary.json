@@ -1,0 +1,144 @@
+{
+  "about": "Summary of the measurements in this folder. One conversation at a time. Made by tools/summary.py",
+  "measured": "2026-12-26 to 2026-12-27",
+  "model": "Muse Glimmer 1.5 30B Uncensored (GGUF)",
+  "hardware": {
+    "gpu": "NVIDIA RTX 3090 24GB",
+    "power_limit_w": 280,
+    "cpu": "AMD Ryzen 7 5800X3D",
+    "ram_gb": 24,
+    "os": "Windows 11"
+  },
+  "recommended": {
+    "RTX 3090": {
+      "program": "glimmer-turbo-win 0.7.4",
+      "model_file": "Q5_K_M",
+      "context": 196608,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2 INT4-Q4_K",
+      "thinking_effort": "xhigh"
+    },
+    "any other card": {
+      "program": "llama.cpp",
+      "note": "not tested in depth here"
+    }
+  },
+  "configs": [
+    {
+      "id": "turbo-win-q5-192k",
+      "program": "glimmer-turbo-win 0.7.4",
+      "model_file": "Q5_K_M",
+      "context": 196608,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2",
+      "speed": {
+        "code_tok_s": 137.8,
+        "reasoning_tok_s": 166.4,
+        "write_after_85k_tok_s": 108.9,
+        "read_85k_tok_s": 1121.0,
+        "free_vram_mib_lowest": 321.0
+      },
+      "coding": {
+        "checks_first_try": 52,
+        "checks_total": 52,
+        "fix_rounds": 0,
+        "seconds_total": 1021
+      }
+    },
+    {
+      "id": "llamacpp-q5-192k",
+      "program": "llama.cpp build 13569",
+      "model_file": "Q5_K_M",
+      "context": 196608,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2",
+      "speed": {
+        "code_tok_s": 95.4,
+        "reasoning_tok_s": 113.5,
+        "write_after_85k_tok_s": 81.1,
+        "read_85k_tok_s": 1043.0,
+        "free_vram_mib_lowest": 2076.0
+      },
+      "coding": null
+    },
+    {
+      "id": "llamacpp-q5-256k",
+      "program": "llama.cpp build 13569",
+      "model_file": "Q5_K_M",
+      "context": 262144,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2",
+      "speed": {
+        "code_tok_s": 86.9,
+        "reasoning_tok_s": 116.6,
+        "write_after_85k_tok_s": 91.0,
+        "read_85k_tok_s": 1033.0,
+        "free_vram_mib_lowest": 473.0
+      },
+      "coding": {
+        "checks_first_try": 49,
+        "checks_total": 52,
+        "fix_rounds": 2,
+        "seconds_total": 1665
+      }
+    },
+    {
+      "id": "llamacpp-q5-128k",
+      "program": "llama.cpp build 13569",
+      "model_file": "Q5_K_M",
+      "context": 131072,
+      "kv_cache": "f16",
+      "draft": "DFlash-2",
+      "speed": {
+        "code_tok_s": 83.7,
+        "reasoning_tok_s": 117.9,
+        "write_after_85k_tok_s": 91.2,
+        "read_85k_tok_s": 993.0,
+        "free_vram_mib_lowest": 384.0
+      },
+      "coding": {
+        "checks_first_try": 51,
+        "checks_total": 52,
+        "fix_rounds": 1,
+        "seconds_total": 1637
+      }
+    },
+    {
+      "id": "llamacpp-q4-256k",
+      "program": "llama.cpp build 13569",
+      "model_file": "Q4_K_M",
+      "context": 262144,
+      "kv_cache": "f16",
+      "draft": "DFlash-2",
+      "speed": {
+        "code_tok_s": 97.8,
+        "reasoning_tok_s": 110.4,
+        "write_after_85k_tok_s": 92.1,
+        "read_85k_tok_s": 1018.0,
+        "free_vram_mib_lowest": 1896.0
+      },
+      "coding": {
+        "checks_first_try": 39,
+        "checks_total": 52,
+        "fix_rounds": 4,
+        "seconds_total": 2790
+      }
+    },
+    {
+      "id": "llamacpp-q5-256k-no-draft",
+      "program": "llama.cpp build 13569",
+      "model_file": "Q5_K_M",
+      "context": 262144,
+      "kv_cache": "f16",
+      "draft": null,
+      "speed": {
+        "code_tok_s": 28.9,
+        "reasoning_tok_s": 28.5,
+        "write_after_85k_tok_s": 27.7,
+        "read_85k_tok_s": 977.0,
+        "free_vram_mib_lowest": 989.0
+      },
+      "coding": null
+    }
+  ]
+}

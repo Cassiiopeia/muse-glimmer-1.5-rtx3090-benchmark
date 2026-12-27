@@ -6,9 +6,10 @@ Windows, RTX 3090, Muse Glimmer 1.5 30B Uncensored. Replace `C:\muse` with your 
 
 | File | Size | Where |
 |---|---:|---|
-| Model, `Muse-Glimmer-1.5-30B-Uncensored-Q5_K_M.gguf` | about 19GB | [AtomicChat on Hugging Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) |
+| Model, `Muse-Glimmer-1.5-30B-Uncensored-Q5_K_M.gguf` | 20GB | [AtomicChat on Hugging Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) |
 | Draft model for turbo-win, `dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | 1.9GB | [Meta on Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) |
-| Picture reader, optional, `mmproj-Muse-Glimmer-1.5-30B-INT4.gguf` | 1.7GB | same page |
+| Draft model for llama.cpp, `dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf` | 1.6GB | [AtomicChat on Hugging Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) |
+| Picture reader, optional, `mmproj-Muse-Glimmer-1.5-30B-INT4.gguf` | 1.7GB | [Meta on Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) |
 
 The picture reader of the Uncensored model is the same file as the one of the normal model, so the small INT4 version fits both.
 
@@ -38,7 +39,7 @@ To let it read pictures add `--mmproj C:\muse\mmproj-Muse-Glimmer-1.5-30B-INT4.g
 
 | Setting | Result |
 |---|---|
-| Another DFlash-2 file (Q4_0) as draft model | Stops while loading. Use the file from Meta above |
+| The llama.cpp draft file (Q4_0) in turbo-win | Stops while loading. Each program needs its own draft file |
 | Conversation memory `f16` | Stops at the first request |
 | Q4 model with memory `q4_1` | Very fast, but 1 of 2 reasoning answers was wrong and one text came back empty |
 

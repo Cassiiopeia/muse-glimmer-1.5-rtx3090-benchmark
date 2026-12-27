@@ -6,6 +6,8 @@ RTX 3090이 있고 내 PC에서 코딩하는 AI를 돌려보고 싶다면, 어�
 
 ![속도와 정확도](images/speed-and-accuracy.ko.png)
 
+⭐ **밤새 시험할 시간을 아꼈다면** 별 하나 눌러주세요. 다른 3090 사용자가 찾는 데 도움이 됩니다.
+
 ## 결론부터
 
 | 내 그래픽카드 | 이걸 쓰세요 | 이유 |
@@ -108,6 +110,7 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 | [tasks](tasks) | 모델에게 준 문제 그대로 |
 | [checkers](checkers) | 결과를 실행해 통과한 수를 세는 프로그램 |
 | [results](results) | 모든 측정값, 5초마다 잰 전력·온도·메모리 |
+| [results/summary.json](results/summary.json) | 주요 숫자를 모은 파일. 프로그램이나 AI 에이전트가 읽기 좋음 |
 | [tools/charts.py](tools/charts.py) | 측정값으로 이 글의 그래프를 다시 그림 |
 
 방법: [docs/run-the-tests.md](docs/run-the-tests.md) (영어)
@@ -119,6 +122,10 @@ RTX 3090 24GB 280W, Ryzen 7 5800X3D, 램 24GB, 파워 850W, Windows 11. 전체 �
 ## 내 결과도 올려주세요
 
 다른 그래픽카드를 쓰거나 더 좋은 설정을 찾으셨다면 [양식](../../issues/new?template=share-your-result.yml)에 적어주세요. Git을 몰라도 되고 한국어도 좋습니다. 설정과 속도 하나만 있어도 큰 도움이 됩니다. 자세한 방법: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## ⭐ 한 번의 클릭으로 돕기
+
+여러분이 밤새지 않아도 되도록 저희가 밤새 돌렸습니다. 설정이 잘 맞으면 별 하나 부탁드립니다. 안 맞으면 [알려주세요](../../issues). 그것도 똑같이 큰 도움이 됩니다.
 
 ## 고마운 분들
 
