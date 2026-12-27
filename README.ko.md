@@ -12,11 +12,11 @@ RTX 3090이 있고 내 PC에서 코딩하는 AI를 돌려보고 싶다면, 어�
 |---|---|---|
 | **RTX 3090 24GB** | **turbo-win + Q5 + 컨텍스트 192K** | 시험한 것 중 가장 빠르고 정확함 |
 | RTX 3090, 많이 쓰는 검증된 프로그램을 원할 때 | llama.cpp + Q5 + 192K나 256K | 약 3분의 1 느리지만 쓰는 사람이 훨씬 많음 |
-| **다른 그래픽카드** | **llama.cpp** | turbo-win은 3090용이고, 다른 카드는 시험하지 않았음 |
+| **다른 그래픽카드** | **llama.cpp** | turbo-win은 3090용이고, 깊게 시험한 카드도 3090뿐임 |
 
 함께 쓰는 설정은 생각 강도 `xhigh`, 전력 제한 280W, DFlash-2 초안 모델, 대화 기억(KV) `q8_0` 압축입니다.
 
-> 저희가 가진 카드는 3090 한 장뿐이라 여기 숫자는 모두 3090 기준입니다. 다른 카드는 이 글의 본보기가 된 [lifeidle의 Muse Glimmer 1.5 벤치마크](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)를 보세요.
+> **여기 숫자는 모두 RTX 3090으로 쟀습니다.** RTX 4080도 써봤지만 숫자를 공개할 만큼 깊게 시험하지는 않았습니다. 다른 카드는 이 글의 본보기가 된 [lifeidle의 Muse Glimmer 1.5 벤치마크](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks)를 보세요.
 
 ## 이런 걸 만들 수 있습니다
 

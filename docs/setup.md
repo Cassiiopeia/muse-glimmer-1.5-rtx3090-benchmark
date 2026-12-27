@@ -56,7 +56,7 @@ llama-server.exe -m C:\muse\Muse-Glimmer-1.5-30B-Uncensored-Q5_K_M.gguf
 ```
 
 - 24GB: Q5 with 192K. For 256K use `-c 262144`; only about 0.5GB stays free.
-- Less than 24GB: we could not test it. Start with a smaller file and a smaller context, and watch the free graphics memory. When it is full, reading gets several times slower.
+- Less than 24GB: we have no numbers to share yet. Start with a smaller file and a smaller context, and watch the free graphics memory. When it is full, reading gets several times slower.
 - Pictures: `--mmproj` with the picture reader. On the CPU (`--no-mmproj-offload`) a desktop screenshot took about a minute, on the card 11 seconds.
 
 ## 3. Power

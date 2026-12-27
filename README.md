@@ -12,11 +12,11 @@ You have an RTX 3090 and want an AI model that codes on your own PC. This page t
 |---|---|---|
 | **RTX 3090 24GB** | **turbo-win + Q5 + 192K context** | Fastest and most accurate in our tests |
 | RTX 3090, but you want the common, well-tested program | llama.cpp + Q5 + 192K or 256K context | About a third slower, used by many more people |
-| **Any other card** | **llama.cpp** | turbo-win is built for the RTX 3090. We tested nothing else |
+| **Any other card** | **llama.cpp** | turbo-win is built for the RTX 3090, and we tested only that card in depth |
 
 Settings that go with it: thinking effort `xhigh`, power limit 280W, DFlash-2 draft model, conversation memory (KV cache) compressed to `q8_0`.
 
-> We own one RTX 3090, so every number here is for that card. For other cards see the [Muse Glimmer 1.5 benchmark matrix by lifeidle](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks), which inspired this page.
+> **Every number here is from the RTX 3090.** We also tried an RTX 4080, but not deeply enough to publish numbers. For other cards see the [Muse Glimmer 1.5 benchmark matrix by lifeidle](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks), which inspired this page.
 
 ## What it can build
 
