@@ -35,6 +35,8 @@ Environment: `SPEC_TREE_N=32`, `LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"reasoning_effor
 
 To let it read pictures add `--mmproj C:\muse\mmproj-Muse-Glimmer-1.5-30B-INT4.gguf --mmproj-vram-swap --image-max-tokens 4096`. A phone-sized screenshot took about 7 seconds, a desktop-sized one about 45 seconds, because little graphics memory is left.
 
+If you use the PC while it runs, start with `-c 131072` and `--image-max-tokens 1024`. In one long session, 192K with 4096-token pictures overflowed the graphics memory and slowed everything down. Small text in full-screen captures may be read less well at 1024; that is not measured yet.
+
 **What did not work for us**
 
 | Setting | Result |

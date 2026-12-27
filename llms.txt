@@ -1,6 +1,6 @@
 # Muse Glimmer 1.5 on one RTX 3090
 
-> Measured settings for running Muse Glimmer 1.5 30B (GGUF) for coding on a single RTX 3090 24GB under Windows. Best result: glimmer-turbo-win 0.7.4, Q5_K_M, 192K context, KV cache q8_0, DFlash-2 draft model, thinking effort xhigh, 280W. It wrote code at 138 tok/s and passed 52 of 52 checks on the first try. For any card other than the RTX 3090 use llama.cpp; only the RTX 3090 was tested in depth.
+> Measured settings for running Muse Glimmer 1.5 30B (GGUF) for coding on a single RTX 3090 24GB under Windows. Best result: glimmer-turbo-win 0.7.4, Q5_K_M, 192K context, KV cache q8_0, DFlash-2 draft model, thinking effort xhigh, 280W. It wrote code at 138 tok/s and passed 52 of 52 checks on the first try. For any card other than the RTX 3090 use llama.cpp; only the RTX 3090 was tested in depth. In daily use next to a normal Windows desktop, 128K context with --image-max-tokens 1024 was safer than 192K (one long session, not a full test).
 
 Measured on 2026-12-26 and 2026-12-27, one conversation at a time, one to four runs per task. Small differences can be luck.
 

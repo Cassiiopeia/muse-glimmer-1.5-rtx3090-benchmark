@@ -20,6 +20,8 @@ You have an RTX 3090 and want an AI model that codes on your own PC. This page t
 
 Settings that go with it: thinking effort `xhigh`, power limit 280W, DFlash-2 draft model, conversation memory (KV cache) compressed to `q8_0`.
 
+> **Update from daily use:** in one long real session with pictures, turbo-win at 192K ran out of graphics memory next to a normal Windows desktop. Reading fell to about 260 tok/s and it could stall on a screenshot. With **128K context and `--image-max-tokens 1024`** it stayed fast. Start there if you use the PC while it runs. This is one session, not a full test yet.
+
 > **Every number here is from the RTX 3090.** We also tried an RTX 4080, but not deeply enough to publish numbers. For other cards see the [Muse Glimmer 1.5 benchmark matrix by lifeidle](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks), which inspired this page.
 
 ## What it can build
@@ -155,7 +157,7 @@ RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, 850W power supply, Windows 11.
 
 **Does a compressed KV cache (`q8_0`) hurt?** We saw no clear loss: 49 of 52 checks against 51 of 52, and the same reading speed at twice the context.
 
-**How much context fits into 24GB?** With Q5 and `q8_0`: 192K comfortably, 256K with about 0.5GB to spare.
+**How much context fits into 24GB?** With Q5 and `q8_0`: 192K if little else uses the card, 256K with about 0.5GB to spare. In turbo-win, 128K is safer while you use the PC.
 
 **RTX 4090, 5090 or another card?** Use llama.cpp. We have no deep results for them. [Yours would help](CONTRIBUTING.md).
 
