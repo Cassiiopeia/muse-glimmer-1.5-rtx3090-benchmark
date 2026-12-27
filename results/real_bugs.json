@@ -1,0 +1,391 @@
+{
+ "about": "Eleven real bugs from an open source project, checked by hidden tests. One retry with the test output. Tool: Pi. 250W, 128K, no draft model, Uncensored Q5_K_M",
+ "marks": "first: solved on the first try, retry: solved after one retry, no: not solved",
+ "tasks": [
+  "image size mismatch",
+  "commit title clean-up",
+  "double counting in copies",
+  "slow web clicks",
+  "template replacement",
+  "document number reused",
+  "release note language",
+  "ignored path message",
+  "private certificate hint",
+  "web login exception",
+  "app review hold"
+ ],
+ "runs": {
+  "low": [
+   {
+    "result": "no",
+    "first_try_seconds": 67
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 26
+   },
+   {
+    "result": "retry",
+    "first_try_seconds": 121
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 85
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 98
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 136
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 57
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 46
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 77
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 100
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 169
+   }
+  ],
+  "xhigh": [
+   {
+    "result": "no",
+    "first_try_seconds": 146
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 42
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 445
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 195
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 216
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 428
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 155
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 108
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 145
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 214
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 464
+   }
+  ],
+  "high": [
+   {
+    "result": "no",
+    "first_try_seconds": 148
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 32
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 408
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 201
+   },
+   {
+    "result": "retry",
+    "first_try_seconds": 185
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 411
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 161
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 100
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 141
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 198
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 439
+   }
+  ],
+  "low, second time": [
+   {
+    "result": "no",
+    "first_try_seconds": 73
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 23
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 89
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 91
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 58
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 132
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 72
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 37
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 71
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 103
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 167
+   }
+  ],
+  "xhigh, second time": [
+   {
+    "result": "no",
+    "first_try_seconds": 130
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 44
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 332
+   },
+   {
+    "result": "retry",
+    "first_try_seconds": 156
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 162
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 382
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 197
+   },
+   {
+    "result": "retry",
+    "first_try_seconds": 166
+   },
+   {
+    "result": "first",
+    "first_try_seconds": 159
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 275
+   },
+   {
+    "result": "no",
+    "first_try_seconds": 325
+   }
+  ]
+ },
+ "summary": [
+  {
+   "effort": "low",
+   "first_try": 5,
+   "with_retry": 6,
+   "median_seconds": 85,
+   "median_tokens": 2017,
+   "watt": 247,
+   "peak_temp": 78,
+   "fan_avg": 70,
+   "fan_max": 95
+  },
+  {
+   "effort": "xhigh",
+   "first_try": 5,
+   "with_retry": 5,
+   "median_seconds": 195,
+   "median_tokens": 4793,
+   "watt": 248,
+   "peak_temp": 78,
+   "fan_avg": 73,
+   "fan_max": 95
+  },
+  {
+   "effort": "high",
+   "first_try": 4,
+   "with_retry": 5,
+   "median_seconds": 185,
+   "median_tokens": 4668,
+   "watt": 248,
+   "peak_temp": 79,
+   "fan_avg": 73,
+   "fan_max": 97
+  },
+  {
+   "effort": "low, second time",
+   "first_try": 6,
+   "with_retry": 6,
+   "median_seconds": 73,
+   "median_tokens": 1713,
+   "watt": 247,
+   "peak_temp": 78,
+   "fan_avg": 72,
+   "fan_max": 94
+  },
+  {
+   "effort": "xhigh, second time",
+   "first_try": 4,
+   "with_retry": 6,
+   "median_seconds": 166,
+   "median_tokens": 4143,
+   "watt": 248,
+   "peak_temp": 78,
+   "fan_avg": 73,
+   "fan_max": 95
+  }
+ ],
+ "earlier_original_model": {
+  "about": "Original (not Uncensored) model. RTX 4080 with a 3-bit file at low effort against RTX 3090 with Q5_K_L at xhigh, 280W, two workers. Many things differ, so not a comparison of the cards",
+  "rtx4080_first_try": "4/11, median 58 s",
+  "rtx3090_first_try": "6/11, median 214.7 s",
+  "rtx3090_with_retry": "8/11",
+  "tasks": [
+   {
+    "task": "commit title clean-up",
+    "rtx4080_iq3_low": "23/23",
+    "rtx3090_q5_xhigh": "23/23",
+    "seconds": 63.5,
+    "retry": null
+   },
+   {
+    "task": "template replacement",
+    "rtx4080_iq3_low": "15/15",
+    "rtx3090_q5_xhigh": "15/15",
+    "seconds": 181.6,
+    "retry": null
+   },
+   {
+    "task": "private certificate hint",
+    "rtx4080_iq3_low": "2/2",
+    "rtx3090_q5_xhigh": "2/2",
+    "seconds": 147.7,
+    "retry": null
+   },
+   {
+    "task": "slow web clicks",
+    "rtx4080_iq3_low": "0/1",
+    "rtx3090_q5_xhigh": "1/1",
+    "seconds": 217.0,
+    "retry": null
+   },
+   {
+    "task": "document number reused",
+    "rtx4080_iq3_low": "3/4",
+    "rtx3090_q5_xhigh": "4/4",
+    "seconds": 556.5,
+    "retry": null
+   },
+   {
+    "task": "web login exception",
+    "rtx4080_iq3_low": "did not run",
+    "rtx3090_q5_xhigh": "6/6",
+    "seconds": 282.3,
+    "retry": null
+   },
+   {
+    "task": "double counting in copies",
+    "rtx4080_iq3_low": "3/3",
+    "rtx3090_q5_xhigh": "0/3",
+    "seconds": 506.9,
+    "retry": "3/3"
+   },
+   {
+    "task": "ignored path message",
+    "rtx4080_iq3_low": "6/7",
+    "rtx3090_q5_xhigh": "6/7",
+    "seconds": 141.9,
+    "retry": "7/7"
+   },
+   {
+    "task": "release note language",
+    "rtx4080_iq3_low": "1/2",
+    "rtx3090_q5_xhigh": "1/2",
+    "seconds": 136.7,
+    "retry": "1/2"
+   },
+   {
+    "task": "image size mismatch",
+    "rtx4080_iq3_low": "1/2",
+    "rtx3090_q5_xhigh": "0/2",
+    "seconds": 214.7,
+    "retry": "0/2"
+   },
+   {
+    "task": "app review hold",
+    "rtx4080_iq3_low": "1/6",
+    "rtx3090_q5_xhigh": "1/6",
+    "seconds": 545.4,
+    "retry": "1/6"
+   }
+  ]
+ }
+}

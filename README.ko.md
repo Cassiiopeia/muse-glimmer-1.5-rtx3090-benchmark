@@ -8,6 +8,8 @@ RTX 3090이 있고 내 PC에서 코딩하는 AI를 돌려보고 싶다면, 어�
 
 ⭐ **밤새 시험할 시간을 아꼈다면** 별 하나 눌러주세요. 다른 3090 사용자가 찾는 데 도움이 됩니다.
 
+**[눌러서 보는 그래프 열기](https://cassiiopeia.github.io/muse-glimmer-1.5-rtx3090-benchmark/#ko)**: 속도, 정확도, 와트, 온도, 팬 소음, 컨텍스트 · **[모든 문제와 실행 기록](docs/benchmark-details.md)** (영어)
+
 ## 결론부터
 
 | 내 그래픽카드 | 이걸 쓰세요 | 이유 |
@@ -74,6 +76,17 @@ Q4가 놓친 13개 중 10개는 괄호 하나를 빠뜨려 프로그램이 아�
 
 강도를 올려도 쓰는 속도는 같고, 생각을 더 오래 할 뿐입니다. 추론 문제에서 `low`는 3번 다 틀렸고 `xhigh`는 3번 다 맞혀서 `xhigh`를 씁니다. 가벼운 질문은 `low`로도 충분합니다.
 
+## 와트, 온도, 소음
+
+| 원하는 것 | 와트와 팬 | 온도 | 쓰기 속도 (초안 모델 없음) |
+|---|---|---:|---:|
+| **속도** | **280W, 팬 자동** | 긴 글을 읽을 때 최고 86°C, 쓰는 동안 74°C 안팎 | 28 tok/s |
+| 중간 | 250W, 팬 자동 (약 74%) | 최고 74°C | 22~26 tok/s |
+| 조용하게 | 220W, 팬 70% | 61°C | 21 tok/s |
+| 가장 조용하게 | 200W, 팬 60% | 68°C | 16 tok/s |
+
+DFlash-2와 turbo-win을 쓰면 여기서 몇 배로 빨라집니다. 280W를 넘겨도 이득이 거의 없었습니다. 전체 표: [docs/power-and-hardware.md](docs/power-and-hardware.md) (영어)
+
 ## 유료 토큰 아끼기: 똑똑한 모델이 이끌고 Muse가 쓰기
 
 Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니다. 코드는 한 줄도 직접 쓰지 않았습니다.
@@ -117,7 +130,7 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 
 ## 시험한 PC
 
-RTX 3090 24GB 280W, Ryzen 7 5800X3D, 램 24GB, 파워 850W, Windows 11. 전체 부품과 220W~300W의 속도와 온도는 [docs/power-and-hardware.md](docs/power-and-hardware.md)에 있습니다. 모델은 Muse Glimmer 1.5 30B Uncensored(Q5_K_M, Q4_K_M), 코딩 도구는 omp입니다. 그래픽카드 온도는 긴 글을 읽을 때 최고 86°C, 쓰는 동안 74°C 안팎이었습니다.
+RTX 3090 24GB 280W, Ryzen 7 5800X3D, 램 24GB, Windows 11. 전체 부품과 220W~300W의 속도와 온도는 [docs/power-and-hardware.md](docs/power-and-hardware.md)에 있습니다. 모델은 Muse Glimmer 1.5 30B Uncensored(Q5_K_M, Q4_K_M), 코딩 도구는 omp입니다. 그래픽카드 온도는 긴 글을 읽을 때 최고 86°C, 쓰는 동안 74°C 안팎이었습니다.
 
 ## 내 결과도 올려주세요
 

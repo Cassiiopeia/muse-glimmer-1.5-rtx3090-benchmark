@@ -14,9 +14,9 @@
 {"cfg": "Q4-256k", "task": "talk", "step": 6, "name": "두 가지 한꺼번에, 앞 그림 기억", "passed": 7, "total": 7, "fails": {}, "temp_max": 76.0, "fan_max": 88.0, "free_min": 1466.0, "sec": 45, "turns": 2, "tokens": 2687}
 {"cfg": "Q4-256k", "task": "talk", "step": 7, "name": "일부만 되돌리기", "passed": 7, "total": 7, "fails": {}, "temp_max": 73.0, "fan_max": 76.0, "free_min": 1476.0, "sec": 27, "turns": 4, "tokens": 2037}
 {"cfg": "Q4-256k", "task": "talk", "step": 8, "name": "이슈 정리", "passed": 7, "total": 7, "fails": {}, "temp_max": 70.0, "fan_max": 67.0, "free_min": 1481.0, "sec": 18, "turns": 2, "tokens": 944}
-{"cfg": "Q5-128k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 109, "turns": 6, "tokens": 5592}
-{"cfg": "Q5-128k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 192, "turns": 7, "tokens": 5539}
-{"cfg": "Q4-256k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 100, "turns": 6, "tokens": 5243}
-{"cfg": "Q4-256k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 98, "turns": 6, "tokens": 2929}
-{"cfg": "Q5-128k", "task": "lead", "round": "2", "passed": 6, "total": 6, "fails": {}, "sec": 98, "turns": 4, "tokens": 2030}
-{"cfg": "Q4-256k", "task": "lead", "round": "2", "passed": 6, "total": 6, "fails": {}, "sec": 78, "turns": 3, "tokens": 1170}
+{"cfg": "Q5-128k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 109, "turns": 6, "tokens": 5592, "site": "dashboard"}
+{"cfg": "Q5-128k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 192, "turns": 7, "tokens": 5539, "site": "shop"}
+{"cfg": "Q4-256k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 100, "turns": 6, "tokens": 5243, "site": "dashboard"}
+{"cfg": "Q4-256k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 98, "turns": 6, "tokens": 2929, "site": "shop"}
+{"cfg": "Q5-128k", "task": "lead", "round": "2", "passed": 6, "total": 6, "fails": {}, "sec": 98, "turns": 4, "tokens": 2030, "site": "dashboard"}
+{"cfg": "Q4-256k", "task": "lead", "round": "2", "passed": 6, "total": 6, "fails": {}, "sec": 78, "turns": 3, "tokens": 1170, "site": "dashboard"}

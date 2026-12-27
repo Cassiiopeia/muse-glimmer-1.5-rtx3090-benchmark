@@ -8,6 +8,8 @@ You have an RTX 3090 and want an AI model that codes on your own PC. This page t
 
 ⭐ **Did this save you a night of testing?** A star helps other RTX 3090 owners find it.
 
+**[Open the interactive charts](https://cassiiopeia.github.io/muse-glimmer-1.5-rtx3090-benchmark/)**: speed, accuracy, watts, temperature, fan noise, context. · **[Every task and every run](docs/benchmark-details.md)**
+
 ## The short answer
 
 | Your graphics card | Use this | Why |
@@ -74,6 +76,17 @@ Without compression, 192K no longer fits and reading becomes three times slower.
 
 Higher effort does not slow the writing down. The model just thinks longer. On our reasoning puzzle `low` was wrong 3 out of 3 times and `xhigh` right 3 out of 3 times, so we use `xhigh`. For quick questions `low` is fine.
 
+## Watts, heat and noise
+
+| You want | Watts and fan | Temperature | Writing, no draft model |
+|---|---|---:|---:|
+| **Speed** | **280W, automatic fan** | up to 86°C with long texts, about 74°C while writing | 28 tok/s |
+| Balance | 250W, automatic fan (about 74%) | up to 74°C | 22 to 26 tok/s |
+| Quiet | 220W, fan 70% | 61°C | 21 tok/s |
+| Quietest | 200W, fan 60% | 68°C | 16 tok/s |
+
+DFlash-2 and turbo-win multiply these speeds. More than 280W gave almost nothing. All tables: [docs/power-and-hardware.md](docs/power-and-hardware.md)
+
 ## Saving paid tokens: a strong model leads, Muse writes
 
 Claude Opus 5.6 at low effort gave out four tasks and reviewed the results. It wrote no code itself.
@@ -117,7 +130,7 @@ How to run them: [docs/run-the-tests.md](docs/run-the-tests.md)
 
 ## Test PC
 
-RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, 850W power supply, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
+RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
 
 ## Common questions
 

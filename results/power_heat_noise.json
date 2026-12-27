@@ -1,0 +1,143 @@
+{
+ "about": "Power limit, fan and heat of one RTX 3090 (Gigabyte). Uncensored Q5_K_M in llama.cpp without a draft model unless noted. Measured 2026-12-24 to 2026-12-26",
+ "long_fan_test": [
+  {
+   "watt": 200,
+   "fan": 60,
+   "rpm": "1370 / 1132",
+   "gpu": 68,
+   "hotspot": 79,
+   "memory": 88,
+   "tok_s": 16.0,
+   "holds": true
+  },
+  {
+   "watt": 220,
+   "fan": 70,
+   "rpm": "1829 / 1508",
+   "gpu": 61,
+   "hotspot": 73,
+   "memory": 86,
+   "tok_s": 20.7,
+   "holds": true
+  },
+  {
+   "watt": 250,
+   "fan": 70,
+   "rpm": "1829 / 1507",
+   "gpu": 82,
+   "hotspot": 93,
+   "memory": 96,
+   "tok_s": 25.3,
+   "holds": false
+  },
+  {
+   "watt": 200,
+   "fan": 50,
+   "rpm": "914 / 753",
+   "gpu": 82,
+   "hotspot": 93,
+   "memory": 90,
+   "tok_s": 15.5,
+   "holds": false
+  }
+ ],
+ "short_fan_test": [
+  {
+   "watt": 250,
+   "fan": 70,
+   "seconds": 369,
+   "gpu": 82,
+   "memory": 94,
+   "tok_s": 25.8,
+   "holds": false
+  },
+  {
+   "watt": 220,
+   "fan": 70,
+   "seconds": 180,
+   "gpu": 61,
+   "memory": 86,
+   "tok_s": 20.8,
+   "holds": true
+  },
+  {
+   "watt": 220,
+   "fan": 60,
+   "seconds": 279,
+   "gpu": 82,
+   "memory": 92,
+   "tok_s": 19.1,
+   "holds": false
+  },
+  {
+   "watt": 200,
+   "fan": 70,
+   "seconds": 180,
+   "gpu": 58,
+   "memory": 82,
+   "tok_s": 16.9,
+   "holds": true
+  },
+  {
+   "watt": 200,
+   "fan": 60,
+   "seconds": 369,
+   "gpu": 67,
+   "memory": 88,
+   "tok_s": 16.1,
+   "holds": true
+  },
+  {
+   "watt": 200,
+   "fan": 50,
+   "seconds": 102,
+   "gpu": 82,
+   "memory": 90,
+   "tok_s": 14.6,
+   "holds": false
+  }
+ ],
+ "high_power_test": [
+  {
+   "watt": 420,
+   "context": "64K each",
+   "one": 36.8,
+   "two_each": "33.6, 35.0",
+   "two_sum": 47.1,
+   "peak_gpu": 83
+  },
+  {
+   "watt": 350,
+   "context": "128K each",
+   "one": 33.8,
+   "two_each": "31.1 to 32.9",
+   "two_sum": 43.8,
+   "peak_gpu": 85
+  },
+  {
+   "watt": 320,
+   "context": "128K each",
+   "one": 35.1,
+   "two_each": "31.5, 32.9",
+   "two_sum": 44.1,
+   "peak_gpu": 60
+  },
+  {
+   "watt": 280,
+   "context": "128K each",
+   "one": 33.5,
+   "two_each": "29.0, 30.2",
+   "two_sum": 39.8,
+   "peak_gpu": 58
+  }
+ ],
+ "high_power_note": "Original model Q5_K_L, short runs, start temperatures differed, so read the heat only as a rough guide",
+ "shutdown": {
+  "watt": 320,
+  "last_gpu_temp": 85,
+  "peak_gpu_temp": 87,
+  "windows_event": "Kernel-Power 41 only",
+  "suspicion": "Two of the three 8-pin plugs shared one cable. Not proven"
+ }
+}

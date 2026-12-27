@@ -12,6 +12,7 @@ Measured on 2026-12-26 and 2026-12-27, one conversation at a time, one to four r
 
 ## Details
 
+- [docs/benchmark-details.md](docs/benchmark-details.md): every task, every check and every single run with time, tokens and temperature
 - [docs/screens.md](docs/screens.md): user interfaces the model built, Q5 against Q4, and how it takes feedback
 - [docs/lead-and-workers.md](docs/lead-and-workers.md): a paid model as the lead with one or two local workers, server slots, limits for sub-agents
 - [docs/power-and-hardware.md](docs/power-and-hardware.md): the PC, speed and heat by power limit

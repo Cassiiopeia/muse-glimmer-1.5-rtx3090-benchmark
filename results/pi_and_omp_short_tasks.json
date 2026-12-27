@@ -1,0 +1,37 @@
+{
+ "about": "Seconds for tiny tasks, both at low effort, 250W, average of runs 2 and 3",
+ "tasks": [
+  {
+   "task": "Answer only OK",
+   "pi": 4.7,
+   "omp": 5.3
+  },
+  {
+   "task": "Read a file, give line 2",
+   "pi": 7.3,
+   "omp": 7.5
+  },
+  {
+   "task": "Write a palindrome function",
+   "pi": 5.7,
+   "omp": 6.6
+  }
+ ],
+ "first_run": [
+  {
+   "task": "Answer only OK",
+   "pi": 21.7,
+   "omp": 18.5
+  },
+  {
+   "task": "Read a file, give line 2",
+   "pi": 6.9,
+   "omp": 7.4
+  },
+  {
+   "task": "Write a palindrome function",
+   "pi": 5.5,
+   "omp": 7.6
+  }
+ ]
+}

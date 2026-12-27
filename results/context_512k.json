@@ -1,0 +1,29 @@
+{
+ "about": "512K context on 24GB, Uncensored Q5_K_M, no draft model",
+ "setup": [
+  {
+   "context": "128K",
+   "kv": "f16",
+   "free_vram_mib": 2513,
+   "write_tok_s": 23.7,
+   "read_tok_s": 992
+  },
+  {
+   "context": "256K",
+   "kv": "f16",
+   "write_tok_s": 26.3,
+   "read_tok_s": 1001,
+   "seconds_85k": 89,
+   "numbers_found": "5/5"
+  },
+  {
+   "context": "512K",
+   "kv": "q8_0",
+   "free_vram_mib": 376,
+   "write_tok_s": 18.3,
+   "read_tok_s": 346,
+   "seconds_85k": 251,
+   "numbers_found": "5/5"
+  }
+ ]
+}
