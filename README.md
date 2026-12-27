@@ -102,6 +102,19 @@ Two at once were only 14% faster, because they share one card. The review paid o
 
 Server settings, limits for sub-agents and how to give feedback: **[docs/lead-and-workers.md](docs/lead-and-workers.md)**
 
+## omp or Pi?
+
+The same model and the same six coding tasks in two coding tools, with turbo-win:
+
+| | omp | Pi |
+|---|---:|---:|
+| Right on the first try | **52 of 52** | 47 of 52 |
+| Fixes needed | **0** | 2 |
+| Time, first round | 967 s | 606 s |
+| Time, second round | 468 s | 453 s |
+
+We stay with omp because it needed no second look. Do not read much into the time of the first round: other programs were busy on the PC while omp was working.
+
 ## Set it up
 
 Step by step, with the exact options: **[docs/setup.md](docs/setup.md)**
@@ -130,7 +143,7 @@ How to run them: [docs/run-the-tests.md](docs/run-the-tests.md)
 
 ## Test PC
 
-RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
+RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, 850W power supply, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
 
 ## Common questions
 

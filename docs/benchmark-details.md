@@ -345,6 +345,27 @@ Claude Opus 5.6 at low effort handed out the three coding tasks and the todo app
 
 More about leading: [lead-and-workers.md](lead-and-workers.md)
 
+### omp or Pi
+
+The same model in turbo-win, Q5, 192K, and the same tasks in two coding tools:
+
+| Task | Tool | Run | Try | Passed | Time | Tokens written | What failed |
+|---|---|---|---|---|---|---|---|
+| bugs | omp | 1 | first try | 6/6 | 265 s | 11,943 | - |
+| bugs | Pi | 1 | first try | 4/6 | 82 s | 8,705 | B2: sum of split(-80264650772304800613,[0, 1]): got '-80264650772304805888', expected '-80264650772304800613'; B6: sum of lines at rate 2196798: got '1383', expected '1377' |
+| bugs | Pi | 1 | fix 1 | 6/6 | 69 s | 6,760 | - |
+| bugs | omp | 2 | first try | 6/6 | 137 s | 10,812 | - |
+| bugs | Pi | 2 | first try | 6/6 | 111 s | 9,262 | - |
+| kv | omp | 1 | first try | 10/10 | 154 s | 10,773 | - |
+| kv | Pi | 1 | first try | 10/10 | 140 s | 9,158 | - |
+| kv | omp | 2 | first try | 10/10 | 132 s | 10,712 | - |
+| kv | Pi | 2 | first try | 10/10 | 117 s | 9,336 | - |
+| sheet | omp | 1 | first try | 10/10 | 548 s | 19,721 | - |
+| sheet | Pi | 1 | first try | 7/10 | 190 s | 20,227 | S2: ValueError: not enough values to unpack (expected 2, got 1); S3: B1: got '0', expected '6'; S6: ValueError: not enough values to unpack (expected 2, got 1) |
+| sheet | Pi | 1 | fix 1 | 10/10 | 125 s | 9,947 | - |
+| sheet | omp | 2 | first try | 10/10 | 199 s | 18,291 | - |
+| sheet | Pi | 2 | first try | 10/10 | 225 s | 19,667 | - |
+
 ## 12. Speed tests
 
 Three questions, straight to the server without a coding tool:

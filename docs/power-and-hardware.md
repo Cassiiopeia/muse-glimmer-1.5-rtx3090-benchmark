@@ -9,6 +9,7 @@
 | Board | ASUS TUF B450M-PRO GAMING |
 | Memory | 24GB DDR4 (3 x 8GB) at 2133 MT/s |
 | Disk | NVMe SSD |
+| Power supply | 850W |
 | System | Windows 11 Home, NVIDIA driver 610.88 |
 | Monitor | On the same card, so a part of its memory is always in use |
 

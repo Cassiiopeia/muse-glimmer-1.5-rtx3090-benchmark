@@ -191,7 +191,13 @@ for team in (r for r in TEAM if r["task"] == "team"):
 table(("Same question at the same moment", "Each", "Together"), [(f"{r['at_once']} at once, server with {r['slots']} slot(s)", " and ".join(f"{x} tok/s" for x in r["each_tps"]), f"{r['sum_tps']} tok/s") for r in TEAM if r["task"] == "pure"])
 add("""More about leading: [lead-and-workers.md](lead-and-workers.md)
 
-## 12. Speed tests
+### omp or Pi
+
+The same model in turbo-win, Q5, 192K, and the same tasks in two coding tools:
+""")
+OTHER = {"omp-turbo": "omp", "pi-turbo": "Pi"}
+table(("Task", "Tool", "Run", "Try", "Passed", "Time", "Tokens written", "What failed"), [(r["task"], OTHER[r["cfg"]], r["rep"], "first try" if r["round"] == 0 else f"fix {r['round']}", f"{r['passed']}/{r['total']}", f"{r['sec']} s", f"{r['tokens']:,}", "; ".join(f"{k}: {v[:120]}" for k, v in list(r["fails"].items())[:3]) or "-") for r in sorted(rows("omp_and_pi"), key=lambda r: (r["task"], r["rep"], r["cfg"], r["round"]))])
+add("""## 12. Speed tests
 
 Three questions, straight to the server without a coding tool:
 

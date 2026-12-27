@@ -102,6 +102,19 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 
 서버 설정값, 서브에이전트 수 제한, 피드백 주는 방법: **[docs/lead-and-workers.md](docs/lead-and-workers.md)** (영어)
 
+## omp와 Pi 중 뭘 쓰나요?
+
+같은 모델과 같은 코딩 문제 여섯 개를 두 도구로 풀었습니다. 실행 프로그램은 turbo-win입니다.
+
+| | omp | Pi |
+|---|---:|---:|
+| 첫 시도에 맞힘 | **52개 중 52개** | 47개 |
+| 고친 횟수 | **0** | 2 |
+| 1회차 시간 | 967초 | 606초 |
+| 2회차 시간 | 468초 | 453초 |
+
+다시 볼 일이 없었던 omp를 계속 씁니다. 1회차 시간 차이는 크게 믿지 마세요. omp가 푸는 동안 PC에서 다른 프로그램이 함께 돌고 있었습니다.
+
 ## 설치하기
 
 그대로 따라 할 수 있는 설정값: **[docs/setup.md](docs/setup.md)** (영어)
@@ -130,7 +143,7 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 
 ## 시험한 PC
 
-RTX 3090 24GB 280W, Ryzen 7 5800X3D, 램 24GB, Windows 11. 전체 부품과 220W~300W의 속도와 온도는 [docs/power-and-hardware.md](docs/power-and-hardware.md)에 있습니다. 모델은 Muse Glimmer 1.5 30B Uncensored(Q5_K_M, Q4_K_M), 코딩 도구는 omp입니다. 그래픽카드 온도는 긴 글을 읽을 때 최고 86°C, 쓰는 동안 74°C 안팎이었습니다.
+RTX 3090 24GB 280W, Ryzen 7 5800X3D, 램 24GB, 파워 850W, Windows 11. 전체 부품과 220W~300W의 속도와 온도는 [docs/power-and-hardware.md](docs/power-and-hardware.md)에 있습니다. 모델은 Muse Glimmer 1.5 30B Uncensored(Q5_K_M, Q4_K_M), 코딩 도구는 omp입니다. 그래픽카드 온도는 긴 글을 읽을 때 최고 86°C, 쓰는 동안 74°C 안팎이었습니다.
 
 ## 내 결과도 올려주세요
 

@@ -31,6 +31,7 @@ Every check prints an empty text when it passed, or what went wrong. The checker
 | `speed_llamacpp.jsonl`, `speed_turbowin.jsonl` | Speed tests |
 | `effort_and_power_no_draft.jsonl` | Thinking effort and power limits without a draft model |
 | `pictures.jsonl` | Time to read a screenshot |
+| `omp_and_pi.jsonl` | The coding tasks in two coding tools |
 | `skills.jsonl` | Does the model open the right skill by itself in omp or Pi |
 | `hardware_every_5s.csv` | Power, temperature, graphics memory and RAM of the whole PC |
 
