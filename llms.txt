@@ -1,12 +1,13 @@
 # Muse Glimmer 1.5 on one RTX 3090
 
-> Measured settings for running Muse Glimmer 1.5 30B (GGUF) for coding on a single RTX 3090 24GB under Windows. Best result: glimmer-turbo-win 0.7.4, Q5_K_M, 192K context, KV cache q8_0, DFlash-2 draft model, thinking effort xhigh, 280W. It wrote code at 138 tok/s and passed 52 of 52 checks on the first try. For any card other than the RTX 3090 use llama.cpp; only the RTX 3090 was tested in depth. In daily use next to a normal Windows desktop, 128K context with --image-max-tokens 1024 was safer than 192K (one long session, not a full test).
+> Measured settings for running Muse Glimmer 1.5 30B (GGUF) for coding on a single RTX 3090 24GB under Windows. For daily use: glimmer-turbo-win 0.7.4, Q4_K_M, 256K context, KV cache q8_0, DFlash-2 draft model, --image-max-tokens 1024, thinking effort xhigh, power limit 250W. It wrote code at 156 tok/s in the speed test (280W) and leaves about 2.4GB of VRAM. Best test score: the same program with Q5_K_M and 192K, 138 tok/s and 52 of 52 checks on the first try, but only 0.3GB of VRAM left. At 280W the card stopped answering twice, at 84 and 87 C; at 250W not once in about three hours of the same work. For any card other than the RTX 3090 use llama.cpp; only the RTX 3090 was tested in depth. With Q5 next to a normal Windows desktop use 128K, 192K overflowed the VRAM. The daily-use findings are from one PC and one evening, not a full test; Q4 was not run through the coding tasks in turbo-win (in llama.cpp: 39 of 52 on the first try).
 
 Measured on 2026-12-26 and 2026-12-27, one conversation at a time, one to four runs per task. Small differences can be luck.
 
 ## Start here
 
-- [results/summary.json](results/summary.json): the main numbers per setup, machine readable
+- [results/summary.json](results/summary.json): the recommendation and the main numbers per setup, machine readable
+- [results/daily_use.json](results/daily_use.json): one real evening of coding at 250W, and the two failures at 280W
 - [docs/setup.md](docs/setup.md): files to download, exact server options, settings that failed
 - [README.md](README.md): the recommendation, charts and limits
 

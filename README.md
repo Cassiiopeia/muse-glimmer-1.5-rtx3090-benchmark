@@ -14,15 +14,45 @@ You have an RTX 3090 and want an AI model that codes on your own PC. This page t
 
 | Your graphics card | Use this | Why |
 |---|---|---|
-| **RTX 3090 24GB** | **turbo-win + Q5 + 192K context** | Fastest and most accurate in our tests |
+| **RTX 3090 24GB, every day** | **turbo-win + Q4 + 256K context, 250W** | Fastest, longest conversations, and enough graphics memory left for a normal Windows desktop |
+| RTX 3090, only the best test score counts | turbo-win + Q5 + 192K context | 52 of 52 checks on the first try, but the card is almost full |
 | RTX 3090, but you want the common, well-tested program | llama.cpp + Q5 + 192K or 256K context | About a third slower, used by many more people |
 | **Any other card** | **llama.cpp** | turbo-win is built for the RTX 3090, and we tested only that card in depth |
 
-Settings that go with it: thinking effort `xhigh`, power limit 280W, DFlash-2 draft model, conversation memory (KV cache) compressed to `q8_0`.
+Settings that go with it: thinking effort `xhigh`, power limit **250W**, DFlash-2 draft model, conversation memory (KV cache) compressed to `q8_0`, pictures limited with `--image-max-tokens 1024`.
 
-> **Update from daily use:** in one long real session with pictures, turbo-win at 192K ran out of graphics memory next to a normal Windows desktop. Reading fell to about 260 tok/s and it could stall on a screenshot. With **128K context and `--image-max-tokens 1024`** it stayed fast. Start there if you use the PC while it runs. This is one session, not a full test yet.
+> **Changed on 28 December after real use.** We first recommended Q5 at 280W, because it won the tests. In daily work two things went wrong:
+>
+> - **Q5 filled the card.** With 192K and pictures it ran out of graphics memory next to the Windows desktop, and reading fell to about 260 tok/s. Q5 only stayed fast with 128K.
+> - **At 280W the card stopped answering twice in one evening** and the PC had to be restarted. Both times it had just reached 84 to 87°C; the second time it was reading a long conversation again. After we set 250W it ran about three hours of the same work without a failure.
+>
+> This is one PC and one evening, not a full test. [What we saw, with numbers](#what-we-use-every-day)
 
 > **Every number here is from the RTX 3090.** We also tried an RTX 4080, but not deeply enough to publish numbers. For other cards see the [Muse Glimmer 1.5 benchmark matrix by lifeidle](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks), which inspired this page.
+
+## What we use every day
+
+**turbo-win, Q4, 256K context, `q8_0`, 250W, thinking effort `xhigh`.**
+
+| turbo-win | Q4, 256K | Q5, 192K |
+|---|---:|---:|
+| Writing code | **156 tok/s** | 138 tok/s |
+| Reasoning | **184 tok/s** | 166 tok/s |
+| Reading a long text | **1,175 tok/s** | 1,121 tok/s |
+| Graphics memory left | **2.4GB** | 0.3GB |
+| Six hard coding tasks | not tested in turbo-win | **52 of 52** |
+
+Those speeds and the free memory are from the speed test at 280W. With the picture reader loaded and Chrome and other programs open, Q4 had 1.6 to 2.1GB left. And this is one real evening of coding at **250W**, about three hours with 1,488 requests:
+
+| | |
+|---|---|
+| Writing, middle value | 158 tok/s |
+| Reading a conversation of 147,000 to 217,000 tokens again | 834 to 951 tok/s, about 2.5 to 4.5 minutes |
+| Failures of the card | 0 (2 at 280W earlier the same evening) |
+
+**What Q4 costs you:** it makes more small mistakes. In llama.cpp it passed 39 of 52 checks on the first try, Q5 49 to 51. So let it build and test its own work, and look at the result. If you want fewer mistakes and close other programs, take Q5.
+
+**One more thing we saw:** after hours in the same conversation the model began to repeat one sentence instead of working. A new conversation with a short summary fixed it at once. Start a new one for every bigger task. We do not know if Q4 is the reason.
 
 ## What it can build
 
@@ -51,7 +81,7 @@ All screens of Q5 and Q4 side by side, phone views and the feedback we gave: **[
 
 ## Q5 or Q4?
 
-**Take Q5.** Q4 is a smaller file, but it made more mistakes and lost more time fixing them.
+**Q4 for every day, Q5 for the fewest mistakes.** In this test Q5 clearly won: Q4 made more mistakes and lost more time fixing them. We still use Q4 daily, because it leaves room for 256K and for the Windows desktop. Note that Q4 ran in llama.cpp here, not in turbo-win.
 
 | Six hard coding tasks | Right on the first try | Fixes needed | Total time |
 |---|---:|---:|---:|
@@ -66,11 +96,11 @@ For screens the two were close. Q4 was a little faster, Q5 got details such as u
 
 ## How long can a conversation be?
 
-**192K tokens is the sweet spot, 256K works too.** The trick is to compress the conversation memory, not the model.
+**With Q4: 256K. With Q5: 128K while you use the PC, 192K if nothing else uses the card.** The trick is to compress the conversation memory.
 
 ![Context and memory](images/context-and-memory.png)
 
-Without compression, 192K no longer fits and reading becomes three times slower. With `q8_0` it stays fast. At 256K only about 0.5GB of graphics memory is left, so close other programs that use the card.
+Without compression, 192K no longer fits and reading becomes three times slower. With `q8_0` it stays fast. Q5 at 256K leaves only about 0.5GB of graphics memory, Q4 at 256K in turbo-win about 2.4GB.
 
 ## How hard should it think?
 
@@ -82,12 +112,12 @@ Higher effort does not slow the writing down. The model just thinks longer. On o
 
 | You want | Watts and fan | Temperature | Writing, no draft model |
 |---|---|---:|---:|
-| **Speed** | **280W, automatic fan** | up to 86°C with long texts, about 74°C while writing | 28 tok/s |
-| Balance | 250W, automatic fan (about 74%) | up to 74°C | 22 to 26 tok/s |
+| **Every day** | **250W, automatic fan (about 74%)** | up to 74°C in the test, 82°C once in daily use | 22 to 26 tok/s |
+| Most speed, at your own risk | 280W, automatic fan | up to 86°C with long texts, about 74°C while writing | 28 tok/s |
 | Quiet | 220W, fan 70% | 61°C | 21 tok/s |
 | Quietest | 200W, fan 60% | 68°C | 16 tok/s |
 
-DFlash-2 and turbo-win multiply these speeds. More than 280W gave almost nothing. All tables: [docs/power-and-hardware.md](docs/power-and-hardware.md)
+**Take 250W.** At 280W our card stopped answering twice, each time seconds after 84 to 87°C. Heat is the likely reason, but we cannot rule out the power cables. 280W finished a long text only 13% sooner. DFlash-2 and turbo-win multiply these speeds. More than 280W gave almost nothing. All tables: [docs/power-and-hardware.md](docs/power-and-hardware.md)
 
 ## Saving paid tokens: a strong model leads, Muse writes
 
@@ -145,19 +175,21 @@ How to run them: [docs/run-the-tests.md](docs/run-the-tests.md)
 
 ## Test PC
 
-RTX 3090 24GB at 280W, Ryzen 7 5800X3D, 24GB RAM, 850W power supply, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
+RTX 3090 24GB (tests at 280W, daily use at 250W), Ryzen 7 5800X3D, 24GB RAM, 850W power supply, Windows 11. All parts, and speed and heat from 220W to 300W: [docs/power-and-hardware.md](docs/power-and-hardware.md). Model: Muse Glimmer 1.5 30B Uncensored (Q5_K_M and Q4_K_M). Coding tool: omp. Highest card temperature: 86°C while reading long texts, about 74°C while writing.
 
 ## Common questions
 
-**What is the best local LLM setup for coding on an RTX 3090?** Of what we tested: Muse Glimmer 1.5 30B as Q5_K_M in turbo-win with 192K context. It passed 52 of 52 checks on the first try and wrote code at 138 tokens per second.
+**What is the best local LLM setup for coding on an RTX 3090?** For daily use: Muse Glimmer 1.5 30B as Q4_K_M in turbo-win with 256K context at 250W. It wrote code at 156 tokens per second in the speed test and leaves about 2.4GB of graphics memory. The best test score had Q5_K_M with 192K: 52 of 52 checks on the first try at 138 tokens per second.
 
-**How many tokens per second does an RTX 3090 reach?** With this 30B model 29 without a draft model, 95 with DFlash-2 in llama.cpp and 138 with DFlash-2 in turbo-win, writing code at 280W.
+**How many tokens per second does an RTX 3090 reach?** With this 30B model 29 without a draft model, 95 with DFlash-2 in llama.cpp and 138 with DFlash-2 in turbo-win, writing code with Q5 at 280W. With Q4 in turbo-win: 156.
 
-**Is Q4 enough?** It works, but Q5 was right on the first try more often and finished sooner: 27 against 46 minutes.
+**Is Q4 enough?** For daily use yes, if the model tests its own work. Q5 was right on the first try more often and finished our six tasks sooner in llama.cpp: 27 against 46 minutes.
+
+**250W or 280W?** 250W. At 280W our card stopped answering twice, at 84 and 87°C. At 250W it has not happened so far.
 
 **Does a compressed KV cache (`q8_0`) hurt?** We saw no clear loss: 49 of 52 checks against 51 of 52, and the same reading speed at twice the context.
 
-**How much context fits into 24GB?** With Q5 and `q8_0`: 192K if little else uses the card, 256K with about 0.5GB to spare. In turbo-win, 128K is safer while you use the PC.
+**How much context fits into 24GB?** With Q4 and `q8_0` in turbo-win: 256K with about 2.4GB to spare. With Q5: 192K if little else uses the card, 128K while you use the PC.
 
 **RTX 4090, 5090 or another card?** Use llama.cpp. We have no deep results for them. [Yours would help](CONTRIBUTING.md).
 

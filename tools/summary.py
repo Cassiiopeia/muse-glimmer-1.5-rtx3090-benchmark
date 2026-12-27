@@ -32,9 +32,13 @@ SUMMARY = {
     "model": "Muse Glimmer 1.5 30B Uncensored (GGUF)",
     "hardware": {"gpu": "NVIDIA RTX 3090 24GB", "power_limit_w": 280, "cpu": "AMD Ryzen 7 5800X3D", "ram_gb": 24, "os": "Windows 11"},
     "recommended": {
-        "RTX 3090": {"program": TURBO_WIN, "model_file": "Q5_K_M", "context": 196608, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "xhigh"},
+        "RTX 3090": {"use": "every day", "program": TURBO_WIN, "model_file": "Q4_K_M", "context": 262144, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "xhigh",
+                     "power_limit_w": 250, "image_max_tokens": 1024, "basis": "speed tests and daily use, see daily_use.json; the coding tasks were not run with Q4 in turbo-win"},
+        "RTX 3090, best test score": {"program": TURBO_WIN, "model_file": "Q5_K_M", "context": 196608, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "xhigh",
+                                      "note": "only about 0.3GB of graphics memory left; use 131072 context while you work on the PC"},
         "any other card": {"program": "llama.cpp", "note": "not tested in depth here"}},
     "configs": [
+        config("turbo-win-q4-256k", TURBO_WIN, "Q4_K_M", 262144, "q8_0", TURBO, "T4 turbo Q4 256k q8"),
         config("turbo-win-q5-192k", TURBO_WIN, "Q5_K_M", 196608, "q8_0", TURBO, "T5 turbo Q5 192k q8", "Turbo-Q5-192k-q8"),
         config("llamacpp-q5-192k", LLAMA_CPP, "Q5_K_M", 196608, "q8_0", TURBO, "L5 llama.cpp Q5 192k q8"),
         config("llamacpp-q5-256k", LLAMA_CPP, "Q5_K_M", 262144, "q8_0", LLAMA, "Q5+DFlash 256k q8", "Q5-256k-q8"),

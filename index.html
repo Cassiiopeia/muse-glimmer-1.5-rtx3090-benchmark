@@ -466,7 +466,7 @@ const status = passed => html('span', { class: passed ? 'ok' : 'no' },
 function choose() {
   const proof = html('section', { class: 'proof', 'aria-live': 'polite' });
   const goals = [
-    T('Coding', '코딩'), T('Long conversations', '긴 대화'),
+    T('Every day', '매일 쓰기'), T('Best test score', '시험 점수'),
     T('Quiet room', '조용한 방'), T('Two workers', '작업자 둘')
   ];
   const cardGroup = html('fieldset', {}, html('legend', {}, T('Your card', '그래픽 카드')));
@@ -500,26 +500,27 @@ function choose() {
     }
     const coding = D.coding[0];
     const fanRuns = D.power.long_fan_test.filter(run => run.holds);
-    const longText = D.speeds.find(run => run.name === 'llama.cpp, Q5, 256K q8');
+    const daily = D.speeds.find(run => run.name === 'turbo-win, Q4, 256K q8');
     const options = [
       {
-        title: T('Our coding pick', '코딩 추천 설정'), number: Math.round(D.steps[2].code),
+        title: T('What we use every day', '매일 쓰는 추천 설정'), number: '256K',
+        unit: '', label: T('Context tokens, with room left for a normal Windows desktop',
+          '컨텍스트 토큰. 평소처럼 Windows를 써도 메모리가 남습니다'),
+        setup: `${cfg('turbo-win', 'Q4_K_M', '256K', draft('turbo-win'))} · q8_0 · xhigh · 250W`,
+        stats: [
+          [T('Writing code (speed test, 280W)', '코드 쓰기 (속도 시험, 280W)'), `${Math.round(daily.code)} tok/s`],
+          [T('Reading long text (speed test, 280W)', '긴 글 읽기 (속도 시험, 280W)'), `${fmt(daily.read)} tok/s`],
+          [T('Card failures in daily use', '실사용 중 그래픽카드 멈춤'), T('0 at 250W · 2 at 280W', '250W 0번 · 280W 2번')]
+        ]
+      },
+      {
+        title: T('Best score in the coding tests', '코딩 시험 점수가 가장 높은 설정'), number: Math.round(D.steps[2].code),
         unit: 'tok/s', label: T('Writing code in the speed test', '속도 시험에서 코드 쓰기'),
         setup: `${cfg('turbo-win', 'Q5_K_M', '192K', draft('turbo-win'))} · q8_0 · xhigh · 280W`,
         stats: [
           [T('Checks passed on the first try', '첫 시도에 통과한 검사'), `${coding.first} / 52`],
           [T('Six hard coding tasks', '어려운 코딩 과제 6개'), `${coding.min} ${minutes()}`],
           [T('Peak GPU in those tasks', '해당 과제의 GPU 최고 온도'), `${D.heat[0][4]}°C`]
-        ]
-      },
-      {
-        title: T('Room for longer conversations', '긴 대화를 위한 설정'), number: '256K',
-        unit: '', label: T('Context tokens', '컨텍스트 토큰'),
-        setup: `${cfg('llama.cpp', 'Q5_K_M', '256K', draft('llama.cpp'))} · q8_0 · 280W`,
-        stats: [
-          [T('Writing code', '코드 쓰기'), `${Math.round(longText.code)} tok/s`],
-          [T('Reading long text', '긴 글 읽기'), `${fmt(longText.read)} tok/s`],
-          [T('Free VRAM', '남은 VRAM'), T('About 0.5GB', '약 0.5GB')]
         ]
       },
       {

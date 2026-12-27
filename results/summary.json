@@ -11,12 +11,25 @@
   },
   "recommended": {
     "RTX 3090": {
+      "use": "every day",
+      "program": "glimmer-turbo-win 0.7.4",
+      "model_file": "Q4_K_M",
+      "context": 262144,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2 INT4-Q4_K",
+      "thinking_effort": "xhigh",
+      "power_limit_w": 250,
+      "image_max_tokens": 1024,
+      "basis": "speed tests and daily use, see daily_use.json; the coding tasks were not run with Q4 in turbo-win"
+    },
+    "RTX 3090, best test score": {
       "program": "glimmer-turbo-win 0.7.4",
       "model_file": "Q5_K_M",
       "context": 196608,
       "kv_cache": "q8_0",
       "draft": "DFlash-2 INT4-Q4_K",
-      "thinking_effort": "xhigh"
+      "thinking_effort": "xhigh",
+      "note": "only about 0.3GB of graphics memory left; use 131072 context while you work on the PC"
     },
     "any other card": {
       "program": "llama.cpp",
@@ -24,6 +37,22 @@
     }
   },
   "configs": [
+    {
+      "id": "turbo-win-q4-256k",
+      "program": "glimmer-turbo-win 0.7.4",
+      "model_file": "Q4_K_M",
+      "context": 262144,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2",
+      "speed": {
+        "code_tok_s": 156.0,
+        "reasoning_tok_s": 184.0,
+        "write_after_85k_tok_s": 138.7,
+        "read_85k_tok_s": 1175.0,
+        "free_vram_mib_lowest": 2409.0
+      },
+      "coding": null
+    },
     {
       "id": "turbo-win-q5-192k",
       "program": "glimmer-turbo-win 0.7.4",

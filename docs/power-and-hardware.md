@@ -17,7 +17,7 @@ Slow system memory matters for one thing: reading pictures on the processor.
 
 ## How many watts?
 
-We use **280W**. Q5, 256K, no draft model, a text of 85,000 tokens:
+We use **250W** every day. The speed and coding tests on this site ran at 280W. Q5, 256K, no draft model, a text of 85,000 tokens:
 
 | | 250W | 280W | Change |
 |---|---:|---:|---:|
@@ -26,6 +26,21 @@ We use **280W**. Q5, 256K, no draft model, a text of 85,000 tokens:
 | Total time | 163 s | 142 s | -13% |
 | Highest temperature | 74°C | 86°C | +12°C |
 | Average fan | 75% | 93% | |
+
+## The card stopped answering at 280W
+
+On the evening of 27 December the graphics driver lost the card twice. The screen went dark and only a restart helped. The setup was turbo-win, Q4, 256K, 280W.
+
+| Time | What happened just before | Windows log |
+|---|---|---|
+| 21:19 | 84°C, the card slowed itself down because of heat | 2 seconds later: `nvlddmkm` 153, "UCodeReset TDR" |
+| 22:47 | 87°C, a conversation had just been shortened and was read again | 5 seconds later: the same error |
+
+In the second case the card went from 60 to 87°C in about 25 seconds. The fan reached 100% only at the end.
+
+The same evening it also reached 82 to 86°C several times at 280W and kept running. So the heat is the likely reason, not a proven one. The power supply and its cables are still open.
+
+At 250W the same kind of work ran for about three hours, with rereads of up to 217,000 tokens, without a failure. The highest temperature we noted was 82°C. Numbers: [results/daily_use.json](../results/daily_use.json)
 
 ## Quiet: which watts with which fan?
 

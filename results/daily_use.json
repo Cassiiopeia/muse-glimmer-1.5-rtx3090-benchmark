@@ -1,0 +1,113 @@
+{
+  "about": "One real evening of coding on the test PC, read from the server log and the Windows log. Not a benchmark: one PC, one user, mixed work.",
+  "date": "2026-12-27 to 2026-12-28",
+  "setup": {
+    "program": "glimmer-turbo-win 0.7.4",
+    "model_file": "Q4_K_M",
+    "context": 262144,
+    "kv_cache": "q8_0",
+    "draft": "DFlash-2 INT4-Q4_K",
+    "image_max_tokens": 1024,
+    "thinking_effort": "xhigh"
+  },
+  "at_250w": {
+    "minutes": 175,
+    "requests": 1488,
+    "writing_tok_s": {
+      "answers": 201,
+      "counted": "answers of 200 tokens or more",
+      "median": 158.5,
+      "slowest_tenth_below": 83.7,
+      "fastest_tenth_above": 234.5
+    },
+    "rereads": [
+      {
+        "tokens": 148476,
+        "seconds": 156,
+        "tok_s": 951
+      },
+      {
+        "tokens": 58213,
+        "seconds": 60,
+        "tok_s": 973
+      },
+      {
+        "tokens": 216941,
+        "seconds": 260,
+        "tok_s": 834
+      },
+      {
+        "tokens": 62496,
+        "seconds": 61,
+        "tok_s": 1027
+      },
+      {
+        "tokens": 64585,
+        "seconds": 71,
+        "tok_s": 904
+      },
+      {
+        "tokens": 65754,
+        "seconds": 73,
+        "tok_s": 903
+      },
+      {
+        "tokens": 196656,
+        "seconds": 225,
+        "tok_s": 875
+      },
+      {
+        "tokens": 76413,
+        "seconds": 72,
+        "tok_s": 1066
+      },
+      {
+        "tokens": 26074,
+        "seconds": 20,
+        "tok_s": 1297
+      },
+      {
+        "tokens": 131900,
+        "seconds": 142,
+        "tok_s": 928
+      },
+      {
+        "tokens": 147527,
+        "seconds": 162,
+        "tok_s": 910
+      },
+      {
+        "tokens": 68765,
+        "seconds": 78,
+        "tok_s": 887
+      },
+      {
+        "tokens": 27410,
+        "seconds": 34,
+        "tok_s": 795
+      }
+    ],
+    "highest_temperature_noted_c": 82,
+    "card_failures": 0
+  },
+  "at_280w": {
+    "card_failures": [
+      {
+        "time": "2026-12-27 21:19:11",
+        "temperature_c": 84,
+        "seconds_after_thermal_slowdown": 2,
+        "windows_event": "nvlddmkm 153, UCodeReset TDR"
+      },
+      {
+        "time": "2026-12-27 22:47:32",
+        "temperature_c": 87,
+        "seconds_after_thermal_slowdown": 5,
+        "windows_event": "nvlddmkm 153, UCodeReset TDR"
+      }
+    ],
+    "note": "The card also reached 82 to 86 C several times at 280W without failing. Cause not proven."
+  },
+  "seen": [
+    "After hours in one conversation the model repeated one sentence instead of working. A new conversation with a short summary fixed it."
+  ]
+}
