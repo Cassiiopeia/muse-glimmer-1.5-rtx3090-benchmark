@@ -1,0 +1,135 @@
+{"task": "skill", "arm": "A 지금 omp", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "A 지금 omp", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 45}
+{"task": "skill", "arm": "A 지금 omp", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": [], "hit": false, "sec": 9}
+{"task": "skill", "arm": "A 지금 omp", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-github", "pro-report", "using-projectops"], "hit": true, "sec": 30}
+{"task": "skill", "arm": "A 지금 omp", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 60}
+{"task": "skill", "arm": "A 지금 omp", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test", "pro-launch"], "hit": true, "sec": 39}
+{"task": "skill", "arm": "A 지금 omp", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh"], "hit": true, "sec": 20}
+{"task": "skill", "arm": "A 지금 omp", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 63}
+{"task": "skill", "arm": "A 지금 omp", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult"], "hit": true, "sec": 47}
+{"task": "skill", "arm": "A 지금 omp", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": [], "hit": false, "sec": 22}
+{"task": "skill", "arm": "A 지금 omp", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy", "using-projectops"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "A 지금 omp", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 55}
+{"task": "skill", "arm": "A 지금 omp", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 58}
+{"task": "skill", "arm": "A 지금 omp", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 12}
+{"task": "skill", "arm": "A 지금 omp", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 5}
+{"task": "skill", "arm": "B 최신 스킬", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 23}
+{"task": "skill", "arm": "B 최신 스킬", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "B 최신 스킬", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review"], "hit": true, "sec": 21}
+{"task": "skill", "arm": "B 최신 스킬", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-github", "pro-report", "using-projectops"], "hit": true, "sec": 42}
+{"task": "skill", "arm": "B 최신 스킬", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 33}
+{"task": "skill", "arm": "B 최신 스킬", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test", "pro-launch"], "hit": true, "sec": 30}
+{"task": "skill", "arm": "B 최신 스킬", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh"], "hit": true, "sec": 16}
+{"task": "skill", "arm": "B 최신 스킬", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 63}
+{"task": "skill", "arm": "B 최신 스킬", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult"], "hit": true, "sec": 22}
+{"task": "skill", "arm": "B 최신 스킬", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming", "using-superpowers"], "hit": true, "sec": 20}
+{"task": "skill", "arm": "B 최신 스킬", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy"], "hit": true, "sec": 22}
+{"task": "skill", "arm": "B 최신 스킬", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 37}
+{"task": "skill", "arm": "B 최신 스킬", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 31}
+{"task": "skill", "arm": "B 최신 스킬", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 12}
+{"task": "skill", "arm": "B 최신 스킬", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 5}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 40}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review"], "hit": true, "sec": 29}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-github", "pro-report"], "hit": true, "sec": 25}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 36}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test", "pro-launch"], "hit": true, "sec": 38}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh"], "hit": true, "sec": 48}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 53}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult"], "hit": true, "sec": 24}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming"], "hit": true, "sec": 15}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy", "references"], "hit": true, "sec": 41}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design"], "hit": true, "sec": 33}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 34}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 12}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 4}
+{"task": "skill", "arm": "A 지금 omp", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 25}
+{"task": "skill", "arm": "A 지금 omp", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 44}
+{"task": "skill", "arm": "A 지금 omp", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review", "using-projectops"], "hit": true, "sec": 24}
+{"task": "skill", "arm": "A 지금 omp", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-github", "pro-report", "using-projectops"], "hit": true, "sec": 29}
+{"task": "skill", "arm": "A 지금 omp", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 23}
+{"task": "skill", "arm": "A 지금 omp", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test", "pro-launch"], "hit": true, "sec": 40}
+{"task": "skill", "arm": "A 지금 omp", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh", "using-projectops"], "hit": true, "sec": 22}
+{"task": "skill", "arm": "A 지금 omp", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 43}
+{"task": "skill", "arm": "A 지금 omp", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult", "using-projectops"], "hit": true, "sec": 28}
+{"task": "skill", "arm": "A 지금 omp", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": [], "hit": false, "sec": 26}
+{"task": "skill", "arm": "A 지금 omp", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy", "using-projectops"], "hit": true, "sec": 28}
+{"task": "skill", "arm": "A 지금 omp", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 27}
+{"task": "skill", "arm": "A 지금 omp", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 72}
+{"task": "skill", "arm": "A 지금 omp", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 13}
+{"task": "skill", "arm": "A 지금 omp", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 5}
+{"task": "skill", "arm": "B 최신 스킬", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "B 최신 스킬", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 42}
+{"task": "skill", "arm": "B 최신 스킬", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review", "using-superpowers"], "hit": true, "sec": 14}
+{"task": "skill", "arm": "B 최신 스킬", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-github", "pro-report"], "hit": true, "sec": 30}
+{"task": "skill", "arm": "B 최신 스킬", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design", "using-projectops"], "hit": true, "sec": 43}
+{"task": "skill", "arm": "B 최신 스킬", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test", "using-projectops"], "hit": true, "sec": 28}
+{"task": "skill", "arm": "B 최신 스킬", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-project-blueprint", "pro-ssh", "using-projectops"], "hit": true, "sec": 20}
+{"task": "skill", "arm": "B 최신 스킬", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 66}
+{"task": "skill", "arm": "B 최신 스킬", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult"], "hit": true, "sec": 40}
+{"task": "skill", "arm": "B 최신 스킬", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming", "using-superpowers"], "hit": true, "sec": 22}
+{"task": "skill", "arm": "B 최신 스킬", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "B 최신 스킬", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "B 최신 스킬", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 49}
+{"task": "skill", "arm": "B 최신 스킬", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": ["using-superpowers"], "hit": false, "sec": 17}
+{"task": "skill", "arm": "B 최신 스킬", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 4}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 30}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 46}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review"], "hit": true, "sec": 20}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-github", "pro-report"], "hit": true, "sec": 25}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test", "pro-launch"], "hit": true, "sec": 25}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh"], "hit": true, "sec": 22}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 54}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult"], "hit": true, "sec": 31}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming"], "hit": true, "sec": 16}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy", "pro-github", "using-projectops"], "hit": true, "sec": 34}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 26}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 29}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": ["using-superpowers"], "hit": false, "sec": 11}
+{"task": "skill", "arm": "C 최신 스킬+확인 지시", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 7}
+{"task": "skill", "arm": "D omp low", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit", "using-superpowers"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "D omp low", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "D omp low", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": [], "hit": false, "sec": 12}
+{"task": "skill", "arm": "D omp low", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-report"], "hit": true, "sec": 11}
+{"task": "skill", "arm": "D omp low", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 20}
+{"task": "skill", "arm": "D omp low", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test"], "hit": true, "sec": 11}
+{"task": "skill", "arm": "D omp low", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "D omp low", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 13}
+{"task": "skill", "arm": "D omp low", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult", "using-superpowers"], "hit": true, "sec": 14}
+{"task": "skill", "arm": "D omp low", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming"], "hit": true, "sec": 12}
+{"task": "skill", "arm": "D omp low", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy", "pro-github", "using-projectops"], "hit": true, "sec": 16}
+{"task": "skill", "arm": "D omp low", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-superpowers"], "hit": true, "sec": 23}
+{"task": "skill", "arm": "D omp low", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 13}
+{"task": "skill", "arm": "D omp low", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 4}
+{"task": "skill", "arm": "D omp low", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": ["using-superpowers"], "hit": false, "sec": 7}
+{"task": "skill", "arm": "E pi xhigh", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 34}
+{"task": "skill", "arm": "E pi xhigh", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 30}
+{"task": "skill", "arm": "E pi xhigh", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "E pi xhigh", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-report"], "hit": true, "sec": 31}
+{"task": "skill", "arm": "E pi xhigh", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 20}
+{"task": "skill", "arm": "E pi xhigh", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test"], "hit": true, "sec": 48}
+{"task": "skill", "arm": "E pi xhigh", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-ssh"], "hit": true, "sec": 47}
+{"task": "skill", "arm": "E pi xhigh", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 41}
+{"task": "skill", "arm": "E pi xhigh", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult", "using-projectops"], "hit": true, "sec": 32}
+{"task": "skill", "arm": "E pi xhigh", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming"], "hit": true, "sec": 17}
+{"task": "skill", "arm": "E pi xhigh", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy", "using-projectops"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "E pi xhigh", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 24}
+{"task": "skill", "arm": "E pi xhigh", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 21}
+{"task": "skill", "arm": "E pi xhigh", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 5}
+{"task": "skill", "arm": "E pi xhigh", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 7}
+{"task": "skill", "arm": "F pi low", "q": "이거 커밋좀해줘", "want": ["pro-commit"], "got": ["pro-commit"], "hit": true, "sec": 21}
+{"task": "skill", "arm": "F pi low", "q": "깃허브에 이슈하나 만들어줘 로그인 버튼 안눌리는거", "want": ["pro-github"], "got": ["pro-github"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "F pi low", "q": "지금 바꾼거 코드 한번 봐줘 문제없나", "want": ["pro-review", "requesting-code-review"], "got": ["pro-review"], "hit": true, "sec": 12}
+{"task": "skill", "arm": "F pi low", "q": "다했으니까 정리해서 이슈에 댓글로 달아줘", "want": ["pro-report", "pro-github"], "got": ["pro-report"], "hit": true, "sec": 12}
+{"task": "skill", "arm": "F pi low", "q": "메인화면 시안 몇개 보여줘봐 내가 고르게", "want": ["pro-ui-design"], "got": ["pro-ui-design"], "hit": true, "sec": 13}
+{"task": "skill", "arm": "F pi low", "q": "앱 직접 켜서 버그있나 테스트해봐", "want": ["pro-agent-test", "pro-launch"], "got": ["pro-agent-test"], "hit": true, "sec": 16}
+{"task": "skill", "arm": "F pi low", "q": "서버 들어가서 로그좀 봐줘 죽은거같은데", "want": ["pro-ssh"], "got": ["pro-launch", "pro-ssh"], "hit": true, "sec": 12}
+{"task": "skill", "arm": "F pi low", "q": "c드라이브 용량 부족한데 정리좀", "want": ["pro-disk-cleanup"], "got": ["pro-disk-cleanup"], "hit": true, "sec": 9}
+{"task": "skill", "arm": "F pi low", "q": "ai가 짠 코드 너무 지저분한데 좀 갈아엎어야될거같아", "want": ["pro-code-consult"], "got": ["pro-code-consult"], "hit": true, "sec": 19}
+{"task": "skill", "arm": "F pi low", "q": "알림 기능 새로 넣고싶은데 어떤식으로 할지 같이 생각해보자", "want": ["brainstorming"], "got": ["brainstorming"], "hit": true, "sec": 13}
+{"task": "skill", "arm": "F pi low", "q": "이제 배포하자", "want": ["pro-changelog-deploy"], "got": ["pro-changelog-deploy"], "hit": true, "sec": 12}
+{"task": "skill", "arm": "F pi low", "q": "이슈 하나 파고 화면 시안도 같이 보여줘", "want": ["pro-github", "pro-ui-design"], "got": ["pro-github", "pro-ui-design", "using-projectops"], "hit": true, "sec": 15}
+{"task": "skill", "arm": "F pi low", "q": "뮤즈 조용하게 돌려줘", "want": ["muse-mode"], "got": ["muse-mode"], "hit": true, "sec": 13}
+{"task": "skill", "arm": "F pi low", "q": "파이썬에서 리스트 뒤집는거 뭐였지", "want": [], "got": [], "hit": true, "sec": 3}
+{"task": "skill", "arm": "F pi low", "q": "3090이랑 4090 vram 몇기가 차이야", "want": [], "got": [], "hit": true, "sec": 3}

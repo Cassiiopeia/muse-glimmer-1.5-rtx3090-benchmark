@@ -1,0 +1,33 @@
+name: Share your result / 내 결과 공유하기
+description: Speed or test results of Muse Glimmer 1.5 on your PC. English or Korean. 한국어도 좋습니다
+title: "[Result] <card>, <program>, <model file>"
+labels: ["result"]
+body:
+  - type: input
+    id: card
+    attributes: {label: Graphics card and memory / 그래픽카드와 메모리, placeholder: "RTX 4080 16GB, 250W"}
+    validations: {required: true}
+  - type: input
+    id: pc
+    attributes: {label: "Processor, RAM, system / CPU, 램, 운영체제", placeholder: "Ryzen 7 7700, 32GB, Windows 11"}
+  - type: input
+    id: program
+    attributes: {label: Program and version / 프로그램과 버전, placeholder: "llama.cpp build 13710"}
+    validations: {required: true}
+  - type: input
+    id: model
+    attributes: {label: "Model file, draft model / 모델 파일, 초안 모델", placeholder: "Uncensored Q4_K_M, DFlash-2 Q4_0"}
+    validations: {required: true}
+  - type: input
+    id: context
+    attributes: {label: "Context, memory type, thinking effort / 컨텍스트, KV 형식, 생각 강도", placeholder: "128K, q8_0, xhigh"}
+  - type: textarea
+    id: numbers
+    attributes: {label: "Your numbers / 측정값", description: "Writing and reading speed in tok/s, passed checks, time, free graphics memory. 아는 것만 적어도 됩니다"}
+    validations: {required: true}
+  - type: textarea
+    id: command
+    attributes: {label: "Start command / 실행 명령", description: "Remove your user name, folders and keys. 이름, 폴더, 키는 지워주세요", render: text}
+  - type: textarea
+    id: notes
+    attributes: {label: What went wrong or surprised you / 안 됐거나 의외였던 점}

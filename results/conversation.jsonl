@@ -1,0 +1,22 @@
+{"cfg": "Q5-128k", "task": "talk", "step": 1, "name": "첫 요청", "passed": 3, "total": 3, "fails": {}, "temp_max": 71.0, "fan_max": 66.0, "free_min": 586.0, "sec": 44, "turns": 2, "tokens": 3257}
+{"cfg": "Q5-128k", "task": "talk", "step": 2, "name": "그림 주고 분위기 바꾸기", "passed": 3, "total": 3, "fails": {}, "temp_max": 77.0, "fan_max": 91.0, "free_min": 551.0, "sec": 101, "turns": 4, "tokens": 4501}
+{"cfg": "Q5-128k", "task": "talk", "step": 3, "name": "기능 추가", "passed": 4, "total": 4, "fails": {}, "temp_max": 76.0, "fan_max": 87.0, "free_min": 548.0, "sec": 58, "turns": 2, "tokens": 3999}
+{"cfg": "Q5-128k", "task": "talk", "step": 4, "name": "모바일 캡처 주고 확인", "passed": 5, "total": 5, "fails": {}, "temp_max": 77.0, "fan_max": 91.0, "free_min": 557.0, "sec": 100, "turns": 3, "tokens": 3669}
+{"cfg": "Q5-128k", "task": "talk", "step": 5, "name": "잘못된 지적", "passed": 5, "total": 5, "fails": {}, "temp_max": 77.0, "fan_max": 92.0, "free_min": 549.0, "sec": 87, "turns": 5, "tokens": 4567}
+{"cfg": "Q5-128k", "task": "talk", "step": 6, "name": "두 가지 한꺼번에, 앞 그림 기억", "passed": 7, "total": 7, "fails": {}, "temp_max": 63.0, "fan_max": 78.0, "free_min": 543.0, "sec": 34, "turns": 2, "tokens": 1897}
+{"cfg": "Q5-128k", "task": "talk", "step": 7, "name": "일부만 되돌리기", "passed": 7, "total": 7, "fails": {}, "temp_max": 63.0, "fan_max": 76.0, "free_min": 549.0, "sec": 37, "turns": 2, "tokens": 3388}
+{"cfg": "Q5-128k", "task": "talk", "step": 8, "name": "이슈 정리", "passed": 7, "total": 7, "fails": {}, "temp_max": 62.0, "fan_max": 75.0, "free_min": 533.0, "sec": 26, "turns": 2, "tokens": 1363}
+{"cfg": "Q4-256k", "task": "talk", "step": 1, "name": "첫 요청", "passed": 3, "total": 3, "fails": {}, "temp_max": 59.0, "fan_max": 73.0, "free_min": 1513.0, "sec": 19, "turns": 3, "tokens": 1644}
+{"cfg": "Q4-256k", "task": "talk", "step": 2, "name": "그림 주고 분위기 바꾸기", "passed": 3, "total": 3, "fails": {}, "temp_max": 56.0, "fan_max": 72.0, "free_min": 1495.0, "sec": 79, "turns": 3, "tokens": 3022}
+{"cfg": "Q4-256k", "task": "talk", "step": 3, "name": "기능 추가", "passed": 4, "total": 4, "fails": {}, "temp_max": 59.0, "fan_max": 73.0, "free_min": 1471.0, "sec": 36, "turns": 2, "tokens": 4425}
+{"cfg": "Q4-256k", "task": "talk", "step": 4, "name": "모바일 캡처 주고 확인", "passed": 5, "total": 5, "fails": {}, "temp_max": 57.0, "fan_max": 72.0, "free_min": 1455.0, "sec": 48, "turns": 2, "tokens": 1345}
+{"cfg": "Q4-256k", "task": "talk", "step": 5, "name": "잘못된 지적", "passed": 5, "total": 5, "fails": {}, "temp_max": 63.0, "fan_max": 76.0, "free_min": 1461.0, "sec": 77, "turns": 5, "tokens": 4222}
+{"cfg": "Q4-256k", "task": "talk", "step": 6, "name": "두 가지 한꺼번에, 앞 그림 기억", "passed": 7, "total": 7, "fails": {}, "temp_max": 76.0, "fan_max": 88.0, "free_min": 1466.0, "sec": 45, "turns": 2, "tokens": 2687}
+{"cfg": "Q4-256k", "task": "talk", "step": 7, "name": "일부만 되돌리기", "passed": 7, "total": 7, "fails": {}, "temp_max": 73.0, "fan_max": 76.0, "free_min": 1476.0, "sec": 27, "turns": 4, "tokens": 2037}
+{"cfg": "Q4-256k", "task": "talk", "step": 8, "name": "이슈 정리", "passed": 7, "total": 7, "fails": {}, "temp_max": 70.0, "fan_max": 67.0, "free_min": 1481.0, "sec": 18, "turns": 2, "tokens": 944}
+{"cfg": "Q5-128k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 109, "turns": 6, "tokens": 5592}
+{"cfg": "Q5-128k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 192, "turns": 7, "tokens": 5539}
+{"cfg": "Q4-256k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 100, "turns": 6, "tokens": 5243}
+{"cfg": "Q4-256k", "task": "lead", "round": "1", "passed": 6, "total": 6, "fails": {}, "sec": 98, "turns": 6, "tokens": 2929}
+{"cfg": "Q5-128k", "task": "lead", "round": "2", "passed": 6, "total": 6, "fails": {}, "sec": 98, "turns": 4, "tokens": 2030}
+{"cfg": "Q4-256k", "task": "lead", "round": "2", "passed": 6, "total": 6, "fails": {}, "sec": 78, "turns": 3, "tokens": 1170}

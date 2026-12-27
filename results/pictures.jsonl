@@ -1,0 +1,25 @@
+{"task": "eyes", "cfg": "F16 CPU, 128K f16", "pic": "d-top.png", "rep": 1, "free": 1009.0, "sec": 53.4, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "F16 CPU, 128K f16", "pic": "d-top.png", "rep": 2, "free": 1009.0, "sec": 58.1, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "F16 CPU, 128K f16", "pic": "m-top.png", "rep": 1, "free": 1009.0, "sec": 22.7, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "F16 CPU, 128K f16", "pic": "m-top.png", "rep": 2, "free": 1009.0, "sec": 23.6, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "F16 CPU, 128K f16", "test": "code", "passed": 7, "sec": 61, "read_tps": 1123, "gen_tps": 108.7, "watt": 278, "temp_avg": 63, "temp_max": 72.0, "fan_avg": 52, "fan_max": 70.0, "free": 983.0}
+{"task": "eyes", "cfg": "INT4 CPU, 128K f16", "pic": "d-top.png", "rep": 1, "free": 1009.0, "sec": 67.5, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 CPU, 128K f16", "pic": "d-top.png", "rep": 2, "free": 1009.0, "sec": 68.6, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 CPU, 128K f16", "pic": "m-top.png", "rep": 1, "free": 1009.0, "sec": 28.9, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 CPU, 128K f16", "pic": "m-top.png", "rep": 2, "free": 1009.0, "sec": 29.6, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 CPU, 128K f16", "test": "code", "passed": 7, "sec": 59, "read_tps": 1131, "gen_tps": 98.5, "watt": 277, "temp_avg": 64, "temp_max": 73.0, "fan_avg": 54, "fan_max": 76.0, "free": 984.0}
+{"task": "eyes", "cfg": "INT4 GPU, 128K q8", "pic": "d-top.png", "rep": 1, "free": 241.0, "sec": 16.2, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 GPU, 128K q8", "pic": "d-top.png", "rep": 2, "free": 241.0, "sec": 16.0, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 GPU, 128K q8", "pic": "m-top.png", "rep": 1, "free": 241.0, "sec": 6.9, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 GPU, 128K q8", "pic": "m-top.png", "rep": 2, "free": 241.0, "sec": 6.4, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 GPU, 128K q8", "test": "code", "passed": 7, "sec": 71, "read_tps": 242, "gen_tps": 77.3, "watt": 277, "temp_avg": 74, "temp_max": 77.0, "fan_avg": 84, "fan_max": 93.0, "free": 167.0}
+{"task": "eyes", "cfg": "INT4 GPU, 192K q8", "pic": "d-top.png", "rep": 1, "free": 420.0, "sec": 11.4, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 GPU, 192K q8", "pic": "d-top.png", "rep": 2, "free": 420.0, "sec": 11.2, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 GPU, 192K q8", "pic": "m-top.png", "rep": 1, "free": 420.0, "sec": 6.0, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 GPU, 192K q8", "pic": "m-top.png", "rep": 2, "free": 420.0, "sec": 5.9, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 GPU, 192K q8", "test": "code", "passed": 7, "sec": 72, "read_tps": 419, "gen_tps": 82.4, "watt": 278, "temp_avg": 74, "temp_max": 76.0, "fan_avg": 82, "fan_max": 90.0, "free": 276.0}
+{"task": "eyes", "cfg": "INT4 GPU, 256K q8", "pic": "d-top.png", "rep": 1, "free": 56.0, "sec": 7.9, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 GPU, 256K q8", "pic": "d-top.png", "rep": 2, "free": 56.0, "sec": 7.7, "found": 15, "of": 16}
+{"task": "eyes", "cfg": "INT4 GPU, 256K q8", "pic": "m-top.png", "rep": 1, "free": 56.0, "sec": 5.5, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 GPU, 256K q8", "pic": "m-top.png", "rep": 2, "free": 56.0, "sec": 4.4, "found": 7, "of": 7}
+{"task": "eyes", "cfg": "INT4 GPU, 256K q8", "test": "code", "passed": 7, "sec": 57, "read_tps": 1056, "gen_tps": 89.0, "watt": 278, "temp_avg": 73, "temp_max": 76.0, "fan_avg": 78, "fan_max": 90.0, "free": 16.0}
