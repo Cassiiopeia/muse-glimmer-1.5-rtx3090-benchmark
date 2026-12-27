@@ -3,61 +3,836 @@
 <title>Muse Glimmer 1.5 on an RTX 3090: explore every measurement</title>
 <meta name="description" content="Speed, accuracy, watts, temperature, fan noise and context of Muse Glimmer 1.5 30B on one RTX 3090. Interactive charts and full tables.">
 <style>
-:root{--page:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--s1:#257de0;--s2:#f47230;--s3:#00b894;--good:#006c10;--bad:#b3261e;--wash:#eef4fd}
-@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--s1:#338ced;--s2:#e76624;--s3:#00a888;--good:#53c556;--bad:#eb6263;--wash:#1b2a3d}}
-*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif}
-header,main,footer{max-width:1120px;margin:auto;padding:0 20px}header{padding-top:36px}h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0 0 8px}header p{margin:0;color:var(--ink2);max-width:70ch}
-nav{position:sticky;top:0;background:var(--page);z-index:2;display:flex;gap:6px;overflow:auto;padding:16px 20px;max-width:1120px;margin:auto}
-button{font:inherit;color:inherit;background:none;border:1px solid var(--grid);border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap}button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
-.lang{margin-left:auto}section{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:40px}.card{background:var(--card);border:1px solid var(--grid);border-radius:14px;padding:18px;min-width:0}.wide{grid-column:1/-1}.card h2{font-size:17px;margin:0}.card p{margin:4px 0 10px;color:var(--ink2);font-size:14px}
-svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink2);font-size:12px}svg .v{fill:var(--ink);font-weight:600}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--ink2);font-size:13px;margin-bottom:6px}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid);white-space:nowrap}th{color:var(--ink2);font-weight:600}details{margin-top:10px}summary{cursor:pointer;color:var(--ink2);font-size:13.5px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{border:1px solid var(--grid);border-radius:12px;padding:14px}.tile b{display:block;font-size:26px;line-height:1.2}.tile span{color:var(--ink2);font-size:13px}
-.pick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.answer{background:var(--wash);border-radius:12px;padding:16px}.answer b{font-size:18px}.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
-#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:10px;padding:8px 11px;font-size:13px;box-shadow:0 6px 24px #0003;opacity:0;z-index:5;max-width:260px}#tip div b{margin-right:6px}#tip i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
-footer{padding:10px 20px 50px;color:var(--ink2);font-size:14px}a{color:var(--s1)}@media(max-width:760px){section{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}}
+:root {
+  color-scheme: light;
+  --page: #F6F5F1;
+  --surface: #FFFFFF;
+  --hero: #EAF0FC;
+  --ink: #142134;
+  --muted: #4C5C71;
+  --border: #D7DEE9;
+  --axis: #697A91;
+  --track: #E7EDF5;
+  --accent: #2354B8;
+  --on-accent: #FFFFFF;
+  --s1: #2163C5;
+  --s2: #A84C00;
+  --s3: #773F97;
+  --good: #136647;
+  --bad: #A02E24;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #10151D;
+    --surface: #171F2B;
+    --hero: #202F4C;
+    --ink: #EDF3FC;
+    --muted: #B2C0D2;
+    --border: #39475D;
+    --axis: #8699B5;
+    --track: #283449;
+    --accent: #A8C2FF;
+    --on-accent: #142134;
+    --s1: #80B3FF;
+    --s2: #FFAC61;
+    --s3: #D9A3F1;
+    --good: #83DCAB;
+    --bad: #FFA498;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 16px/1.55 system-ui, "Segoe UI", "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
+}
+header, nav, main, footer {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 32px);
+}
+header { padding-top: clamp(24px, 5vw, 56px); }
+h1, h2, p { margin: 0; }
+h1 {
+  max-width: 21ch;
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 760;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+:lang(ko) h1, :lang(ko) h2 { word-break: keep-all; }
+h2 { font-size: 20px; font-weight: 700; line-height: 1.25; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.mast { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.scope { color: var(--muted); font-size: 13px; font-weight: 650; }
+#lead { color: var(--muted); max-width: 60ch; margin-top: 10px; }
+nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 20px 16px;
+}
+.control, .action, .inspect {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.control:hover, .action:hover, .inspect:hover { border-color: var(--accent); }
+.control[aria-pressed="true"], .primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.lang { flex: none; }
+.action { display: inline-flex; align-items: center; text-decoration: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+.layout { columns: 2; column-gap: 16px; }
+.layout > * { break-inside: avoid; margin-bottom: 16px; }
+.layout > .wide { column-span: all; margin-top: 16px; }
+.layout > .wide:first-child { margin-top: 0; }
+.wide .layout { columns: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.choose {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.gallery img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); margin-top: 16px; }
+.wide { grid-column: 1 / -1; }
+.panel, .proof {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.proof { border-radius: 24px; background: var(--hero); }
+.intro { margin-top: 6px; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.proof .intro { color: var(--ink); }
+.proof-number {
+  display: block;
+  margin-block: 10px 6px;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.02;
+  font-weight: 760;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+.proof-number small { font-size: .4em; letter-spacing: 0; }
+.proof-label { color: var(--muted); font-size: 14px; }
+.proof h2 + .intro { margin-top: 10px; }
+.proof dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-top: 14px;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--border);
+}
+.proof dt { color: var(--muted); font-size: 13px; }
+.proof dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+fieldset { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+legend { margin-bottom: 6px; padding: 0; color: var(--muted); font-size: 14px; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.plot { display: grid; gap: 14px; margin-top: 18px; }
+.bar-group { min-width: 0; }
+.group-label { margin-bottom: 4px; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  text-align: start;
+  font-size: 13px;
+}
+.bar-label { color: var(--muted); overflow-wrap: anywhere; }
+.bar-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.track { grid-column: 1 / -1; display: block; height: 8px; border-radius: 3px; background: var(--track); }
+.fill { display: block; height: 100%; border-radius: inherit; background: var(--s1); }
+.series-1 {
+  background: repeating-linear-gradient(135deg, var(--s2) 0 3px, transparent 3px 5px);
+}
+.series-2 {
+  background: radial-gradient(circle, var(--s3) 1.6px, transparent 1.9px) 0 0 / 5px 5px;
+}
+
+.timeline { display: block; width: 100%; height: auto; margin-top: 12px; touch-action: pan-y; }
+.timeline text { font-size: 12px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.inspect { margin-top: 8px; }
+.scroll { max-width: 100%; overflow-x: auto; margin-top: 8px; }
+.scroll:focus-visible { outline-offset: -2px; }
+.scroll-note { margin-top: 10px; color: var(--muted); font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: start; white-space: nowrap; }
+thead th { color: var(--muted); font-weight: 650; background: var(--page); }
+tbody th { font-weight: 600; }
+details { margin-top: 14px; border-top: 1px solid var(--border); }
+summary { padding-block: 10px; cursor: pointer; color: var(--accent); font-size: 14px; font-weight: 650; }
+.ok { color: var(--good); font-weight: 700; }
+.no { color: var(--bad); font-weight: 700; }
+
+#tip {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  max-width: min(290px, calc(100vw - 20px));
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--axis);
+  border-radius: 9px;
+  box-shadow: 0 6px 22px #0003;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+footer { padding-block: 28px 40px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 700px) {
+  .layout { columns: 1; }
+  .choose, .wide .layout { grid-template-columns: minmax(0, 1fr); }
+  nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 </style></head><body>
 <header><h1 id="title"></h1><p id="lead"></p></header><nav id="nav" aria-label="Topics"></nav><main id="main"></main>
 <footer><a href="https://github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark">GitHub</a> · <span id="foot"></span></footer><div id="tip" role="status"></div>
 <script>
 const D=/*DATA*/;
-let L=(navigator.language||'').startsWith('ko')&&location.hash.includes('ko')?1:0,tab='pick',goal=0,card=0;
-const T=(e,k)=>L?k:e,$=(t,p={},...c)=>{const n=document.createElement(t);for(const k in p)k in n&&k!=='list'?n[k]=p[k]:n.setAttribute(k,p[k]);n.append(...c);return n},NS='http://www.w3.org/2000/svg',S=(t,p={},x)=>{const n=document.createElementNS(NS,t);for(const k in p)n.setAttribute(k,p[k]);if(x!=null)n.textContent=x;return n},C=['var(--s1)','var(--s2)','var(--s3)'],fmt=v=>v==null?'-':typeof v==='number'?v.toLocaleString('en-US',{maximumFractionDigits:1}):v,tip=document.getElementById('tip');
-const size=w=>innerWidth<760?340:w?1040:520;
-function show(e,head,rows){tip.replaceChildren($('div',{style:'color:var(--ink2)'},head),...rows.map(([c,v,n])=>{const k=$('i');k.style.background=c;return $('div',{},k,$('b',{},v),n)}));const w=tip.offsetWidth,x=Math.min(e.clientX+14,innerWidth-w-10);tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px';tip.style.opacity=1}
-const hide=()=>tip.style.opacity=0;
-const table=(h,r)=>$('div',{className:'scroll'},$('table',{},$('thead',{},$('tr',{},...h.map(x=>$('th',{},x)))),$('tbody',{},...r.map(q=>$('tr',{},...q.map(c=>c instanceof Node?$('td',{},c):$('td',{},fmt(c))))))));
-const card_=(t,p,body,wide)=>$('div',{className:'card'+(wide?' wide':'')},$('h2',{},t),$('p',{},p),...[].concat(body));
-const more=(h,r)=>$('details',{},$('summary',{},T('Show as a table','표로 보기')),table(h,r));
-function line(xs,series,unit,opt={}){const W=size(opt.wide),H=250,l=46,r=16,t=16,b=30,all=series.flatMap(s=>s.y).filter(v=>v!=null),lo=opt.min??0,hi=opt.max??Math.max(...all)*1.15,X=i=>l+(W-l-r)*(opt.pos?opt.pos[i]:xs.length<2?.5:i/(xs.length-1)),Y=v=>H-b-(H-t-b)*(v-lo)/(hi-lo),g=S('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':opt.label||''});
- for(let i=0;i<5;i++){const v=lo+(hi-lo)*i/4;g.append(S('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:i?'var(--grid)':'var(--axis)'}),S('text',{x:l-8,y:Y(v)+4,'text-anchor':'end'},Math.round(v).toLocaleString()))}
- const labels=[];const step=Math.ceil(xs.length/8);xs.forEach((x,i)=>{if(i%step===0)g.append(S('text',{x:X(i),y:H-8,'text-anchor':'middle'},x))});
- series.forEach((s,k)=>{let d='',on=false;s.y.forEach((v,i)=>{if(v==null){on=false;return}d+=(on?'L':'M')+X(i)+' '+Y(v);on=true});g.append(S('path',{d,fill:'none',stroke:C[k],'stroke-width':2,'stroke-linejoin':'round'}));if(xs.length<12)s.y.forEach((v,i)=>{if(v!=null)g.append(S('circle',{cx:X(i),cy:Y(v),r:4.5,fill:C[k],stroke:'var(--card)','stroke-width':2}))});if(xs.length<12){const i=s.y.map(v=>v!=null).lastIndexOf(true),y=Y(s.y[i])-10;if(!labels.some(q=>Math.abs(q-y)<14)){labels.push(y);g.append(S('text',{x:X(i),y,'text-anchor':'middle',class:'v'},fmt(s.y[i])))}}});
- const cur=S('line',{y1:t,y2:H-b,stroke:'var(--axis)',opacity:0});g.append(cur);const hit=S('rect',{x:l-12,y:0,width:W-l-r+24,height:H,fill:'transparent',tabindex:0});let at=0;const go=(i,e)=>{at=i;cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));cur.setAttribute('opacity',1);show(e,(opt.x||'')+xs[i],series.map((s,k)=>[C[k],fmt(s.y[i])+(s.y[i]==null?'':' '+unit),s.n]))};
- hit.addEventListener('pointermove',e=>{const q=g.getBoundingClientRect(),x=(e.clientX-q.left)*W/q.width;let i=0;xs.forEach((_,j)=>{if(Math.abs(X(j)-x)<Math.abs(X(i)-x))i=j});go(i,e)});hit.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const q=g.getBoundingClientRect(),i=Math.max(0,Math.min(xs.length-1,at+d));go(i,{clientX:q.left+X(i)*q.width/W,clientY:q.top+30})});for(const n of['pointerleave','blur'])hit.addEventListener(n,()=>{hide();cur.setAttribute('opacity',0)});g.append(hit);
- const legend=series.length>1?[$('div',{className:'legend'},...series.map((s,k)=>{const i=$('i');i.style.background=C[k];return $('span',{},i,s.n)}))]:[];return[...legend,g]}
-function bars(rows,unit,opt={}){const W=size(opt.wide),h=30,l=W<400?170:opt.left||190,hi=Math.max(...rows.map(r=>r.v))*1.18,g=S('svg',{viewBox:`0 0 ${W} ${rows.length*h+6}`,role:'img'});rows.forEach((r,i)=>{const y=i*h+4,w=Math.max(4,(W-l-10)*r.v/hi);g.append(S('text',{x:l-10,y:y+16,'text-anchor':'end'},r.n),S('path',{d:`M${l} ${y+3}h${w-4}a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-${w-4}z`,fill:'var(--s1)',opacity:r.best||!opt.dim?1:.45}),S('text',{x:l+w+7,y:y+16,class:'v'},fmt(r.v)+(unit?' '+unit:'')));const z=S('rect',{x:0,y:y-2,width:W,height:h,fill:'transparent',tabindex:0}),f=e=>{const q=z.getBoundingClientRect();show(e.clientX?e:{clientX:q.left+q.width/2,clientY:q.top},r.n,[['var(--s1)',fmt(r.v)+' '+unit,r.t||'']])};z.addEventListener('pointermove',f);z.addEventListener('focus',f);z.addEventListener('pointerleave',hide);z.addEventListener('blur',hide);g.append(z)});return g}
-const yes=v=>$('span',{className:v?'ok':'no'},v?'✓ '+T('holds','유지됨'):'✗ '+T('too hot','너무 뜨거움'));
-const V={
-pick(){const G=[[T('Fastest coding','가장 빠른 코딩'),0],[T('Long conversations','아주 긴 대화'),1],[T('Quiet room','조용한 방'),2],[T('Two workers','작업자 둘'),3]],A=card?[T('llama.cpp, the largest file that leaves about 1GB of graphics memory free, KV cache q8_0','llama.cpp, 그래픽 메모리가 1GB쯤 남는 가장 큰 파일, 대화 기억 q8_0'),T('We tested only the RTX 3090 in depth, so there are no numbers here for your card. Please share yours.','깊게 시험한 카드는 3090뿐이라 이 카드의 숫자는 없습니다. 결과를 알려주시면 큰 도움이 됩니다.')]:[
- [T('turbo-win, Q5, 192K, xhigh, 280W','turbo-win, Q5, 192K, xhigh, 280W'),T('138 tok/s for code, 52 of 52 checks on the first try. Peak 78°C in coding tasks.','코드 138 tok/s, 검사 52개를 모두 첫 시도에 통과. 코딩 중 최고 78°C.')],
- [T('llama.cpp, Q5, 256K, KV cache q8_0, 280W','llama.cpp, Q5, 256K, 대화 기억 q8_0, 280W'),T('87 tok/s for code and 1,033 tok/s for reading. About 0.5GB of graphics memory stays free.','코드 87 tok/s, 읽기 1,033 tok/s. 그래픽 메모리는 0.5GB쯤 남습니다.')],
- [T('200W with the fan at 60%, or 220W with the fan at 70%','200W에 팬 60%, 또는 220W에 팬 70%'),T('The only two settings that stayed cool for 15 minutes and longer in our fan test. Without a draft model 16 and 21 tok/s.','팬 시험에서 15분 넘게 온도가 유지된 두 설정입니다. 초안 모델 없이 16, 21 tok/s였습니다.')],
- [T('llama.cpp, Q4, two slots with 128K each, 280W','llama.cpp, Q4, 128K 두 자리, 280W'),T('Four tasks in 22 minutes instead of 25, 37 of 37 checks with a paid model as the reviewer.','일 네 개를 25분 대신 22분에. 유료 모델이 검토해서 검사 37개를 모두 통과.')]][goal];
- const b=(x,i,on,f)=>$('button',{type:'button','aria-pressed':on,onclick:()=>{f(i);draw()}},x);
- return[card_(T('What should I use?','뭘 쓰면 되나요?'),T('Choose your card and what matters most.','그래픽카드와 가장 중요한 것을 고르세요.'),[$('div',{className:'pick'},b('RTX 3090',0,!card,i=>card=i),b(T('Another card','다른 그래픽카드'),1,!!card,i=>card=i)),$('div',{className:'pick'},...(card?[]:G.map(([x,i])=>b(x,i,goal===i,j=>goal=j)))),$('div',{className:'answer'},$('b',{},A[0]),$('p',{style:'margin:6px 0 0;color:inherit'},A[1]))],1),
- card_(T('The best setup in numbers','가장 좋은 설정의 숫자'),'turbo-win, Q5, 192K, 280W',$('div',{className:'tiles'},...[['138 tok/s',T('writing code','코드 쓰기')],['52 / 52',T('checks on the first try','첫 시도 통과')],['17 min',T('for six hard tasks','어려운 문제 6개')],['192K',T('tokens of context','컨텍스트')]].map(([a,b])=>$('div',{className:'tile'},$('b',{},a),$('span',{},b)))),1)]},
-speed(){const a=D.steps,x=[T('no draft','초안 없음'),'DFlash-2','turbo-win'];return[card_(T('Writing speed step by step','단계별 쓰기 속도'),'Q5, 280W, tok/s',[...line(x,[{n:T('code','코드'),y:a.map(s=>s.code)},{n:T('reasoning','추론'),y:a.map(s=>s.grid)},{n:T('after a long text','긴 글 뒤'),y:a.map(s=>s.long)}],'tok/s'),more(['',T('code','코드'),T('reasoning','추론'),T('after a long text','긴 글 뒤')],a.map((s,i)=>[x[i],s.code,s.grid,s.long]))]),card_(T('Reading a text of 85,000 tokens','8.5만 토큰 읽기'),'tok/s',[...line(x,[{n:T('reading','읽기'),y:a.map(s=>s.read)}],'tok/s'),more(['','tok/s'],a.map((s,i)=>[x[i],s.read]))]),card_(T('Every setup','모든 설정'),T('Code, 280W. Higher is better.','코드 쓰기, 280W. 높을수록 좋습니다.'),[bars(D.speeds.map(s=>({n:s.name,v:s.code,best:s.name.includes('turbo')})),'tok/s',{left:230,dim:1,wide:1}),more([T('Setup','설정'),T('code','코드'),T('reasoning','추론'),T('long, writing','긴 글 쓰기'),T('long, reading','긴 글 읽기'),T('free memory, MiB','남은 메모리, MiB')],D.speeds.map(s=>[s.name,s.code,s.grid,s.long,s.read,s.free]))],1)]},
-accuracy(){return[card_(T('Hard coding tasks, first try','어려운 코딩, 첫 시도'),T('Checks passed out of 52','52개 중 통과한 수'),bars(D.coding.map(c=>({n:c.name,v:c.first,best:c.first===52})),'/ 52',{left:220,dim:1})),card_(T('Time until everything passed','전부 통과할 때까지'),T('Minutes for six tasks. Lower is better.','여섯 문제, 분. 낮을수록 좋습니다.'),bars(D.coding.map(c=>({n:c.name,v:c.min,best:c.first===52})),T('min','분'),{left:220,dim:1})),card_(T('Every single run','실행 기록 전부'),T('Coding and screen tasks. "Fix" means that the model got the list of failed checks.','코딩과 화면 문제. "fix"는 틀린 항목을 알려준 뒤의 수정입니다.'),table([T('Task','문제'),T('Setup','설정'),T('Run','회차'),T('Try','시도'),T('Passed','통과'),T('Seconds','초'),'tok/s',T('Peak °C','최고 °C'),T('Fan %','팬 %')],D.runs),1),card_(T('Eleven real bugs, by thinking effort','실제 버그 11개, 생각 강도별'),T('250W, no draft model, tool: Pi. ● first try, ◐ after one retry, ○ not solved, and the seconds of the first try.','250W, 초안 모델 없음, 도구는 Pi. ● 한 번에, ◐ 재시도 후, ○ 실패, 숫자는 첫 시도의 초.'),[table([T('Bug','버그'),...Object.keys(D.bugs.runs)],D.bugs.tasks.map((t,i)=>[t,...Object.values(D.bugs.runs).map(r=>({first:'● ',retry:'◐ ',no:'○ '})[r[i].result]+r[i].first_try_seconds+' s')])),$('br'),table([T('Effort','강도'),T('first try','한 번에'),T('with retry','재시도 포함'),T('median s','중앙값 초'),T('tokens','토큰'),'W',T('peak °C','최고 °C'),T('fan avg / max %','팬 평균 / 최고 %')],D.bugs.summary.map(s=>[s.effort,s.first_try,s.with_retry,s.median_seconds,s.median_tokens,s.watt,s.peak_temp,s.fan_avg+' / '+s.fan_max]))],1)]},
-heat(){const p=D.power,f=p.long_fan_test.filter(x=>x.holds||x.fan===70).sort((a,b)=>a.watt-b.watt),h=[...p.high_power_test].reverse(),c=D.ctxheat;return[card_(T('Watts and temperature in the fan test','팬 시험: 와트와 온도'),T('15 minutes and longer, or stopped at the limit. Fan 60% at 200W, 70% at 220W and 250W.','15분 이상, 또는 한도에서 중단. 200W는 팬 60%, 220W와 250W는 70%.'),line(f.map(x=>x.watt+'W'),[{n:'GPU',y:f.map(x=>x.gpu)},{n:T('hot spot','핫스팟'),y:f.map(x=>x.hotspot)},{n:T('memory','메모리'),y:f.map(x=>x.memory)}],'°C',{min:40,max:100})),card_(T('Watts and writing speed','와트와 쓰기 속도'),T('No draft model. 200 to 250W from the fan test, 280W and above from short runs with another Q5 file.','초안 모델 없음. 200~250W는 팬 시험, 280W부터는 다른 Q5 파일로 짧게 잰 값.'),line([...f.map(x=>x.watt+'W'),...h.map(x=>x.watt+'W')],[{n:'tok/s',y:[...f.map(x=>x.tok_s),...h.map(x=>x.one)]}],'tok/s')),
- card_(T('Which fan speed is enough?','팬은 얼마나 돌려야 하나?'),T('Limits: GPU 82°C or memory 100°C. No sound meter was used, so read the fan speed as the measure of noise.','한도는 GPU 82°C 또는 메모리 100°C. 소음계는 쓰지 않아 팬 속도를 소음의 기준으로 보세요.'),table(['W',T('fan','팬'),'RPM','GPU °C',T('hot spot °C','핫스팟 °C'),T('memory °C','메모리 °C'),'tok/s',T('result','결과')],p.long_fan_test.map(x=>[x.watt,x.fan+'%',x.rpm,x.gpu,x.hotspot,x.memory,x.tok_s,yes(x.holds)])),1),
- card_(T('First round, short steps','1차, 짧게 잰 값'),T('Up to 7 minutes each','단계마다 최대 7분'),table(['W',T('fan','팬'),T('seconds','초'),'GPU °C',T('memory °C','메모리 °C'),'tok/s',T('result','결과')],p.short_fan_test.map(x=>[x.watt,x.fan+'%',x.seconds,x.gpu,x.memory,x.tok_s,yes(x.holds)]))),card_(T('High power: 280 to 420W','높은 전력: 280~420W'),T('More than 280W brought little. The PC switched off once at 320W.','280W를 넘겨도 이득이 작았습니다. 320W에서 PC가 한 번 꺼졌습니다.'),table(['W',T('one','1개'),T('two, each','2개, 각각'),T('two, sum','2개, 합계'),T('peak °C','최고 °C')],p.high_power_test.map(x=>[x.watt,x.one,x.two_each,x.two_sum,x.peak_gpu]))),
- card_(T('250W against 280W, long text','250W와 280W, 긴 글'),T('Reading 85,000 tokens and writing','8.5만 토큰을 읽고 쓰기'),table([T('context','컨텍스트'),'W',T('read','읽기'),T('write','쓰기'),T('seconds','초'),T('peak °C','최고 °C'),T('fan avg / max','팬 평균 / 최고')],c.map(x=>[x.ctx,x.cap,x.read,x.write,x.sec,x.temp,x.fan])),1),card_(T('Heat by setup and kind of work','설정과 작업별 온도'),T('280W. Average and highest values of all runs.','280W. 모든 실행의 평균과 최고값.'),table([T('Setup','설정'),T('work','작업'),T('runs','횟수'),T('avg °C','평균 °C'),T('peak °C','최고 °C'),T('fan avg %','팬 평균 %'),T('fan max %','팬 최고 %'),'W'],D.heat),1),
- card_(T('A whole night','하룻밤 전체'),T('Every point is one minute. Pauses are model changes and picture reading on the processor.','점 하나가 1분입니다. 내려간 곳은 모델 교체와 CPU 이미지 읽기입니다.'),[...line(D.night.t,[{n:T('temperature, °C','온도, °C'),y:D.night.temp},{n:T('fan, %','팬, %'),y:D.night.fan}],'',{max:100,wide:1}),$('br'),...line(D.night.t,[{n:T('power, W','전력, W'),y:D.night.watt}],'W',{max:320,wide:1})],1)]},
-context(){const k=['128K','192K','256K'],n=T('not compressed (f16)','압축 안 함 (f16)'),q=T('compressed (q8)','압축 (q8)'),c=D.context;return[card_(T('Reading speed','읽기 속도'),'tok/s, Q5 + DFlash-2',line(k,[{n,y:c.f16.map(x=>x?.read)},{n:q,y:c.q8.map(x=>x?.read)}],'tok/s')),card_(T('Free graphics memory','남은 그래픽 메모리'),'MiB',line(k,[{n,y:c.f16.map(x=>x?.free)},{n:q,y:c.q8.map(x=>x?.free)}],'MiB')),card_(T('512K on 24GB','24GB에서 512K'),T('It starts, but it is too slow to be useful. No draft model.','켜지지만 쓰기에는 너무 느립니다. 초안 모델 없음.'),table([T('context','컨텍스트'),'KV',T('free MiB','남은 MiB'),T('read','읽기'),T('write','쓰기'),T('85K tokens, s','8.5만 토큰, 초'),T('numbers found','찾은 숫자')],D.k512.map(x=>[x.context,x.kv,x.free_vram_mib,x.read_tok_s,x.write_tok_s,x.seconds_85k,x.numbers_found])),1)]},
-effort(){const e=D.effort,k=e.map(x=>x.effort);return[card_(T('Time for one puzzle','문제 하나를 푸는 시간'),T('Seconds, Q5, 280W, no draft model','초, Q5, 280W, 초안 모델 없음'),line(k,[{n:'s',y:e.map(x=>x.sec)}],'s')),card_(T('Tokens written','쓴 토큰'),T('Higher effort means longer thinking, not slower writing.','강도가 높으면 느리게 쓰는 게 아니라 더 오래 생각합니다.'),line(k,[{n:'tokens',y:e.map(x=>x.gen)}],'tokens')),card_(T('Details','자세히'),'',table([T('effort','강도'),T('answer','정답'),T('seconds','초'),T('tokens','토큰'),'tok/s',T('avg °C','평균 °C'),T('peak °C','최고 °C'),T('fan avg / max','팬 평균 / 최고')],e.map(x=>[x.effort,x.ok?'✓':'✗',x.sec,x.gen,x.tps,x.tavg,x.temp,x.fan])),1),card_(T('Tiny tasks: Pi and omp','짧은 작업: Pi와 omp'),T('Seconds, low effort, 250W','초, low, 250W'),table(['','Pi','omp'],D.tiny.map(x=>[x.task,x.pi,x.omp])),1)]}};
-const N={pick:['Choose','고르기'],speed:['Speed','속도'],accuracy:['Accuracy','정확도'],heat:['Watts, heat, noise','와트, 온도, 소음'],context:['Context and memory','컨텍스트와 메모리'],effort:['Thinking effort','생각 강도']};
-function draw(){document.documentElement.lang=T('en','ko');title.textContent=T('Muse Glimmer 1.5 on an RTX 3090: every measurement','RTX 3090의 Muse Glimmer 1.5: 모든 측정값');lead.textContent=T('Speed, accuracy, watts, temperature and fan noise of one ordinary PC. Point at a chart for the exact numbers.','평범한 PC 한 대에서 잰 속도, 정확도, 와트, 온도, 팬 소음입니다. 그래프에 마우스를 올리면 정확한 값이 나옵니다.');foot.textContent=T('Measured in December 2026. Most values come from one to four runs.','2026년 12월 측정. 대부분 1~4번 실행한 값입니다.');
- nav.replaceChildren(...Object.keys(N).map(k=>$('button',{type:'button','aria-pressed':k===tab,onclick:()=>{tab=k;draw()}},N[k][L])),$('button',{type:'button',className:'lang',onclick:()=>{L=1-L;draw()}},T('한국어','English')));main.replaceChildren($('section',{},...V[tab]()))}
-const nav=document.getElementById('nav'),main=document.getElementById('main'),title=document.getElementById('title'),lead=document.getElementById('lead'),foot=document.getElementById('foot');if(location.hash.includes('ko'))L=1;for(const k in N)if(location.hash.includes(k))tab=k;draw();let was=innerWidth<760;addEventListener('resize',()=>{if(was!==innerWidth<760){was=!was;draw()}});
+const repo = 'https://github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark';
+const page = `${repo}/blob/main/docs/`;
+const setup = `${page}setup.md`;
+const nav = document.getElementById('nav');
+const main = document.getElementById('main');
+const header = document.querySelector('header');
+const footer = document.querySelector('footer');
+const tip = document.getElementById('tip');
+const N = {
+  pick: ['Choose', '고르기'],
+  speed: ['Speed', '속도'],
+  accuracy: ['Accuracy', '정확도'],
+  heat: ['Power & heat', '전력·온도'],
+  context: ['Context', '컨텍스트'],
+  effort: ['Effort', '생각 강도']
+};
+let L = 0;
+let view = 'pick';
+let goal = 0;
+let other = false;
+
+const T = (en, ko) => L ? ko : en;
+const html = (tag, attrs = {}, ...children) => {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    node.setAttribute(key, value);
+  }
+  node.append(...children);
+  return node;
+};
+const svg = (tag, attrs = {}, text = '') => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    node.setAttribute(key, value);
+  }
+  node.textContent = text;
+  return node;
+};
+const fmt = value => value == null ? '—' : typeof value === 'number'
+  ? value.toLocaleString(L ? 'ko-KR' : 'en-US', { maximumFractionDigits: 20 })
+  : String(value);
+const live = html('div', { class: 'sr-only', 'aria-live': 'polite' });
+tip.hidden = true;
+tip.removeAttribute('role');
+tip.setAttribute('aria-hidden', 'true');
+document.body.append(live);
+
+function showTip(text, anchor, pointer, announce = false) {
+  tip.textContent = text;
+  tip.hidden = false;
+  const rect = anchor.getBoundingClientRect();
+  const x = pointer ? pointer.clientX + 12 : rect.left;
+  const y = pointer ? pointer.clientY + 12 : rect.bottom + 8;
+  tip.style.left = `${Math.max(8, Math.min(x, innerWidth - tip.offsetWidth - 8))}px`;
+  const top = y + tip.offsetHeight > innerHeight
+    ? (pointer ? pointer.clientY : rect.top) - tip.offsetHeight - 8 : y;
+  tip.style.top = `${Math.max(8, top)}px`;
+  if (announce) live.textContent = text;
+}
+function hideTip() { tip.hidden = true; }
+addEventListener('keydown', event => {
+  if (event.key === 'Escape') hideTip();
+});
+addEventListener('scroll', hideTip, { passive: true, capture: true });
+addEventListener('resize', hideTip);
+
+function button(label, handler, pressed, className = 'control') {
+  const el = html('button', { type: 'button', class: className }, label);
+  if (pressed != null) el.setAttribute('aria-pressed', pressed);
+  el.addEventListener('click', handler);
+  return el;
+}
+function panel(title, intro, body, wide = false) {
+  return html('section', { class: `panel${wide ? ' wide' : ''}` },
+    html('h2', {}, title), ...(intro ? [html('p', { class: 'intro' }, intro)] : []),
+    ...body);
+}
+function table(title, headers, rows) {
+  const data = html('table', {},
+    html('thead', {}, html('tr', {}, ...headers.map(label =>
+      html('th', { scope: 'col' }, label)))),
+    html('tbody', {}, ...rows.map(row => html('tr', {}, ...row.map((value, index) =>
+      html(index ? 'td' : 'th', index ? {} : { scope: 'row' },
+        value instanceof Node ? value : fmt(value)))))));
+  const region = html('div', { class: 'scroll', role: 'region', 'aria-label': title }, data);
+  const note = html('p', { class: 'scroll-note' },
+    T('Scroll the table horizontally for more columns.', '표를 가로로 스크롤하면 열을 더 볼 수 있습니다.'));
+  note.hidden = true;
+  const observer = new ResizeObserver(() => {
+    const overflow = region.clientWidth > 0 && region.scrollWidth > region.clientWidth;
+    note.hidden = !overflow;
+    if (overflow) region.tabIndex = 0;
+    else region.removeAttribute('tabindex');
+  });
+  observer.observe(region);
+  observer.observe(data);
+  tableObservers.push(observer);
+  return html('div', {}, note, region);
+}
+let tableObservers = [];
+
+function values(title, headers, rows) {
+  return html('details', {},
+    html('summary', {}, T('Show exact values', '정확한 값 보기')),
+    table(title, headers, rows));
+}
+
+function bars(groups, series, unit = '', maximum) {
+  const max = maximum ?? (Math.max(0, ...groups.flatMap(group =>
+    group.v.filter(value => value != null))) || 1);
+  return html('div', { class: 'plot' }, ...groups.map(group =>
+    html('div', { class: 'bar-group' }, html('p', { class: 'group-label' }, group.n),
+      ...group.v.flatMap((value, index) => {
+        if (value == null) return [];
+        const label = series[index];
+        const reading = `${fmt(value)}${unit ? ` ${unit}` : ''}`;
+        const text = `${group.n} · ${label} · ${reading}`;
+        const el = button('', event => {
+          showTip(text, event.currentTarget, null, true);
+        }, null, 'bar');
+        el.setAttribute('aria-label', text);
+        el.append(html('span', { class: 'bar-label' }, label),
+          html('span', { class: 'bar-value' }, reading),
+          html('span', { class: 'track', 'aria-hidden': 'true' },
+            html('span', {
+              class: `fill series-${index}`,
+              style: `width:${100 * value / max}%`
+            })));
+        el.addEventListener('pointerenter', event => {
+          if (event.pointerType !== 'touch') showTip(text, el, event);
+        });
+        el.addEventListener('pointerleave', hideTip);
+        el.addEventListener('focus', () => showTip(text, el));
+        el.addEventListener('blur', hideTip);
+        return [el];
+      }))));
+}
+
+function trace(title, times, samples, unit, max) {
+  const width = 360, height = 145, left = 39, right = 327, top = 12, bottom = 115;
+  const x = i => left + (right - left) * i / Math.max(1, samples.length - 1);
+  const y = value => bottom - (bottom - top) * value / max;
+  const picture = svg('svg', {
+    class: 'timeline', viewBox: `0 0 ${width} ${height}`,
+    role: 'img', 'aria-label': title
+  });
+  for (const tick of [0, max / 2, max]) {
+    picture.append(
+      svg('line', { x1: left, x2: right, y1: y(tick), y2: y(tick), stroke: 'var(--axis)' }),
+      svg('text', { x: left - 6, y: y(tick) + 4, 'text-anchor': 'end' }, fmt(tick))
+    );
+  }
+  for (const i of new Set([0, Math.floor((times.length - 1) / 2), times.length - 1])) {
+    picture.append(svg('text', { x: x(i), y: 136, 'text-anchor': 'middle' }, times[i]));
+  }
+  picture.append(svg('polyline', {
+    points: samples.map((value, i) => `${x(i)},${y(value)}`).join(' '),
+    fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2, 'stroke-linejoin': 'round'
+  }));
+  const marker = svg('circle', { r: 4, fill: 'var(--s1)', stroke: 'var(--surface)', opacity: 0 });
+  picture.append(marker);
+
+  let index = 0;
+  const read = (i, pointer, announce) => {
+    index = Math.max(0, Math.min(i, samples.length - 1));
+    marker.setAttribute('cx', x(index));
+    marker.setAttribute('cy', y(samples[index]));
+    marker.setAttribute('opacity', 1);
+    showTip(`${title} · ${times[index]} · ${fmt(samples[index])} ${unit}`,
+      picture, pointer, announce);
+  };
+  const inspect = button(T('Inspect chart', '그래프 값 확인'),
+    () => read(index, null, true), null, 'inspect');
+  inspect.setAttribute('aria-label',
+    T(`Inspect ${title}. Use left and right arrows to move between times.`,
+      `${title} 값 확인. 왼쪽과 오른쪽 화살표로 시간을 이동합니다.`));
+  inspect.addEventListener('focus', () => read(index, null, true));
+  inspect.addEventListener('blur', () => {
+    hideTip();
+    marker.setAttribute('opacity', 0);
+  });
+  inspect.addEventListener('keydown', event => {
+    const next = {
+      ArrowLeft: index - 1, ArrowRight: index + 1,
+      Home: 0, End: samples.length - 1
+    }[event.key];
+    if (next == null) return;
+    event.preventDefault();
+    read(next, null, true);
+  });
+  function readPointer(event) {
+    const bounds = picture.getBoundingClientRect();
+    const position = (event.clientX - bounds.left) * width / bounds.width;
+    const i = Math.round((position - left) / (right - left) * (samples.length - 1));
+    read(i, event, event.pointerType === 'touch');
+  }
+  picture.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch') readPointer(event);
+  });
+  picture.addEventListener('pointerdown', readPointer);
+  picture.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'touch') return;
+    hideTip();
+    marker.setAttribute('opacity', 0);
+  });
+  picture.addEventListener('pointercancel', hideTip);
+  return html('div', {}, html('p', { class: 'group-label' }, `${title} (${unit})`),
+    picture, inspect);
+}
+
+const FILES = 'Q5 = Q5_K_M · Q4 = Q4_K_M';
+const draft = program => program === 'turbo-win'
+  ? 'DFlash-2 INT4-Q4_K' : 'DFlash-2 Q4_0';
+const cfg = (program, file, context, helper) => `${program} · ${file} · ${context} · ${helper}`;
+const noDraft = () => T('No draft model', '초안 모델 없음');
+const setting = () => T('Setup', '설정');
+const reading = () => T('Reading', '읽기');
+const writing = () => T('Writing', '쓰기');
+const firstTry = () => T('First try', '첫 시도');
+const attempts = () => T('Task', '과제');
+const seconds = () => T('Seconds', '초');
+const minutes = () => T('min', '분');
+const ctxHeat = () => T('Context', '컨텍스트');
+const peak = () => T('Peak GPU °C', 'GPU 최고 °C');
+const fan = () => T('Fan', '팬');
+const free = () => T('Free VRAM (MiB)', '남은 VRAM (MiB)');
+const effortLabel = () => T('Effort', '생각 강도');
+const lists = (rows, name, keys) => rows.map(row => ({
+  n: name(row), v: keys.map(key => row[key])
+}));
+const status = passed => html('span', { class: passed ? 'ok' : 'no' },
+  passed ? T('Held', '유지') : T('Stopped', '중단'));
+
+function choose() {
+  const proof = html('section', { class: 'proof', 'aria-live': 'polite' });
+  const goals = [
+    T('Coding', '코딩'), T('Long conversations', '긴 대화'),
+    T('Quiet room', '조용한 방'), T('Two workers', '작업자 둘')
+  ];
+  const cardGroup = html('fieldset', {}, html('legend', {}, T('Your card', '그래픽 카드')));
+  const goalGroup = html('fieldset', {}, html('legend', {}, T('Your priority', '중요한 것')));
+  const cardButtons = ['RTX 3090', T('Another card', '다른 카드')].map((label, i) =>
+    button(label, () => { other = Boolean(i); update(); }, other === Boolean(i)));
+  const goalButtons = goals.map((label, i) =>
+    button(label, () => { goal = i; update(); }, goal === i));
+  cardGroup.append(html('div', { class: 'options' }, ...cardButtons));
+  goalGroup.append(html('div', { class: 'options' }, ...goalButtons));
+
+  function update() {
+    hideTip();
+    cardButtons.forEach((el, i) => el.setAttribute('aria-pressed', other === Boolean(i)));
+    goalButtons.forEach((el, i) => el.setAttribute('aria-pressed', goal === i));
+    goalGroup.hidden = other;
+    const actions = html('div', { class: 'actions' },
+      html('a', {
+        class: 'action primary',
+        href: other ? `${setup}#2b-any-other-card-or-the-safe-choice-llamacpp`
+          : [setup, setup, `${page}power-and-hardware.md`, `${page}lead-and-workers.md`][goal]
+      }, T('Read the setup', '설정 가이드')),
+      html('a', { class: 'action', href: repo }, T('Star on GitHub', 'GitHub에서 별 주기')));
+    if (other) {
+      proof.replaceChildren(html('h2', {}, T('Start with llama.cpp', 'llama.cpp부터 시작하세요')),
+        html('p', { class: 'intro' },
+          T('Use the largest model file that leaves about 1GB of VRAM free, with q8_0 conversation memory. The benchmark covers one RTX 3090.',
+            'VRAM을 약 1GB 남기는 가장 큰 모델 파일과 q8_0 대화 메모리로 시작하세요. 측정은 RTX 3090 한 장에서 진행했습니다.')),
+        actions);
+      return;
+    }
+    const coding = D.coding[0];
+    const fanRuns = D.power.long_fan_test.filter(run => run.holds);
+    const longText = D.speeds.find(run => run.name === 'llama.cpp, Q5, 256K q8');
+    const options = [
+      {
+        title: T('Our coding pick', '코딩 추천 설정'), number: Math.round(D.steps[2].code),
+        unit: 'tok/s', label: T('Writing code in the speed test', '속도 시험에서 코드 쓰기'),
+        setup: `${cfg('turbo-win', 'Q5_K_M', '192K', draft('turbo-win'))} · q8_0 · xhigh · 280W`,
+        stats: [
+          [T('Checks passed on the first try', '첫 시도에 통과한 검사'), `${coding.first} / 52`],
+          [T('Six hard coding tasks', '어려운 코딩 과제 6개'), `${coding.min} ${minutes()}`],
+          [T('Peak GPU in those tasks', '해당 과제의 GPU 최고 온도'), `${D.heat[0][4]}°C`]
+        ]
+      },
+      {
+        title: T('Room for longer conversations', '긴 대화를 위한 설정'), number: '256K',
+        unit: '', label: T('Context tokens', '컨텍스트 토큰'),
+        setup: `${cfg('llama.cpp', 'Q5_K_M', '256K', draft('llama.cpp'))} · q8_0 · 280W`,
+        stats: [
+          [T('Writing code', '코드 쓰기'), `${Math.round(longText.code)} tok/s`],
+          [T('Reading long text', '긴 글 읽기'), `${fmt(longText.read)} tok/s`],
+          [T('Free VRAM', '남은 VRAM'), T('About 0.5GB', '약 0.5GB')]
+        ]
+      },
+      {
+        title: T('Fan settings that held in our test', '시험에서 온도를 유지한 팬 설정'),
+        label: T('Sustained writing test. Fan speed is a proxy for noise.',
+          '연속 쓰기 시험입니다. 팬 속도를 소음의 간접 지표로 사용했습니다.'),
+        setup: cfg('llama.cpp', 'Q5_K_M', T('Fan test', '팬 시험'), noDraft()),
+        stats: fanRuns.map(run => [
+          `${run.watt}W · ${fan()} ${run.fan}%`, `${Math.round(run.tok_s)} tok/s`
+        ])
+      },
+      {
+        title: T('Two workers sharing the card', '카드 한 장을 쓰는 작업자 둘'),
+        label: T('Four tasks with a paid model reviewing the results.',
+          '유료 모델이 결과를 검토한 과제 4개입니다.'),
+        setup: `${cfg('llama.cpp', 'Q4_K_M', T('128K each', '각 128K'), draft('llama.cpp'))} · 280W`,
+        stats: [
+          [T('Two workers', '작업자 둘'), `22 ${minutes()}`],
+          [T('One worker · 256K', '작업자 하나 · 256K'), `25 ${minutes()}`],
+          [T('Checks passed', '통과한 검사'), '37 / 37']
+        ]
+      }
+    ];
+    const option = options[goal];
+    proof.replaceChildren(html('h2', {}, option.title),
+      ...(option.number != null ? [html('strong', { class: 'proof-number' },
+        fmt(option.number), ' ', html('small', {}, option.unit))] : []),
+      html('p', { class: 'proof-label' }, option.label),
+      html('p', { class: 'intro' }, option.setup),
+      html('dl', {}, ...option.stats.map(([label, value]) =>
+        html('div', {}, html('dt', {}, label), html('dd', {}, value)))),
+      actions);
+  }
+  update();
+  return html('div', { class: 'choose' }, proof,
+    panel(T('Find your setup', '내 설정 고르기'), '', [cardGroup, goalGroup]),
+    html('section', { class: 'panel wide gallery' },
+      html('h2', {}, T('Built by the model on this card', '이 그래픽카드의 모델이 만든 화면')),
+      html('p', { class: 'intro' },
+        T('Each first version took about 4 minutes. The dashboard and the shop were improved by saying what looked wrong. The text is Korean because we asked for it.',
+          '첫 화면이 나오는 데 약 4분 걸렸습니다. 대시보드와 쇼핑몰은 아쉬운 점을 말해서 고쳤습니다.'), ' ',
+        html('a', { href: `${page}screens.md` }, T('See all screens and the feedback', '모든 화면과 피드백 보기'))),
+      html('img', { src: 'images/made-by-muse.png', width: 1648, height: 1128, loading: 'lazy',
+        alt: T('A landing page, a sales dashboard, a shop and a documentation site', '소개 페이지, 매출 대시보드, 쇼핑몰, 문서 사이트') })));
+}
+
+function speed() {
+  const rank = T('Code writing by setup', '설정별 코드 쓰기 속도');
+  const write = T('Writing by workload', '작업별 쓰기 속도');
+  const read = T('Reading a text of 85,000 tokens', '8만 5천 토큰 읽기');
+  const workloads = [T('Code', '코드'), T('Reasoning', '추론'),
+    T('After reading long text', '긴 글을 읽은 뒤')];
+  const steps = [
+    cfg('llama.cpp', 'Q5_K_M', '256K', noDraft()),
+    cfg('llama.cpp', 'Q5_K_M', '192K q8_0', draft('llama.cpp')),
+    cfg('turbo-win', 'Q5_K_M', '192K q8_0', draft('turbo-win'))
+  ];
+  const speedName = row => {
+    const program = row.name.split(',')[0];
+    return row.name.includes('no draft')
+      ? `${program}, ${row.name.split(',')[1].trim()}, 256K · ${noDraft()}`
+      : `${row.name} · ${draft(program)}`;
+  };
+  return [
+    panel(rank, `280W · ${FILES}`, [
+      bars(lists(D.speeds, speedName, ['code']), [writing()], 'tok/s'),
+      values(rank, [setting(), ...workloads, reading(), free()],
+        D.speeds.map(row => [speedName(row), row.code, row.grid, row.long, row.read, row.free]))
+    ], true),
+    panel(write, '280W', [
+      bars(D.steps.map((row, i) => ({ n: steps[i], v: [row.code, row.grid, row.long] })),
+        workloads, 'tok/s'),
+      values(write, [setting(), ...workloads], D.steps.map((row, i) =>
+        [steps[i], row.code, row.grid, row.long]))
+    ]),
+    panel(read, '280W', [
+      bars(D.steps.map((row, i) => ({ n: steps[i], v: [row.read] })), [reading()], 'tok/s'),
+      values(read, [setting(), 'tok/s'], D.steps.map((row, i) => [steps[i], row.read]))
+    ])
+  ];
+}
+
+function accuracy() {
+  const checks = T('Checks passed on the first try', '첫 시도에 통과한 검사');
+  const time = T('Time until all checks passed', '모든 검사를 통과하기까지');
+  const log = T('Every coding and screen attempt', '코딩·화면 과제의 전체 시도');
+  const bySetup = name => `${name} · ${draft(name.split(',')[0])}`;
+  return [
+    panel(checks, `280W · xhigh · ${FILES}`, [
+      bars(lists(D.coding, row => bySetup(row.name), ['first']),
+        [firstTry()], '/ 52', 52),
+      values(checks, [setting(), `${firstTry()} / 52`],
+        D.coding.map(row => [bySetup(row.name), row.first]))
+    ]),
+    panel(time, T('Six hard coding tasks, including fixes. 280W · xhigh',
+      '어려운 코딩 과제 6개와 수정 시간. 280W · xhigh') + ` · ${FILES}`, [
+      bars(lists(D.coding, row => bySetup(row.name), ['min']), [time], minutes()),
+      values(time, [setting(), minutes()], D.coding.map(row => [bySetup(row.name), row.min]))
+    ]),
+    panel(log, T('A fix starts after the model receives the failed checks.',
+      '모델에 실패한 검사 목록을 알려준 뒤 수정을 시작했습니다.') + ` · ${FILES}`, [
+      values(log, [attempts(), setting(), T('Run', '회차'), T('Attempt', '시도'),
+        T('Passed', '통과'), seconds(), 'tok/s', peak(), `${fan()} %`],
+      D.runs.map(([task, name, run, attempt, ...rest]) =>
+        [task, bySetup(name), run,
+          attempt === 'first' ? firstTry() : attempt.replace('fix', T('Fix', '수정')), ...rest]))
+    ], true)
+  ];
+}
+
+function heat() {
+  const power = D.power;
+  const long = T('Sustained fan test', '연속 쓰기 팬 시험');
+  const short = T('Short fan tests', '짧은 팬 시험');
+  const thermal = T('Peak temperature while reading and writing', '긴 글 읽기·쓰기 중 최고 온도');
+  const high = T('Writing speed at higher power', '높은 전력에서 쓰기 속도');
+  const workload = T('Heat by setup and workload', '설정·작업별 온도');
+  const night = T('Overnight hardware readings', '하룻밤 동안의 하드웨어 측정값');
+  const gpu = 'GPU °C';
+  const memory = T('Memory °C', '메모리 °C');
+  const hotspot = T('Hot spot °C', '핫스팟 °C');
+  const outcome = T('Result', '결과');
+  const fanSetup = `${cfg('llama.cpp', 'Q5_K_M', T('Fan test', '팬 시험'), noDraft())}`;
+  const fans = run => `${run.watt}W · ${fan()} ${run.fan}% · ${status(run.holds).textContent}`;
+  const concurrent = [T('One conversation', '대화 하나'), T('Two combined', '대화 둘 합계')];
+  const contexts = [...new Set(D.ctxheat.map(row => row.ctx))];
+  const temp = T('GPU temperature', 'GPU 온도');
+  const watts = T('Power', '전력');
+  return [
+    panel(long, `${fanSetup}. ${T(
+      'Runs lasted 15 minutes or longer unless stopped at GPU 82°C or memory 100°C. Fan speed is a proxy for noise.',
+      'GPU 82°C 또는 메모리 100°C에서 중단했습니다. 그 외에는 15분 이상 진행했습니다. 팬 속도를 소음의 간접 지표로 사용했습니다.')}`, [
+      bars(lists(power.long_fan_test, fans, ['gpu', 'hotspot', 'memory']),
+        [gpu, hotspot, memory], '', 100),
+      values(long, ['W', `${fan()} %`, 'RPM', gpu, hotspot, memory, 'tok/s', outcome],
+        power.long_fan_test.map(run => [run.watt, run.fan, run.rpm, run.gpu,
+          run.hotspot, run.memory, run.tok_s, status(run.holds)]))
+    ]),
+    panel(thermal, `${cfg('llama.cpp', 'Q5_K_M', '128K / 256K f16', noDraft())}. ${
+      T('Reading 85,000 tokens and writing.', '8만 5천 토큰 읽기와 쓰기.')}`, [
+      bars(contexts.map(context => ({ n: context, v: [250, 280].map(cap =>
+        D.ctxheat.find(row => row.ctx === context && row.cap === cap)?.temp) })),
+      ['250W', '280W'], '°C', 100),
+      values(thermal, [ctxHeat(), 'W', `${reading()} tok/s`, `${writing()} tok/s`, seconds(),
+        peak(), T('Fan avg / max', '팬 평균 / 최고')],
+      D.ctxheat.map(row => [row.ctx, row.cap, row.read, row.write, row.sec, row.temp, row.fan]))
+    ]),
+    panel(high, `${cfg('llama.cpp', 'Q5_K_L', T('See context by run below', '회차별 컨텍스트는 아래 표'), noDraft())}. ${
+      T('Short runs with different starting temperatures. The PC shut down once at 320W.',
+        '시작 온도가 서로 다른 짧은 시험입니다. 320W에서 PC가 한 번 꺼졌습니다.')}`, [
+      bars(lists([...power.high_power_test].reverse(),
+        row => `${row.watt}W · ${row.context.replace('each', T('each', '씩'))}`,
+        ['one', 'two_sum']), concurrent, 'tok/s'),
+      values(high, ['W', ctxHeat(), concurrent[0], T('Two, each', '대화 둘, 각각'), concurrent[1], peak()],
+        power.high_power_test.map(row =>
+          [row.watt, row.context, row.one, row.two_each, row.two_sum, row.peak_gpu]))
+    ]),
+    panel(short, fanSetup, [
+      table(short, ['W', `${fan()} %`, seconds(), gpu, memory, 'tok/s', outcome],
+        power.short_fan_test.map(run =>
+          [run.watt, run.fan, run.seconds, run.gpu, run.memory, run.tok_s, status(run.holds)]))
+    ]),
+    panel(workload, `280W · ${FILES}`, [
+      table(workload, [setting(), T('Workload', '작업'), T('Runs', '횟수'),
+        T('Avg °C', '평균 °C'), peak(), T('Fan avg %', '팬 평균 %'), T('Fan max %', '팬 최고 %'), 'W'],
+      D.heat.map(([name, work, ...rest]) => [
+        name.includes('no draft') ? `${name.split(', no draft')[0]}, 256K · ${noDraft()}`
+          : `${name} · ${draft(name.split(',')[0])}`,
+        ({ coding: T('Coding', '코딩'), screens: T('Screens', '화면'),
+          '85K text': T('85K text', '85K 긴 글') })[work] ?? work,
+        ...rest
+      ]))
+    ], true),
+    panel(night, T('One sample per minute across several setups.',
+      '여러 설정의 측정값입니다. 1분에 한 번씩 기록했습니다.'), [
+      html('div', { class: 'layout' },
+        trace(temp, D.night.t, D.night.temp, '°C', 100),
+        trace(fan(), D.night.t, D.night.fan, '%', 100),
+        trace(watts, D.night.t, D.night.watt, 'W', 320)),
+      values(night, [T('Time', '시각'), gpu, `${fan()} %`, 'W'],
+        D.night.t.map((time, i) => [time, D.night.temp[i], D.night.fan[i], D.night.watt[i]]))
+    ], true)
+  ];
+}
+
+function context() {
+  const contexts = ['128K', '192K', '256K'];
+  const cache = [T('f16 · uncompressed', 'f16 · 압축 없음'), T('q8_0 · compressed', 'q8_0 · 압축')];
+  const setupNote = cfg('llama.cpp', 'Q5_K_M', T('Context below', '컨텍스트는 아래 표시'), draft('llama.cpp'));
+  const long = (title, key, unit) => {
+    const groups = contexts.map((n, i) => ({
+      n, v: [D.context.f16[i]?.[key], D.context.q8[i]?.[key]]
+    }));
+    return panel(title, setupNote, [
+      bars(groups, cache, unit),
+      values(title, [ctxHeat(), ...cache.map(label => `${label} (${unit})`)],
+        groups.map(group => [group.n, ...group.v]))
+    ]);
+  };
+  const large = T('The 512K experiment', '512K 컨텍스트 시험');
+  return [
+    long(free(), 'free', 'MiB'),
+    long(T('Long-text reading speed', '긴 글 읽기 속도'), 'read', 'tok/s'),
+    panel(large, cfg('llama.cpp', 'Q5_K_M', '128K / 256K / 512K', noDraft()), [
+      table(large, [ctxHeat(), 'KV', free(), `${reading()} tok/s`, `${writing()} tok/s`,
+        T('85K tokens, s', '85K 토큰, 초'), T('Numbers found', '찾은 숫자')],
+      D.k512.map(row => [row.context, row.kv, row.free_vram_mib, row.read_tok_s,
+        row.write_tok_s, row.seconds_85k, row.numbers_found]))
+    ], true)
+  ];
+}
+
+function effort() {
+  const bugs = T('Real bugs solved', '실제 버그 해결 결과');
+  const tries = T('Solved with retry', '재시도까지 포함');
+  const time = T('Time on one reasoning puzzle', '추론 문제 하나에 걸린 시간');
+  const tokens = T('Tokens generated on that puzzle', '같은 문제에서 생성한 토큰');
+  const fields = T('Puzzle results and thermals', '추론 문제의 결과와 온도');
+  const bugGrid = T('Each real bug', '버그별 결과');
+  const tiny = T('Tiny tasks in Pi and omp', 'Pi와 omp의 짧은 과제');
+  const bugsSetup = `${cfg('llama.cpp', 'Q5_K_M', '128K', noDraft())} · Pi · 250W`;
+  const puzzleSetup = `${cfg('llama.cpp', 'Q5_K_M', '256K', noDraft())} · 280W`;
+  const together = [firstTry(), tries];
+  const effortName = name => name.replace(', second time', T(', second run', ', 두 번째 실행'));
+  const bugResult = result => ({
+    first: T('First try', '첫 시도 성공'),
+    retry: T('After retry', '재시도 성공'),
+    no: T('Unsolved', '미해결')
+  })[result];
+  const runNames = Object.keys(D.bugs.runs);
+  return [
+    panel(bugs, bugsSetup, [
+      bars(lists(D.bugs.summary, row => effortName(row.effort), ['first_try', 'with_retry']),
+        together, `/ ${D.bugs.tasks.length}`, D.bugs.tasks.length),
+      values(bugs, [effortLabel(), ...together, T('Median s', '시간 중앙값(초)'),
+        T('Tokens', '토큰'), 'W', peak(), T('Fan avg / max %', '팬 평균 / 최고 %')],
+      D.bugs.summary.map(row => [effortName(row.effort), row.first_try, row.with_retry,
+        row.median_seconds, row.median_tokens, row.watt, row.peak_temp, `${row.fan_avg} / ${row.fan_max}`]))
+    ], true),
+    panel(time, puzzleSetup, [bars(lists(D.effort, row => row.effort, ['sec']), [seconds()], 's')]),
+    panel(tokens, puzzleSetup, [bars(lists(D.effort, row => row.effort, ['gen']), [T('Tokens', '토큰')])]),
+    panel(fields, puzzleSetup, [
+      values(fields, [effortLabel(), T('Answer', '정답 여부'), seconds(), T('Tokens', '토큰'),
+        'tok/s', T('Avg °C', '평균 °C'), peak(), T('Fan avg / max %', '팬 평균 / 최고 %')],
+      D.effort.map(row => [row.effort, row.ok ? T('Correct', '정답') : T('Incorrect', '오답'),
+        row.sec, row.gen, row.tps, row.tavg, row.temp, row.fan]))
+    ], true),
+    panel(bugGrid, bugsSetup, [
+      values(bugGrid, [T('Bug', '버그'), ...runNames.map(effortName)],
+        D.bugs.tasks.map((task, i) => [task, ...runNames.map(name => {
+          const run = D.bugs.runs[name][i];
+          return `${bugResult(run.result)} · ${fmt(run.first_try_seconds)} s`;
+        })]))
+    ], true),
+    panel(tiny, T('Seconds at low effort, 250W.', 'low 강도, 250W에서 걸린 시간(초).'), [
+      table(tiny, [attempts(), 'Pi', 'omp'], D.tiny.map(row => [row.task, row.pi, row.omp]))
+    ], true)
+  ];
+}
+
+const views = { speed, accuracy, heat, context, effort };
+
+function renderView() {
+  hideTip();
+  live.textContent = '';
+  tableObservers.forEach(observer => observer.disconnect());
+  tableObservers = [];
+  main.replaceChildren(view === 'pick' ? choose()
+    : html('div', { class: 'layout' }, ...views[view]()));
+}
+function saveLocation() {
+  const hash = [view === 'pick' ? '' : view, L ? 'ko' : ''].filter(Boolean).join('-');
+  history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+}
+function readLocation() {
+  const hash = location.hash.toLowerCase();
+  L = hash.includes('ko') ? 1 : 0;
+  view = Object.keys(N).find(key => hash.includes(key)) ?? 'pick';
+}
+
+function renderShell() {
+  document.documentElement.lang = T('en', 'ko');
+  const language = button(T('한국어', 'English'), () => {
+    L = 1 - L;
+    saveLocation();
+    renderShell();
+    header.querySelector('.lang').focus();
+  }, null, 'control lang');
+  language.setAttribute('lang', T('ko', 'en'));
+  document.title = T('Muse Glimmer 1.5 on one RTX 3090',
+    'RTX 3090 한 장에서 돌린 Muse Glimmer 1.5');
+  header.replaceChildren(html('div', { class: 'mast' },
+    html('p', { class: 'scope' }, T('Measured on one RTX 3090', 'RTX 3090 한 장에서 측정')),
+    language),
+  html('h1', { id: 'title' }, T('Muse Glimmer 1.5 on an RTX 3090', 'RTX 3090에서 돌린 Muse Glimmer 1.5')),
+  html('p', { id: 'lead' }, T('Pick a setup for coding, long conversations, or a quieter PC.',
+    '코딩, 긴 대화, 조용한 PC에 맞는 설정을 찾아보세요.')));
+  nav.setAttribute('aria-label', T('Benchmark views', '벤치마크 보기'));
+  const tabs = Object.entries(N).map(([key, labels]) =>
+    button(labels[L], event => {
+      view = key;
+      saveLocation();
+      for (const tab of nav.children) tab.setAttribute('aria-pressed', tab === event.currentTarget);
+      renderView();
+    }, key === view));
+  nav.replaceChildren(...tabs);
+  footer.replaceChildren(html('a', { href: repo }, 'GitHub'), ' · ',
+    T('Measured in December 2026. Most values come from one to four runs.',
+      '2026년 12월 측정. 대부분 1~4회 실행한 값입니다.'));
+  renderView();
+}
+
+addEventListener('hashchange', () => { readLocation(); renderShell(); });
+readLocation();
+renderShell();
 </script></body></html>
