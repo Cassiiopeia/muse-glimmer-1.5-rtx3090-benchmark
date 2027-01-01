@@ -23,6 +23,7 @@ It is written by [tools/details.py](../tools/details.py) from the files in [resu
 15. [Opening the right skill](#15-opening-the-right-skill)
 16. [Korean text and broken characters](#16-korean-text-and-broken-characters)
 17. [Mistakes we made while testing](#17-mistakes-we-made-while-testing)
+18. [Three model files at 250W](#18-three-model-files-at-250w)
 
 ## 1. How a run works
 
@@ -537,3 +538,91 @@ No broken character in ten texts and none in the code it wrote. Two texts never 
 - **The length limit was too low.** In the coding tasks and the first two screen tasks one answer could have 16,384 tokens at most, and some long ones were cut. Later tests used 32,768. All setups had the same limit in the same task, so they stay comparable.
 - **Other programs ran at the same time** on the PC. That affects the processor, mostly the time for reading pictures there, much less the graphics card.
 - **Few runs.** One to four per task. Treat differences of a few percent as noise.
+
+## 18. Three model files at 250W
+
+Measured on 1 January 2027 with turbo-win, 256K, `q8_0`, DFlash-2 and one PC. INT4-Q4_K is the Unbound variant, the other two are Uncensored. Speed first, every run. "Slots" is how many conversations the server was ready for; only one was running.
+
+| File | Slots | Test | Time | Tokens read | Read tok/s | Tokens written | Write tok/s | Guesses that were right |
+|---|---|---|---|---|---|---|---|---|
+| INT4-Q4_K | 1 | edit a file | 1,665 ms | 920 | 1,378 | 794 | 839.4 | 90% |
+| INT4-Q4_K | 1 | edit a file | 1,630 ms | 920 | 1,479 | 784 | 807.9 | 90% |
+| IQ3_S | 1 | edit a file | 2,573 ms | 920 | 1,057 | 782 | 495.2 | 94% |
+| IQ3_S | 1 | edit a file | 2,900 ms | 920 | 898 | 784 | 427.2 | 90% |
+| Q4_K_M | 1 | edit a file | 2,311 ms | 920 | 1,075 | 792 | 561.7 | 95% |
+| Q4_K_M | 1 | edit a file | 2,380 ms | 920 | 1,085 | 782 | 520.2 | 94% |
+| IQ3_S | 2 | edit a file | 2,643 ms | 961 | 1,044 | 782 | 501.0 | 94% |
+| IQ3_S | 2 | edit a file | 2,489 ms | 823 | 981 | 782 | 483.4 | 94% |
+| INT4-Q4_K | 1 | korean answer | 1,131 ms | 33 | 613 | 241 | 233.7 | 35% |
+| INT4-Q4_K | 1 | korean answer | 4,233 ms | 33 | 593 | 267 | 64.2 | 5% |
+| IQ3_S | 1 | korean answer | 10,607 ms | 33 | 343 | 600 | 57.3 | 12% |
+| IQ3_S | 1 | korean answer | 3,383 ms | 33 | 269 | 600 | 186.7 | 58% |
+| Q4_K_M | 1 | korean answer | 3,081 ms | 33 | 415 | 205 | 68.5 | 14% |
+| Q4_K_M | 1 | korean answer | 4,805 ms | 33 | 368 | 177 | 37.6 | 5% |
+| IQ3_S | 2 | korean answer | 12,450 ms | 33 | 366 | 600 | 48.6 | 9% |
+| IQ3_S | 2 | korean answer | 13,799 ms | 33 | 342 | 600 | 43.9 | 8% |
+| INT4-Q4_K | 1 | picture | 2,458 ms | 997 | 571 | 91 | 139.4 | 18% |
+| INT4-Q4_K | 1 | picture | 1,001 ms | 20 | 256 | 126 | 147.6 | 20% |
+| IQ3_S | 1 | picture | 4,445 ms | 997 | 508 | 176 | 72.1 | 17% |
+| IQ3_S | 1 | picture | 2,353 ms | 20 | 131 | 155 | 75.5 | 19% |
+| Q4_K_M | 1 | picture | 9,754 ms | 997 | 116 | 93 | 80.9 | 18% |
+| Q4_K_M | 1 | picture | 1,301 ms | 20 | 230 | 100 | 87.1 | 21% |
+| IQ3_S | 2 | picture | 3,743 ms | 997 | 504 | 91 | 52.5 | 10% |
+| IQ3_S | 2 | picture | 3,251 ms | 20 | 187 | 170 | 55.2 | 12% |
+| INT4-Q4_K | 1 | read 25.6k tokens | 13,783 ms | 25,610 | 1,874 | 2 | 30.3 | 0% |
+| INT4-Q4_K | 1 | read 25.6k tokens | 14,867 ms | 25,610 | 1,735 | 2 | 30.7 | 0% |
+| IQ3_S | 1 | read 25.6k tokens | 22,301 ms | 25,620 | 1,158 | 2 | 16.5 | 0% |
+| IQ3_S | 1 | read 25.6k tokens | 23,109 ms | 25,620 | 1,118 | 2 | 18.6 | 0% |
+| Q4_K_M | 1 | read 25.6k tokens | 21,455 ms | 25,610 | 1,204 | 2 | 21.0 | 0% |
+| Q4_K_M | 1 | read 25.6k tokens | 22,480 ms | 25,610 | 1,147 | 2 | 22.8 | 0% |
+| IQ3_S | 2 | read 25.6k tokens | 23,057 ms | 25,721 | 1,122 | 2 | 21.6 | 0% |
+| IQ3_S | 2 | read 25.6k tokens | 23,367 ms | 25,721 | 1,109 | 2 | 22.3 | 0% |
+| INT4-Q4_K | 1 | think and code | 16,287 ms | 192 | 386 | 2,500 | 159.0 | 22% |
+| INT4-Q4_K | 1 | think and code | 16,939 ms | 152 | 885 | 2,500 | 150.0 | 21% |
+| IQ3_S | 1 | think and code | 28,515 ms | 192 | 270 | 2,500 | 90.5 | 22% |
+| IQ3_S | 1 | think and code | 32,129 ms | 152 | 704 | 2,500 | 78.6 | 20% |
+| Q4_K_M | 1 | think and code | 24,374 ms | 192 | 355 | 2,500 | 105.2 | 25% |
+| Q4_K_M | 1 | think and code | 26,122 ms | 152 | 777 | 2,500 | 96.7 | 23% |
+| IQ3_S | 2 | think and code | 34,196 ms | 179 | 512 | 2,500 | 74.3 | 17% |
+| IQ3_S | 2 | think and code | 39,892 ms | 47 | 344 | 2,500 | 63.0 | 14% |
+| INT4-Q4_K | 1 | think and code after 25.6k tokens | 24,797 ms | 25,754 | 1,868 | 1,500 | 138.3 | 20% |
+| INT4-Q4_K | 1 | think and code after 25.6k tokens | 26,535 ms | 25,755 | 1,739 | 1,500 | 129.5 | 19% |
+| IQ3_S | 1 | think and code after 25.6k tokens | 41,323 ms | 25,754 | 1,148 | 1,500 | 80.1 | 21% |
+| IQ3_S | 1 | think and code after 25.6k tokens | 41,859 ms | 25,754 | 1,147 | 1,500 | 78.0 | 20% |
+| Q4_K_M | 1 | think and code after 25.6k tokens | 38,110 ms | 25,754 | 1,177 | 1,500 | 93.1 | 23% |
+| Q4_K_M | 1 | think and code after 25.6k tokens | 39,809 ms | 25,755 | 1,179 | 1,500 | 84.3 | 20% |
+| IQ3_S | 2 | think and code after 25.6k tokens | 49,529 ms | 25,753 | 1,116 | 1,500 | 57.0 | 13% |
+| IQ3_S | 2 | think and code after 25.6k tokens | 45,458 ms | 25,753 | 1,121 | 1,500 | 67.2 | 16% |
+
+Two programs, built in Pi from an empty folder. Here the model **could run its code**. [Spreadsheet](../tasks/spreadsheet-hard.md), 77 checks, and a [small database](../tasks/small-database.md), 35 checks. Both task texts are Korean. "Lead and worker" means two conversations of the same model: one plans and reviews, one writes. Two of the 77 checks test something the text does not say clearly.
+
+| File | Program | Who | Thinking | Run | Passed | Time | Tokens written | Tool errors | Review rounds |
+|---|---|---|---|---|---|---|---|---|---|
+| Q4_K_M | small database | alone | xhigh | 1 | 35/35 | 206,672 ms | 20,630 | 0 | 0 |
+| Q4_K_M | small database | alone | xhigh | 2 | 35/35 | 229,667 ms | 21,155 | 0 | 0 |
+| Q4_K_M | small database | lead and worker | xhigh, medium | 1 | 35/35 | 654,548 ms | 41,051 | 7 | 1 |
+| Q4_K_M | small database | lead and worker | xhigh, medium | 2 | 35/35 | 363,320 ms | 31,206 | 2 | 1 |
+| Q4_K_M | spreadsheet | alone | xhigh | 1 | 76/77 | 349,520 ms | 35,103 | 0 | 0 |
+| Q4_K_M | spreadsheet | alone | xhigh | 2 | 74/77 | 531,745 ms | 52,129 | 3 | 0 |
+| Q4_K_M | spreadsheet | lead and worker | xhigh, medium | 1 | 76/77 | 519,962 ms | 50,459 | 0 | 2 |
+| Q4_K_M | spreadsheet | lead and worker | xhigh, medium | 2 | 71/77 | 799,841 ms | 77,055 | 4 | 2 |
+| IQ3_S | spreadsheet | alone | xhigh | 1 | 75/77 | 1,076,190 ms | 54,773 | 1 | 0 |
+| IQ3_S | spreadsheet | alone | xhigh | 2 | 74/77 | 815,050 ms | 59,317 | 3 | 0 |
+| IQ3_S | spreadsheet | lead and worker | xhigh, medium | 1 | 75/77 | 1,637,863 ms | 106,419 | 1 | 2 |
+| INT4-Q4_K | spreadsheet | alone | low | 1 | 73/77 | 75,734 ms | 13,617 | 1 | 0 |
+| INT4-Q4_K | spreadsheet | alone | low | 2 | 74/77 | 61,117 ms | 11,725 | 0 | 0 |
+| INT4-Q4_K | spreadsheet | alone | low | 3 | 71/77 | 73,362 ms | 13,276 | 1 | 0 |
+| INT4-Q4_K | spreadsheet | alone | medium | 1 | 75/77 | 141,329 ms | 23,706 | 2 | 0 |
+| INT4-Q4_K | spreadsheet | alone | medium | 2 | 75/77 | 137,082 ms | 23,769 | 1 | 0 |
+| INT4-Q4_K | spreadsheet | alone | medium | 3 | 75/77 | 180,109 ms | 29,140 | 2 | 0 |
+
+Five facts hidden in a long text, then a second question in the same conversation, Q4_K_M:
+
+| Tokens | First reading | Read tok/s | Facts found | Reading for the next question |
+|---|---|---|---|---|
+| 7,932 | 6,293 ms | 1,238 | 5/5 | 168 ms |
+| 31,698 | 26,838 ms | 1,176 | 5/5 | 183 ms |
+| 64,150 | 56,502 ms | 1,133 | 5/5 | 183 ms |
+| 129,054 | 126,771 ms | 1,017 | 5/5 | 185 ms |
+| 193,958 | 210,016 ms | 923 | 5/5 | 205 ms |
+| 242,636 | 281,775 ms | 861 | 5/5 | 210 ms |

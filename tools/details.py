@@ -60,6 +60,7 @@ It is written by [tools/details.py](../tools/details.py) from the files in [resu
 15. [Opening the right skill](#15-opening-the-right-skill)
 16. [Korean text and broken characters](#16-korean-text-and-broken-characters)
 17. [Mistakes we made while testing](#17-mistakes-we-made-while-testing)
+18. [Three model files at 250W](#18-three-model-files-at-250w)
 
 ## 1. How a run works
 
@@ -256,5 +257,16 @@ add("""No broken character in ten texts and none in the code it wrote. Two texts
 - **Other programs ran at the same time** on the PC. That affects the processor, mostly the time for reading pictures there, much less the graphics card.
 - **Few runs.** One to four per task. Treat differences of a few percent as noise.
 """)
+add("""## 18. Three model files at 250W
+
+Measured on 1 January 2027 with turbo-win, 256K, `q8_0`, DFlash-2 and one PC. INT4-Q4_K is the Unbound variant, the other two are Uncensored. Speed first, every run. "Slots" is how many conversations the server was ready for; only one was running.
+""")
+table(("File", "Slots", "Test", "Time", "Tokens read", "Read tok/s", "Tokens written", "Write tok/s", "Guesses that were right"), [(r["file"], r["slots"], r["test"], f"{r['ms']:,} ms", f"{r['read']:,}", f"{r['read_tok_s']:,}", f"{r['out']:,}", r["write_tok_s"], f"{100 * r['hit']:.0f}%") for r in sorted(rows("model_files_speed"), key=lambda r: (r["test"], r["slots"], r["file"]))])
+add("""Two programs, built in Pi from an empty folder. Here the model **could run its code**. [Spreadsheet](../tasks/spreadsheet-hard.md), 77 checks, and a [small database](../tasks/small-database.md), 35 checks. Both task texts are Korean. "Lead and worker" means two conversations of the same model: one plans and reviews, one writes. Two of the 77 checks test something the text does not say clearly.
+""")
+table(("File", "Program", "Who", "Thinking", "Run", "Passed", "Time", "Tokens written", "Tool errors", "Review rounds"), [(r["file"], r["task"], "alone" if r["mode"] == "solo" else "lead and worker", ", ".join(r["thinking"].values()), r["run"], f"{r['passed']}/{r['total']}", f"{r['ms']:,} ms", f"{r['tokens_written']:,}", r["tool_errors"], r["review_rounds"]) for r in rows("spreadsheet_and_database")])
+add("""Five facts hidden in a long text, then a second question in the same conversation, Q4_K_M:
+""")
+table(("Tokens", "First reading", "Read tok/s", "Facts found", "Reading for the next question"), [(f"{r['prompt_tokens']:,}", f"{r['first_read_ms']:,} ms", f"{r['read_tok_s']:,}", r["recall"], f"{r['next_read_ms']} ms") for r in rows("context_recall_q4")])
 (ROOT / "docs" / "benchmark-details.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
 print(len("\n".join(out)), "characters")

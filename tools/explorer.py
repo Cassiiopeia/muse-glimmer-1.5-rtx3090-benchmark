@@ -39,7 +39,10 @@ for source, name, label in SPEED:
     z = [r for r in source if r.get("name") == name and r.get("test") == "long" and "temp_max" in r]
     if z:
         heat.append([label, "85K text", len(z), avg([r["temp_avg"] for r in z]), max(r["temp_max"] for r in z), avg([r["fan_avg"] for r in z]), max(r["fan_max"] for r in z), avg([r["watt"] for r in z])])
+new = lambda test, key: avg([r[key] for r in rows("model_files_speed") if r["file"] == "INT4-Q4_K" and r["test"] == test])
+hard = [r for r in rows("spreadsheet_and_database") if r["file"] == "INT4-Q4_K" and r["task"] == "spreadsheet" and r["mode"] == "solo" and r["thinking"]["solo"] == "medium"]
 data = {
+    "int4": {"code": new("think and code", "write_tok_s"), "read": new("read 25.6k tokens", "read_tok_s"), "passed": ", ".join(str(r["passed"]) for r in hard)},
     "steps": [speed(LL, "Q5 256k"), speed(TU, "L5 llama.cpp Q5 192k q8"), speed(TU, "T5 turbo Q5 192k q8")],
     "speeds": sorted(({"name": label, **speed(s, n)} for s, n, label in SPEED), key=lambda x: -x["code"]), "coding": coding, "heat": heat,
     "runs": [[r["task"], SET[r["cfg"]], r.get("rep", 1), "first" if r["round"] == 0 else f"fix {r['round']}", f"{r['passed']}/{r['total']}", r["sec"], r["gen_tps"], r["temp_max"], r["fan_avg"]] for r in CO + SC if r.get("cfg") in SET],

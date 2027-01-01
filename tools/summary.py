@@ -26,17 +26,28 @@ def config(name, program, model_file, context, kv_cache, source, row, cfg=None, 
             "speed": speed(source, row), "coding": coding(cfg)}
 
 
+def model_file(name):
+    speeds = [r for r in rows("model_files_speed") if r["file"] == name and r["slots"] == 1]
+    mean = lambda test, key: round(sum(v) / len(v), 1) if (v := [r[key] for r in speeds if r["test"] == test]) else None
+    return {"file": name, "think_and_code_tok_s": mean("think and code", "write_tok_s"), "after_25k_tokens_tok_s": mean("think and code after 25.6k tokens", "write_tok_s"),
+            "edit_a_file_tok_s": mean("edit a file", "write_tok_s"), "read_25k_tokens_ms": mean("read 25.6k tokens", "ms"),
+            "spreadsheet_77_checks": [{"mode": r["mode"], "thinking": r["thinking"], "passed": r["passed"], "ms": r["ms"]} for r in rows("spreadsheet_and_database") if r["file"] == name and r["task"] == "spreadsheet"]}
+
+
 SUMMARY = {
     "about": "Summary of the measurements in this folder. One conversation at a time. Made by tools/summary.py",
-    "measured": "2026-12-26 to 2026-12-27",
+    "measured": "2026-12-26 to 2026-12-27, model_files on 2027-01-01",
     "model": "Muse Glimmer 1.5 30B Uncensored (GGUF)",
     "hardware": {"gpu": "NVIDIA RTX 3090 24GB", "power_limit_w": 280, "cpu": "AMD Ryzen 7 5800X3D", "ram_gb": 24, "os": "Windows 11"},
     "recommended": {
-        "RTX 3090": {"use": "every day", "program": TURBO_WIN, "model_file": "Q4_K_M", "context": 262144, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "xhigh",
+        "RTX 3090": {"use": "every day", "program": TURBO_WIN, "model_file": "INT4-Q4_K (Unbound variant)", "context": 262144, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "medium",
+                     "power_limit_w": 250, "image_max_tokens": 1024, "basis": "model_files below: two speed runs and one hard program three times; not run through the six coding tasks"},
+        "RTX 3090, Uncensored model": {"program": TURBO_WIN, "model_file": "Q4_K_M", "context": 262144, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "xhigh",
                      "power_limit_w": 250, "image_max_tokens": 1024, "basis": "speed tests and daily use, see daily_use.json; the coding tasks were not run with Q4 in turbo-win"},
         "RTX 3090, best test score": {"program": TURBO_WIN, "model_file": "Q5_K_M", "context": 196608, "kv_cache": "q8_0", "draft": "DFlash-2 INT4-Q4_K", "thinking_effort": "xhigh",
                                       "note": "only about 0.3GB of graphics memory left; use 131072 context while you work on the PC"},
         "any other card": {"program": "llama.cpp", "note": "not tested in depth here"}},
+    "model_files": {"setup": "turbo-win, 256K context, q8_0, DFlash-2, 1 slot, 250W", "files": [model_file(n) for n in ("INT4-Q4_K", "Q4_K_M", "IQ3_S")]},
     "configs": [
         config("turbo-win-q4-256k", TURBO_WIN, "Q4_K_M", 262144, "q8_0", TURBO, "T4 turbo Q4 256k q8"),
         config("turbo-win-q5-192k", TURBO_WIN, "Q5_K_M", 196608, "q8_0", TURBO, "T5 turbo Q5 192k q8", "Turbo-Q5-192k-q8"),

@@ -1,0 +1,48 @@
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "think and code", "ms": 34196, "read": 179, "read_tok_s": 512, "out": 2500, "write_tok_s": 74.3, "draft": 10645, "hit": 0.17}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "edit a file", "ms": 2643, "read": 961, "read_tok_s": 1044, "out": 782, "write_tok_s": 501.0, "draft": 802, "hit": 0.94}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "korean answer", "ms": 12450, "read": 33, "read_tok_s": 366, "out": 600, "write_tok_s": 48.6, "draft": 3774, "hit": 0.09}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "picture", "ms": 3743, "read": 997, "read_tok_s": 504, "out": 91, "write_tok_s": 52.5, "draft": 540, "hit": 0.1}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "read 25.6k tokens", "ms": 23057, "read": 25721, "read_tok_s": 1122, "out": 2, "write_tok_s": 21.6, "draft": 3, "hit": 0.0}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 49529, "read": 25753, "read_tok_s": 1116, "out": 1500, "write_tok_s": 57.0, "draft": 7711, "hit": 0.13}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "think and code", "ms": 39892, "read": 47, "read_tok_s": 344, "out": 2500, "write_tok_s": 63.0, "draft": 11881, "hit": 0.14}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "edit a file", "ms": 2489, "read": 823, "read_tok_s": 981, "out": 782, "write_tok_s": 483.4, "draft": 802, "hit": 0.94}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "korean answer", "ms": 13799, "read": 33, "read_tok_s": 342, "out": 600, "write_tok_s": 43.9, "draft": 4082, "hit": 0.08}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "picture", "ms": 3251, "read": 20, "read_tok_s": 187, "out": 170, "write_tok_s": 55.2, "draft": 915, "hit": 0.12}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "read 25.6k tokens", "ms": 23367, "read": 25721, "read_tok_s": 1109, "out": 2, "write_tok_s": 22.3, "draft": 3, "hit": 0.0}
+{"file": "IQ3_S", "slots": 2, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 45458, "read": 25753, "read_tok_s": 1121, "out": 1500, "write_tok_s": 67.2, "draft": 6552, "hit": 0.16}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "think and code", "ms": 28515, "read": 192, "read_tok_s": 270, "out": 2500, "write_tok_s": 90.5, "draft": 8731, "hit": 0.22}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "edit a file", "ms": 2573, "read": 920, "read_tok_s": 1057, "out": 782, "write_tok_s": 495.2, "draft": 802, "hit": 0.94}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "korean answer", "ms": 10607, "read": 33, "read_tok_s": 343, "out": 600, "write_tok_s": 57.3, "draft": 3248, "hit": 0.12}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "picture", "ms": 4445, "read": 997, "read_tok_s": 508, "out": 176, "write_tok_s": 72.1, "draft": 750, "hit": 0.17}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "read 25.6k tokens", "ms": 22301, "read": 25620, "read_tok_s": 1158, "out": 2, "write_tok_s": 16.5, "draft": 15, "hit": 0.0}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 41323, "read": 25754, "read_tok_s": 1148, "out": 1500, "write_tok_s": 80.1, "draft": 5490, "hit": 0.21}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "think and code", "ms": 32129, "read": 152, "read_tok_s": 704, "out": 2500, "write_tok_s": 78.6, "draft": 9541, "hit": 0.2}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "edit a file", "ms": 2900, "read": 920, "read_tok_s": 898, "out": 784, "write_tok_s": 427.2, "draft": 835, "hit": 0.9}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "korean answer", "ms": 3383, "read": 33, "read_tok_s": 269, "out": 600, "write_tok_s": 186.7, "draft": 923, "hit": 0.58}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "picture", "ms": 2353, "read": 20, "read_tok_s": 131, "out": 155, "write_tok_s": 75.5, "draft": 600, "hit": 0.19}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "read 25.6k tokens", "ms": 23109, "read": 25620, "read_tok_s": 1118, "out": 2, "write_tok_s": 18.6, "draft": 15, "hit": 0.0}
+{"file": "IQ3_S", "slots": 1, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 41859, "read": 25754, "read_tok_s": 1147, "out": 1500, "write_tok_s": 78.0, "draft": 5692, "hit": 0.2}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "think and code", "ms": 24374, "read": 192, "read_tok_s": 355, "out": 2500, "write_tok_s": 105.2, "draft": 7983, "hit": 0.25}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "edit a file", "ms": 2311, "read": 920, "read_tok_s": 1075, "out": 792, "write_tok_s": 561.7, "draft": 802, "hit": 0.95}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "korean answer", "ms": 3081, "read": 33, "read_tok_s": 415, "out": 205, "write_tok_s": 68.5, "draft": 1004, "hit": 0.14}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "picture", "ms": 9754, "read": 997, "read_tok_s": 116, "out": 93, "write_tok_s": 80.9, "draft": 375, "hit": 0.18}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "read 25.6k tokens", "ms": 21455, "read": 25610, "read_tok_s": 1204, "out": 2, "write_tok_s": 21.0, "draft": 15, "hit": 0.0}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 38110, "read": 25754, "read_tok_s": 1177, "out": 1500, "write_tok_s": 93.1, "draft": 5039, "hit": 0.23}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "think and code", "ms": 26122, "read": 152, "read_tok_s": 777, "out": 2500, "write_tok_s": 96.7, "draft": 8386, "hit": 0.23}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "edit a file", "ms": 2380, "read": 920, "read_tok_s": 1085, "out": 782, "write_tok_s": 520.2, "draft": 802, "hit": 0.94}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "korean answer", "ms": 4805, "read": 33, "read_tok_s": 368, "out": 177, "write_tok_s": 37.6, "draft": 1485, "hit": 0.05}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "picture", "ms": 1301, "read": 20, "read_tok_s": 230, "out": 100, "write_tok_s": 87.1, "draft": 360, "hit": 0.21}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "read 25.6k tokens", "ms": 22480, "read": 25610, "read_tok_s": 1147, "out": 2, "write_tok_s": 22.8, "draft": 15, "hit": 0.0}
+{"file": "Q4_K_M", "slots": 1, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 39809, "read": 25755, "read_tok_s": 1179, "out": 1500, "write_tok_s": 84.3, "draft": 5625, "hit": 0.2}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "think and code", "ms": 16287, "read": 192, "read_tok_s": 386, "out": 2500, "write_tok_s": 159.0, "draft": 8866, "hit": 0.22}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "edit a file", "ms": 1665, "read": 920, "read_tok_s": 1378, "out": 794, "write_tok_s": 839.4, "draft": 850, "hit": 0.9}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "korean answer", "ms": 1131, "read": 33, "read_tok_s": 613, "out": 241, "write_tok_s": 233.7, "draft": 570, "hit": 0.35}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "picture", "ms": 2458, "read": 997, "read_tok_s": 571, "out": 91, "write_tok_s": 139.4, "draft": 360, "hit": 0.18}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "read 25.6k tokens", "ms": 13783, "read": 25610, "read_tok_s": 1874, "out": 2, "write_tok_s": 30.3, "draft": 15, "hit": 0.0}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 24797, "read": 25754, "read_tok_s": 1868, "out": 1500, "write_tok_s": 138.3, "draft": 5527, "hit": 0.2}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "think and code", "ms": 16939, "read": 152, "read_tok_s": 885, "out": 2500, "write_tok_s": 150.0, "draft": 9013, "hit": 0.21}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "edit a file", "ms": 1630, "read": 920, "read_tok_s": 1479, "out": 784, "write_tok_s": 807.9, "draft": 835, "hit": 0.9}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "korean answer", "ms": 4233, "read": 33, "read_tok_s": 593, "out": 267, "write_tok_s": 64.2, "draft": 2235, "hit": 0.05}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "picture", "ms": 1001, "read": 20, "read_tok_s": 256, "out": 126, "write_tok_s": 147.6, "draft": 465, "hit": 0.2}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "read 25.6k tokens", "ms": 14867, "read": 25610, "read_tok_s": 1735, "out": 2, "write_tok_s": 30.7, "draft": 15, "hit": 0.0}
+{"file": "INT4-Q4_K", "slots": 1, "watts": 250, "test": "think and code after 25.6k tokens", "ms": 26535, "read": 25755, "read_tok_s": 1739, "out": 1500, "write_tok_s": 129.5, "draft": 5836, "hit": 0.19}

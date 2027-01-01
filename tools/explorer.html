@@ -500,17 +500,16 @@ function choose() {
     }
     const coding = D.coding[0];
     const fanRuns = D.power.long_fan_test.filter(run => run.holds);
-    const daily = D.speeds.find(run => run.name === 'turbo-win, Q4, 256K q8');
     const options = [
       {
         title: T('What we use every day', '매일 쓰는 추천 설정'), number: '256K',
         unit: '', label: T('Context tokens, with room left for a normal Windows desktop',
           '컨텍스트 토큰. 평소처럼 Windows를 써도 메모리가 남습니다'),
-        setup: `${cfg('turbo-win', 'Q4_K_M', '256K', draft('turbo-win'))} · q8_0 · xhigh · 250W`,
+        setup: `${cfg('turbo-win', 'INT4-Q4_K', '256K', draft('turbo-win'))} · q8_0 · medium · 250W`,
         stats: [
-          [T('Writing code (speed test, 280W)', '코드 쓰기 (속도 시험, 280W)'), `${Math.round(daily.code)} tok/s`],
-          [T('Reading long text (speed test, 280W)', '긴 글 읽기 (속도 시험, 280W)'), `${fmt(daily.read)} tok/s`],
-          [T('Card failures in daily use', '실사용 중 그래픽카드 멈춤'), T('0 at 250W · 2 at 280W', '250W 0번 · 280W 2번')]
+          [T('Thinking and writing code', '생각하고 코드 쓰기'), `${Math.round(D.int4.code)} tok/s`],
+          [T('Reading 25,600 tokens', '25,600토큰 읽기'), `${fmt(Math.round(D.int4.read))} tok/s`],
+          [T('One hard program, checks passed of 77, three runs', '어려운 프로그램 하나, 77개 중 통과, 세 번'), D.int4.passed]
         ]
       },
       {

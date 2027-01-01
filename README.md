@@ -2,7 +2,7 @@
 
 **English** · [한국어](README.ko.md)
 
-You have an RTX 3090 and want an AI model that codes on your own PC. This page tells you which files and settings to use, how fast it is, and what it can really build. Everything here was measured on one ordinary Windows PC in December 2026.
+You have an RTX 3090 and want an AI model that codes on your own PC. This page tells you which files and settings to use, how fast it is, and what it can really build. Everything here was measured on one ordinary Windows PC in December 2026 and January 2027.
 
 ![Speed and accuracy](images/speed-and-accuracy.png)
 
@@ -14,23 +14,57 @@ You have an RTX 3090 and want an AI model that codes on your own PC. This page t
 
 | Your graphics card | Use this | Why |
 |---|---|---|
-| **RTX 3090 24GB, every day** | **turbo-win + Q4 + 256K context, 250W** | Fastest, longest conversations, and enough graphics memory left for a normal Windows desktop |
+| **RTX 3090 24GB, every day** | **turbo-win + INT4-Q4_K + 256K context, 250W** | Fastest by far, longest conversations, and the most graphics memory left for a normal Windows desktop |
+| The same, but you want the Uncensored model | turbo-win + Q4 (Q4_K_M) + 256K context, 250W | A third slower; our choice until 1 January |
 | RTX 3090, only the best test score counts | turbo-win + Q5 + 192K context | 52 of 52 checks on the first try, but the card is almost full |
 | RTX 3090, but you want the common, well-tested program | llama.cpp + Q5 + 192K or 256K context | About a third slower, used by many more people |
 | **Any other card** | **llama.cpp** | turbo-win is built for the RTX 3090, and we tested only that card in depth |
 
-Settings that go with it: thinking effort `xhigh`, power limit **250W**, DFlash-2 draft model, conversation memory (KV cache) compressed to `q8_0`, pictures limited with `--image-max-tokens 1024`.
+Settings that go with it: thinking effort `medium` with INT4 (`xhigh` with Q4 and Q5), power limit **250W**, DFlash-2 draft model, conversation memory (KV cache) compressed to `q8_0`, pictures limited with `--image-max-tokens 1024`.
+
+> **Changed on 1 January: INT4-Q4_K is now our daily file.** It writes code about 50% faster than Q4 and made about as many mistakes on one hard program. [The comparison](#int4-q4-or-iq3_s)
 
 > **Changed on 28 December after real use.** We first recommended Q5 at 280W, because it won the tests. In daily work two things went wrong:
 >
 > - **Q5 filled the card.** With 192K and pictures it ran out of graphics memory next to the Windows desktop, and reading fell to about 260 tok/s. Q5 only stayed fast with 128K.
 > - **At 280W the card stopped answering twice in one evening** and the PC had to be restarted. Both times it had just reached 84 to 87°C; the second time it was reading a long conversation again. After we set 250W it ran about three hours of the same work without a failure.
 >
-> This is one PC and one evening, not a full test. [What we saw, with numbers](#what-we-use-every-day)
+> This is one PC and one evening, not a full test. [What we saw, with numbers](#what-we-used-every-day-in-december)
 
 > **Every number here is from the RTX 3090.** We also tried an RTX 4080, but not deeply enough to publish numbers. For other cards see the [Muse Glimmer 1.5 benchmark matrix by lifeidle](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks), which inspired this page.
 
-## What we use every day
+## INT4, Q4 or IQ3_S?
+
+**INT4-Q4_K.** Three files of about the same model in turbo-win, all with 256K, one conversation at a time and 250W:
+
+![Three model files](images/model-files.png)
+
+| Average of two runs | INT4-Q4_K | Q4_K_M | IQ3_S |
+|---|---:|---:|---:|
+| Thinking and writing code | **154 tok/s** | 101 tok/s | 85 tok/s |
+| The same after 25,600 tokens | **134 tok/s** | 89 tok/s | 79 tok/s |
+| Changing a file | **824 tok/s** | 541 tok/s | 461 tok/s |
+| Reading 25,600 tokens | **14.3 s** | 22.0 s | 22.7 s |
+
+The smaller IQ3_S file was the slowest. Smaller does not mean faster.
+
+Then one hard program: a spreadsheet engine with formulas, moving cells, undo and CSV, scored with 77 checks.
+
+| Working alone | Passed of 77, each run | Time, each run |
+|---|---|---|
+| INT4-Q4_K, `low` | 73, 74, 71 | 76, 61, 73 s |
+| **INT4-Q4_K, `medium`** | **75, 75, 75** | **141, 137, 180 s** |
+| Q4_K_M, `xhigh` | 76, 74 | 350, 532 s |
+| IQ3_S, `xhigh` | 75, 74 | 1,076, 815 s |
+
+- **Not a clean contest.** INT4 ran at `low` and `medium`, the other two at `xhigh`, so part of the time saved comes from thinking less.
+- **The INT4 file is another variant.** It is the Unbound version, Q4_K_M is the Uncensored version. We cannot tell how much comes from the file format and how much from the variant.
+- **Two checks are unclear in the task text**, so read 75 as close to perfect.
+- **One program, two or three runs.** A difference of one or two checks can be luck.
+
+Q4 also kept five facts hidden in long texts of up to 242,000 tokens: 5 of 5 at every length. Reading that much for the first time took 282 s, the next question 0.2 s. We did not repeat this with INT4.
+
+## What we used every day in December
 
 **turbo-win, Q4, 256K context, `q8_0`, 250W, thinking effort `xhigh`.**
 
@@ -106,7 +140,7 @@ Without compression, 192K no longer fits and reading becomes three times slower.
 
 ![Thinking effort](images/thinking-effort.png)
 
-Higher effort does not slow the writing down. The model just thinks longer. On our reasoning puzzle `low` was wrong 3 out of 3 times and `xhigh` right 3 out of 3 times, so we use `xhigh`. For quick questions `low` is fine.
+Higher effort does not slow the writing down. The model just thinks longer. On our reasoning puzzle `low` was wrong 3 out of 3 times and `xhigh` right 3 out of 3 times, so we use `xhigh` with Q5 and Q4. With INT4 we use `medium`: on the spreadsheet above it was steady at 75 of 77, `low` was faster but missed more. For quick questions `low` is fine.
 
 ## Watts, heat and noise
 

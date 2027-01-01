@@ -6,7 +6,8 @@ Windows, RTX 3090, Muse Glimmer 1.5 30B Uncensored. Replace `C:\muse` with your 
 
 | File | Size | Where |
 |---|---:|---|
-| Model for daily use, `Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf`, or `...-Q5_K_M.gguf` (20GB) for the best test score | 17GB | [AtomicChat on Hugging Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) |
+| Model for daily use, `Muse-Glimmer-1.5-30B-Unbound-INT4-Q4_K.gguf` | 16GB | [nokeepai on Hugging Face](https://huggingface.co/nokeepai/Muse-Glimmer-1.5-30B-Unbound-GGUF) |
+| Uncensored model, `Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf`, or `...-Q5_K_M.gguf` (20GB) for the best test score | 17GB | [AtomicChat on Hugging Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) |
 | Draft model for turbo-win, `dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf` | 1.9GB | [Meta on Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) |
 | Draft model for llama.cpp, `dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf` | 1.6GB | [AtomicChat on Hugging Face](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) |
 | Picture reader, optional, `mmproj-Muse-Glimmer-1.5-30B-INT4.gguf` | 1.7GB | [Meta on Hugging Face](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) |
@@ -22,7 +23,7 @@ Only for the RTX 3090. We tested version 0.7.4 on Windows.
 3. Its own `scripts\start.ps1` sets the speed options as environment variables. We used the same values, but one conversation at a time and these options. This is what we use every day:
 
 ```text
-llama-server.exe -m C:\muse\Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf
+llama-server.exe -m C:\muse\Muse-Glimmer-1.5-30B-Unbound-INT4-Q4_K.gguf
   -c 262144 -np 1 -ngl 999 -fa on -b 2048 -ub 2048
   -ctk q8_0 -ctv q8_0 --cache-type-k-swa q8_0 --cache-type-v-swa q8_0
   --model-draft C:\muse\dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf -ngld 999
@@ -31,7 +32,7 @@ llama-server.exe -m C:\muse\Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf
   --host 127.0.0.1 --port 18085
 ```
 
-Environment: `SPEC_TREE_N=32`, `LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"reasoning_effort": "xhigh"}`, everything else as in `start.ps1`.
+Environment: `SPEC_TREE_N=32`, `LLAMA_ARG_CHAT_TEMPLATE_KWARGS={"reasoning_effort": "medium"}` (`xhigh` with Q4 or Q5), everything else as in `start.ps1`.
 
 To let it read pictures add `--mmproj C:\muse\mmproj-Muse-Glimmer-1.5-30B-INT4.gguf --mmproj-vram-swap --image-max-tokens 1024`. Small text in full-screen captures may be read less well at 1024; that is not measured yet.
 
@@ -77,4 +78,4 @@ Any tool that speaks the OpenAI API works: base URL `http://127.0.0.1:18085/v1`.
 | Context | 262144 with Q4. With Q5: the value after `-c` |
 | Longest answer | 32768. With 16384 long answers were cut off |
 | Shorten the conversation at | about 222000 tokens with 256K, 165000 with 192K. In omp write `f222000`: a plain `222000` is lowered by another 15%, to about 188700 |
-| Thinking effort | `xhigh` |
+| Thinking effort | `medium` with INT4-Q4_K, `xhigh` with Q4_K_M and Q5 |

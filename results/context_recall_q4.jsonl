@@ -1,0 +1,6 @@
+{"file": "Q4_K_M", "watts": 250, "prompt_tokens": 7932, "first_read_ms": 6293, "read_tok_s": 1238, "recall": "5/5", "next_newly_read": 32, "next_read_ms": 168, "write_tok_s": 138.4}
+{"file": "Q4_K_M", "watts": 250, "prompt_tokens": 31698, "first_read_ms": 26838, "read_tok_s": 1176, "recall": "5/5", "next_newly_read": 32, "next_read_ms": 183, "write_tok_s": 116.9}
+{"file": "Q4_K_M", "watts": 250, "prompt_tokens": 64150, "first_read_ms": 56502, "read_tok_s": 1133, "recall": "5/5", "next_newly_read": 32, "next_read_ms": 183, "write_tok_s": 135.2}
+{"file": "Q4_K_M", "watts": 250, "prompt_tokens": 129054, "first_read_ms": 126771, "read_tok_s": 1017, "recall": "5/5", "next_newly_read": 32, "next_read_ms": 185, "write_tok_s": 128.1}
+{"file": "Q4_K_M", "watts": 250, "prompt_tokens": 193958, "first_read_ms": 210016, "read_tok_s": 923, "recall": "5/5", "next_newly_read": 32, "next_read_ms": 205, "write_tok_s": 108.6}
+{"file": "Q4_K_M", "watts": 250, "prompt_tokens": 242636, "first_read_ms": 281775, "read_tok_s": 861, "recall": "5/5", "next_newly_read": 32, "next_read_ms": 210, "write_tok_s": 106.9}

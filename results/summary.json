@@ -1,6 +1,6 @@
 {
   "about": "Summary of the measurements in this folder. One conversation at a time. Made by tools/summary.py",
-  "measured": "2026-12-26 to 2026-12-27",
+  "measured": "2026-12-26 to 2026-12-27, model_files on 2027-01-01",
   "model": "Muse Glimmer 1.5 30B Uncensored (GGUF)",
   "hardware": {
     "gpu": "NVIDIA RTX 3090 24GB",
@@ -12,6 +12,17 @@
   "recommended": {
     "RTX 3090": {
       "use": "every day",
+      "program": "glimmer-turbo-win 0.7.4",
+      "model_file": "INT4-Q4_K (Unbound variant)",
+      "context": 262144,
+      "kv_cache": "q8_0",
+      "draft": "DFlash-2 INT4-Q4_K",
+      "thinking_effort": "medium",
+      "power_limit_w": 250,
+      "image_max_tokens": 1024,
+      "basis": "model_files below: two speed runs and one hard program three times; not run through the six coding tasks"
+    },
+    "RTX 3090, Uncensored model": {
       "program": "glimmer-turbo-win 0.7.4",
       "model_file": "Q4_K_M",
       "context": 262144,
@@ -35,6 +46,145 @@
       "program": "llama.cpp",
       "note": "not tested in depth here"
     }
+  },
+  "model_files": {
+    "setup": "turbo-win, 256K context, q8_0, DFlash-2, 1 slot, 250W",
+    "files": [
+      {
+        "file": "INT4-Q4_K",
+        "think_and_code_tok_s": 154.5,
+        "after_25k_tokens_tok_s": 133.9,
+        "edit_a_file_tok_s": 823.6,
+        "read_25k_tokens_ms": 14325.0,
+        "spreadsheet_77_checks": [
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "low"
+            },
+            "passed": 73,
+            "ms": 75734
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "low"
+            },
+            "passed": 74,
+            "ms": 61117
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "low"
+            },
+            "passed": 71,
+            "ms": 73362
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "medium"
+            },
+            "passed": 75,
+            "ms": 141329
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "medium"
+            },
+            "passed": 75,
+            "ms": 137082
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "medium"
+            },
+            "passed": 75,
+            "ms": 180109
+          }
+        ]
+      },
+      {
+        "file": "Q4_K_M",
+        "think_and_code_tok_s": 101.0,
+        "after_25k_tokens_tok_s": 88.7,
+        "edit_a_file_tok_s": 541.0,
+        "read_25k_tokens_ms": 21967.5,
+        "spreadsheet_77_checks": [
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "xhigh"
+            },
+            "passed": 76,
+            "ms": 349520
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "xhigh"
+            },
+            "passed": 74,
+            "ms": 531745
+          },
+          {
+            "mode": "team",
+            "thinking": {
+              "lead": "xhigh",
+              "worker": "medium"
+            },
+            "passed": 76,
+            "ms": 519962
+          },
+          {
+            "mode": "team",
+            "thinking": {
+              "lead": "xhigh",
+              "worker": "medium"
+            },
+            "passed": 71,
+            "ms": 799841
+          }
+        ]
+      },
+      {
+        "file": "IQ3_S",
+        "think_and_code_tok_s": 84.5,
+        "after_25k_tokens_tok_s": 79.0,
+        "edit_a_file_tok_s": 461.2,
+        "read_25k_tokens_ms": 22705.0,
+        "spreadsheet_77_checks": [
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "xhigh"
+            },
+            "passed": 75,
+            "ms": 1076190
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "xhigh"
+            },
+            "passed": 74,
+            "ms": 815050
+          },
+          {
+            "mode": "team",
+            "thinking": {
+              "lead": "xhigh",
+              "worker": "medium"
+            },
+            "passed": 75,
+            "ms": 1637863
+          }
+        ]
+      }
+    ]
   },
   "configs": [
     {

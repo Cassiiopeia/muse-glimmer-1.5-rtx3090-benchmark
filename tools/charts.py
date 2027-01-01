@@ -12,6 +12,7 @@ mean = lambda values: sum(values) / len(values)
 GREY, BLUE, ORANGE, GREEN, PURPLE = "#8b95a5", "#2563eb", "#d9480f", "#0b8457", "#7c3aed"
 plt.rcParams.update({"font.family": ["Segoe UI", "Malgun Gothic", "Noto Sans KR", "DejaVu Sans"], "font.size": 12, "axes.unicode_minus": False,
                      "axes.spines.top": False, "axes.spines.right": False, "lines.linewidth": 2.6, "lines.markersize": 9})
+files, hard = rows("model_files_speed"), [r for r in rows("spreadsheet_and_database") if r["task"] == "spreadsheet"]
 coding, base, turbo, plain = rows("coding"), rows("speed_llamacpp"), rows("speed_turbowin"), rows("effort_and_power_no_draft")
 
 
@@ -91,4 +92,24 @@ for lang in ("en", "ko"):
         q.set_xlabel(t("Thinking effort (Q5, no draft model)", "생각 강도 (Q5, 초안 모델 없음)"))
         q.grid(alpha=.25)
     save(f, "thinking-effort", lang)
+    f, a = plt.subplots(1, 2, figsize=(14, 5.4))
+    names, tests = (("INT4-Q4_K", GREEN), ("Q4_K_M", BLUE), ("IQ3_S", ORANGE)), ("think and code", "think and code after 25.6k tokens")
+    for k, (name, color) in enumerate(names):
+        ys = [mean([r["write_tok_s"] for r in files if r["file"] == name and r["slots"] == 1 and r["test"] == test]) for test in tests]
+        bars = a[0].bar([x + (k - 1) * .27 for x in range(2)], ys, .25, color=color, label=name)
+        a[0].bar_label(bars, fmt="%.0f", padding=3, color=color, fontweight="bold")
+    a[0].set_xticks(range(2), (t("New conversation", "새 대화"), t("After 25,600 tokens", "25,600토큰 뒤")))
+    a[0].set(ylim=(0, 185), title=t("Thinking and writing code, tok/s (higher is better)", "생각하고 코드 쓰기, tok/s (높을수록 좋음)"))
+    a[0].legend(frameon=False, ncols=3, loc="upper center")
+    groups = (("INT4-Q4_K", "low", GREY), ("INT4-Q4_K", "medium", GREEN), ("Q4_K_M", "xhigh", BLUE), ("IQ3_S", "xhigh", ORANGE))
+    for name, level, color in groups:
+        z = [r for r in hard if r["file"] == name and r["mode"] == "solo" and r["thinking"]["solo"] == level]
+        a[1].scatter([r["ms"] / 60000 for r in z], [r["passed"] for r in z], s=170, color=color, edgecolor="white", linewidth=1.5, zorder=3, label=f"{name}, {level}")
+    a[1].set(xlim=(0, 19.5), ylim=(69, 77.6), title=t("One hard program, every run: top left is best", "어려운 프로그램 하나, 실행마다: 왼쪽 위가 가장 좋음"),
+             xlabel=t("Minutes", "걸린 시간, 분"), ylabel=t("Checks passed of 77", "77개 중 통과한 검사"))
+    a[1].legend(frameon=False, loc="lower right")
+    for q in a:
+        q.grid(alpha=.25, axis="y" if q is a[0] else "both")
+        q.set_axisbelow(True)
+    save(f, "model-files", lang)
 print("done")
