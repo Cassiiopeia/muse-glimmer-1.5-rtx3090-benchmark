@@ -615,6 +615,10 @@ Two programs, built in Pi from an empty folder. Here the model **could run its c
 | INT4-Q4_K | spreadsheet | alone | medium | 1 | 75/77 | 141,329 ms | 23,706 | 2 | 0 |
 | INT4-Q4_K | spreadsheet | alone | medium | 2 | 75/77 | 137,082 ms | 23,769 | 1 | 0 |
 | INT4-Q4_K | spreadsheet | alone | medium | 3 | 75/77 | 180,109 ms | 29,140 | 2 | 0 |
+| INT4-Q4_K | spreadsheet | lead and worker | xhigh, medium | 1 | 74/77 | 510,619 ms | 68,723 | 0 | 2 |
+| INT4-Q4_K | spreadsheet | lead and worker | xhigh, medium | 2 | 75/77 | 377,338 ms | 53,206 | 0 | 2 |
+| INT4-Q4_K | spreadsheet | alone | xhigh | 1 | 76/77 | 325,528 ms | 44,455 | 0 | 0 |
+| INT4-Q4_K | spreadsheet | alone | xhigh | 2 | 74/77 | 321,878 ms | 44,187 | 0 | 0 |
 
 Five facts hidden in a long text, then a second question in the same conversation, Q4_K_M:
 

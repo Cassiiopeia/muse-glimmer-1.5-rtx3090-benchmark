@@ -54,10 +54,25 @@ Then one hard program: a spreadsheet engine with formulas, moving cells, undo an
 |---|---|---|
 | INT4-Q4_K, `low` | 73, 74, 71 | 76, 61, 73 s |
 | **INT4-Q4_K, `medium`** | **75, 75, 75** | **141, 137, 180 s** |
+| INT4-Q4_K, `xhigh` | 76, 74 | 326, 322 s |
 | Q4_K_M, `xhigh` | 76, 74 | 350, 532 s |
 | IQ3_S, `xhigh` | 75, 74 | 1,076, 815 s |
 
-- **Not a clean contest.** INT4 ran at `low` and `medium`, the other two at `xhigh`, so part of the time saved comes from thinking less.
+**Thinking longer did not pay off here.** With INT4, `xhigh` took twice as long as `medium` and passed about the same.
+
+**Nor did two conversations.** One Muse planned and reviewed at `xhigh`, a second one wrote the code at `medium`:
+
+| Lead and worker | Passed of 77, each run | Time, each run |
+|---|---|---|
+| INT4-Q4_K | 74, 75 | 511, 377 s |
+| Q4_K_M | 76, 71 | 520, 800 s |
+| IQ3_S | 75 | 1,638 s |
+
+What this does and does not say:
+
+
+- **The daily setting thinks less.** At the same `xhigh` INT4 was faster than Q4_K_M in both runs, by 7% to 40%. The rest of the time saved comes from `medium`.
+- **Other programs were building on the PC** during some INT4 runs at `xhigh` and with a lead and a worker.
 - **The INT4 file is another variant.** It is the Unbound version, Q4_K_M is the Uncensored version. We cannot tell how much comes from the file format and how much from the variant.
 - **Two checks are unclear in the task text**, so read 75 as close to perfect.
 - **One program, two or three runs.** A difference of one or two checks can be luck.

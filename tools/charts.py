@@ -101,10 +101,12 @@ for lang in ("en", "ko"):
     a[0].set_xticks(range(2), (t("New conversation", "새 대화"), t("After 25,600 tokens", "25,600토큰 뒤")))
     a[0].set(ylim=(0, 185), title=t("Thinking and writing code, tok/s (higher is better)", "생각하고 코드 쓰기, tok/s (높을수록 좋음)"))
     a[0].legend(frameon=False, ncols=3, loc="upper center")
-    groups = (("INT4-Q4_K", "low", GREY), ("INT4-Q4_K", "medium", GREEN), ("Q4_K_M", "xhigh", BLUE), ("IQ3_S", "xhigh", ORANGE))
+    groups = (("INT4-Q4_K", "low", GREY), ("INT4-Q4_K", "medium", GREEN), ("INT4-Q4_K", "xhigh", PURPLE), ("Q4_K_M", "xhigh", BLUE), ("IQ3_S", "xhigh", ORANGE))
     for name, level, color in groups:
         z = [r for r in hard if r["file"] == name and r["mode"] == "solo" and r["thinking"]["solo"] == level]
         a[1].scatter([r["ms"] / 60000 for r in z], [r["passed"] for r in z], s=170, color=color, edgecolor="white", linewidth=1.5, zorder=3, label=f"{name}, {level}")
+    z = [r for r in hard if r["file"] == "INT4-Q4_K" and r["mode"] == "team"]
+    a[1].scatter([r["ms"] / 60000 for r in z], [r["passed"] for r in z], s=170, color="#eab308", marker="D", edgecolor="white", linewidth=1.5, zorder=3, label=t("INT4-Q4_K, lead and worker", "INT4-Q4_K, 리드와 워커"))
     a[1].set(xlim=(0, 19.5), ylim=(69, 77.6), title=t("One hard program, every run: top left is best", "어려운 프로그램 하나, 실행마다: 왼쪽 위가 가장 좋음"),
              xlabel=t("Minutes", "걸린 시간, 분"), ylabel=t("Checks passed of 77", "77개 중 통과한 검사"))
     a[1].legend(frameon=False, loc="lower right")

@@ -104,6 +104,40 @@
             },
             "passed": 75,
             "ms": 180109
+          },
+          {
+            "mode": "team",
+            "thinking": {
+              "lead": "xhigh",
+              "worker": "medium"
+            },
+            "passed": 74,
+            "ms": 510619
+          },
+          {
+            "mode": "team",
+            "thinking": {
+              "lead": "xhigh",
+              "worker": "medium"
+            },
+            "passed": 75,
+            "ms": 377338
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "xhigh"
+            },
+            "passed": 76,
+            "ms": 325528
+          },
+          {
+            "mode": "solo",
+            "thinking": {
+              "solo": "xhigh"
+            },
+            "passed": 74,
+            "ms": 321878
           }
         ]
       },
