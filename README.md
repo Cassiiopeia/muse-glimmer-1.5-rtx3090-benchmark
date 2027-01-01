@@ -203,6 +203,8 @@ omp plugin install github:Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark
 | Stops before the job is finished | Adds `/goal` to Pi (omp has its own) |
 | Says done when it is not | A fresh Muse conversation reviews it |
 
+Checked three times in Pi with INT4-Q4_K at `medium`: a 90-second build held the conversation for 90 seconds without the plugin and 0 seconds with it. Whether the code gets better is not measured.
+
 Remove it: `pi remove` or `omp plugin uninstall muse-local`. Other tools: copy the folder `skills/muse-local` into their skills folder (the harness runs only in Pi and omp). Payments, logins and deleting stay with a person.
 
 ## omp or Pi?

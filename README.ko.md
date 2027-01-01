@@ -203,6 +203,8 @@ omp plugin install github:Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark
 | 일이 남았는데 멈춘다 | Pi에 `/goal`을 더한다 (omp에는 원래 있음) |
 | 안 됐는데 됐다고 한다 | 새 대화의 Muse가 다시 검토한다 |
 
+Pi에서 INT4-Q4_K `medium`으로 세 번씩 확인했습니다. 90초 걸리는 빌드를 시키면 플러그인이 없을 때는 대화가 90초 막혔고, 있을 때는 0초였습니다. 코드가 더 좋아지는지는 재지 않았습니다.
+
 빼기: `pi remove` 또는 `omp plugin uninstall muse-local`. 다른 도구에서는 폴더 `skills/muse-local`을 스킬 폴더에 복사하세요(하네스는 Pi와 omp에서만 돕니다). 플러그인은 영어로 되어 있고, 답은 쓰는 사람의 언어로 합니다. 결제, 로그인, 삭제는 사람이 확인하세요.
 
 ## omp와 Pi 중 뭘 쓰나요?
