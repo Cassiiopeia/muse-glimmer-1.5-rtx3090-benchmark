@@ -183,6 +183,20 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 
 서버 설정값, 서브에이전트 수 제한, 피드백 주는 방법: **[docs/lead-and-workers.md](docs/lead-and-workers.md)** (영어)
 
+## 바로 가져다 쓰는 스킬
+
+매일 쓰면서 Muse가 자주 틀린 것과 그걸 막는 방법을 [스킬 하나](skills/muse-local/SKILL.md)로 모았습니다. 폴더 `skills/muse-local`을 쓰는 도구의 스킬 폴더에 복사하면 됩니다.
+
+| Muse가 하는 실수 | 막는 것 |
+|---|---|
+| 물어봐도 답하지 않고 도구만 돌린다 | 먼저 답하게 한다 |
+| 빌드나 `sleep`을 붙잡고 기다린다 | 긴 일은 뒤에서 돌리고 끝나면 깨운다 |
+| 같은 말을 되풀이한다 | 끊고 다음 일로 보낸다 |
+| 일이 남았는데 멈춘다 | Pi에 `/goal`을 더한다 (omp에는 원래 있음) |
+| 안 됐는데 됐다고 한다 | 새 대화의 Muse가 다시 검토한다 |
+
+Pi와 omp에 넣기: `python skills/muse-local/harness/install.py`, 빼기: 끝에 `--remove`. Muse에게 하는 말은 한국어입니다. 결제, 로그인, 삭제는 사람이 확인하세요.
+
 ## omp와 Pi 중 뭘 쓰나요?
 
 같은 모델과 같은 코딩 문제 여섯 개를 두 도구로 풀었습니다. 실행 프로그램은 turbo-win입니다.

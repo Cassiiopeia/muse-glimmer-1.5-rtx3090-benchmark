@@ -183,6 +183,20 @@ Two at once were only 14% faster, because they share one card. The review paid o
 
 Server settings, limits for sub-agents and how to give feedback: **[docs/lead-and-workers.md](docs/lead-and-workers.md)**
 
+## A skill you can copy
+
+What Muse got wrong in daily use and what stops it, in [one skill](skills/muse-local/SKILL.md). Copy the folder `skills/muse-local` into the skills folder of your tool.
+
+| What Muse does wrong | What stops it |
+|---|---|
+| Keeps running tools when you ask something | Has to answer first |
+| Holds on to a build or a `sleep` | Long jobs run beside the chat and wake it |
+| Repeats itself | Is cut off and sent to the next step |
+| Stops before the job is finished | Adds `/goal` to Pi (omp has its own) |
+| Says done when it is not | A fresh Muse conversation reviews it |
+
+Add it to Pi and omp: `python skills/muse-local/harness/install.py`, remove it: add `--remove`. Its messages to Muse are in Korean. Payments, logins and deleting stay with a person.
+
 ## omp or Pi?
 
 The same model and the same six coding tasks in two coding tools, with turbo-win:
