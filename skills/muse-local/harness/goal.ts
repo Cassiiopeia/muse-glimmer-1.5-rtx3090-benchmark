@@ -27,8 +27,8 @@ export function goal(pi: Api, { Type }: Options) {
 		show(ctx);
 	};
 	const show = (ctx: Ctx) => {
-		const mark = { on: "진행 중", wait: "답 기다림", done: "끝남", off: "꺼짐" };
-		ctx.ui.setStatus("goal", now ? `골 ${mark[now.status]} (${now.turns}) ${now.text.slice(0, 40)}` : undefined);
+		const mark = { on: "running", wait: "waiting for you", done: "done", off: "off" };
+		ctx.ui.setStatus("goal", now ? `Goal ${mark[now.status]} (${now.turns}) ${now.text.slice(0, 40)}` : undefined);
 	};
 	const later = (ctx: Ctx, ms: number, text: string) => {
 		clearTimeout(timer);
@@ -45,28 +45,28 @@ export function goal(pi: Api, { Type }: Options) {
 	pi.on("session_shutdown", async () => clearTimeout(timer));
 
 	pi.registerCommand("goal", {
-		description: "끝날 때까지 계속 일하게 한다. /goal <할 일>, /goal (상태), /goal stop, /goal resume",
+		description: "Keep working until it is done. /goal <job>, /goal (status), /goal stop, /goal resume",
 		handler: async (args, ctx) => {
 			const text = args.trim();
 			if (!text || text === "show") {
-				ctx.ui.notify(now ? `골: ${now.text}\n상태: ${now.status}, 저절로 이어 간 횟수: ${now.turns}` : "골이 없어요. /goal <할 일>", "info");
+				ctx.ui.notify(now ? `Goal: ${now.text}\nStatus: ${now.status}, continued by itself: ${now.turns} times` : "No goal yet. /goal <job>", "info");
 				return;
 			}
 			if (["stop", "off", "clear", "drop"].includes(text)) {
 				clearTimeout(timer);
 				if (now) now.status = "off";
 				save(ctx);
-				ctx.ui.notify("골을 껐어요", "info");
+				ctx.ui.notify("Goal turned off", "info");
 				return;
 			}
 			idle = errors = sentBack = 0;
 			if (text === "resume") {
-				if (!now) return ctx.ui.notify("이어 갈 골이 없어요", "warning");
+				if (!now) return ctx.ui.notify("No goal to resume", "warning");
 				now.status = "on";
 			} else now = { text: text.replace(/^set\s+/, ""), status: "on", turns: 0 };
 			save(ctx);
 			pi.sendUserMessage(
-				`골: ${now.text}\n\n이 골이 끝날 때까지 스스로 계속한다. 먼저 한두 줄로 무엇을 할지 말하고 바로 시작해라. 정말 끝났으면 goal_done 을 부르고, 사용자만 정할 수 있는 것에 막혔을 때만 goal_wait 를 부른다.`,
+				`Goal: ${now.text}\n\nKeep going by yourself until this goal is finished. First say in one or two lines, in the user's language, what you will do, then start at once. Call goal_done when it is really finished, and goal_wait only when something that only the user can decide blocks you.`,
 				ctx.isIdle() ? undefined : { deliverAs: "steer" },
 			);
 		},
@@ -82,22 +82,22 @@ export function goal(pi: Api, { Type }: Options) {
 		}),
 		async execute(_id, params, signal, _onUpdate, ctx) {
 			const reply = (text: string) => ({ content: [{ type: "text" as const, text }], details: {} });
-			if (!now || now.status === "off") return reply("켜진 골이 없다.");
-			if (params.evidence.trim().length < 20) return reply("증거가 없다. 실제로 돌린 명령과 나온 결과를 적어 다시 불러라.");
-			const open = params.not_checked?.trim() && !/^(없음|none|no)\.?$/i.test(params.not_checked.trim()) ? params.not_checked.trim() : "";
+			if (!now || now.status === "off") return reply("No goal is on.");
+			if (params.evidence.trim().length < 20) return reply("No evidence. Call it again with the commands you really ran and what they printed.");
+			const open = params.not_checked?.trim() && !/^(none|no|nothing|n\/a)\.?$/i.test(params.not_checked.trim()) ? params.not_checked.trim() : "";
 			// Once back to check it; if it still cannot be checked here, it is finished with that written down
-			if (open && !sentBack++) return reply(`아직 끝이 아니다. 확인하지 않은 것부터 확인해라: ${open}\n여기서 확인할 수 없는 것이면 억지로 기다리지 말고, 이슈에 "미확인: 까닭" 을 적은 뒤 goal_done 을 다시 불러라.`);
+			if (open && !sentBack++) return reply(`Not finished yet. First check what you have not checked: ${open}\nIf it cannot be checked here, do not wait for it: write "not checked: <reason>" in the issue or report and call goal_done again.`);
 			const check = join(ctx.cwd, "tools", "goal_check.py");
-			if (/task|이슈|리뷰|전부|모두|issue|review/i.test(now.text) && existsSync(check)) {
+			if (existsSync(check)) {
 				const out = await new Promise<string>((done) =>
-					execFile("python", ["-X", "utf8", check], { cwd: ctx.cwd, timeout: 60_000, signal }, (error, stdout, stderr) => done(error && !stdout ? `확인을 못 돌림: ${stderr || error.message}` : stdout)),
+					execFile("python", ["-X", "utf8", check], { cwd: ctx.cwd, timeout: 60_000, signal }, (error, stdout, stderr) => done(error && !stdout ? `The check could not run: ${stderr || error.message}` : stdout)),
 				);
-				if (!/^OK/m.test(out)) return reply(`아직 끝이 아니다. goal_check 에 남은 것이 있다. 맨 위부터 계속해라.\n${out.slice(0, 1500)}`);
+				if (!/^OK/m.test(out)) return reply(`Not finished yet. goal_check still lists open items. Go on from the top one.\n${out.slice(0, 1500)}`);
 			}
 			now.status = "done";
 			save(ctx);
-			ctx.ui.notify("골이 끝났어요", "info");
-			return reply(`골을 끝냈다. 사용자에게 된 것과 증거를 짧게 말해라.${open ? ` 미확인도 꼭 말해라: ${open}` : ""}`);
+			ctx.ui.notify("Goal finished", "info");
+			return reply(`Goal finished. Tell the user shortly, in their language, what works and the evidence.${open ? ` Also say what was not checked: ${open}` : ""}`);
 		},
 	});
 
@@ -111,7 +111,7 @@ export function goal(pi: Api, { Type }: Options) {
 				now.status = "wait";
 				save(ctx);
 			}
-			return { content: [{ type: "text", text: `사용자에게 이것만 물어라: ${params.question}` }], details: {} };
+			return { content: [{ type: "text", text: `Ask the user only this, in their language: ${params.question}` }], details: {} };
 		},
 	});
 
@@ -141,22 +141,22 @@ export function goal(pi: Api, { Type }: Options) {
 		if (now?.status !== "on") {
 			if (!broken || nudges >= MAX_NUDGES) return;
 			nudges++;
-			later(ctx, failed ? 2000 * nudges : 50, "답이 도중에 끊겼다. 끊긴 곳부터 이어서 끝내고, 된 것과 안 된 것을 글로 적어라.");
+			later(ctx, failed ? 2000 * nudges : 50, "Your answer broke off. Continue from there, finish it, and write what works and what does not.");
 			return;
 		}
 		if (failed) {
-			if (++errors > MAX_ERRORS) return pause(ctx, "답이 잇달아 실패해서 골을 멈췄어요. Muse가 켜져 있는지 보고 /goal resume");
-			later(ctx, 2000 * errors, "방금 답이 오류로 끊겼다. 하던 일을 이어서 해라.");
+			if (++errors > MAX_ERRORS) return pause(ctx, "Goal paused: several answers failed in a row. Check that the model server is up, then /goal resume");
+			later(ctx, 2000 * errors, "Your last answer ended with an error. Go on with what you were doing.");
 			return;
 		}
 		errors = 0;
 		if (jobs.size) return; // its end wakes the agent
 		idle = used ? 0 : idle + 1;
-		if (idle >= MAX_IDLE) return pause(ctx, "일은 안 하고 말만 세 번 이어져서 골을 멈췄어요. /goal resume 로 이어 가요");
-		if (now.turns >= MAX_TURNS) return pause(ctx, `${MAX_TURNS}번 이어 갔는데 안 끝나서 멈췄어요. /goal resume`);
+		if (idle >= MAX_IDLE) return pause(ctx, "Goal paused: three replies in a row without doing anything. /goal resume to go on");
+		if (now.turns >= MAX_TURNS) return pause(ctx, `Goal paused: not finished after ${MAX_TURNS} continuations. /goal resume`);
 		now.turns++;
 		save(ctx);
-		later(ctx, 50, `골이 아직 안 끝났다: ${now.text}\n남은 것 하나를 골라 지금 도구로 계속해라. 설명만 하고 끝내지 마라. 모두 끝났고 직접 확인했으면 goal_done 을 불러라.`);
+		later(ctx, 50, `The goal is not finished yet: ${now.text}\nPick one thing that is left and go on with a tool now. Do not stop at an explanation. If everything is finished and you checked it yourself, call goal_done.`);
 	});
 
 	function pause(ctx: Ctx, why: string) {

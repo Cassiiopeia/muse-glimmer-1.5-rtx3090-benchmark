@@ -34,7 +34,7 @@ export function loopGuard(pi: Api) {
 		checked = text.length;
 		if (!isLooping(text)) return;
 		cut = true;
-		ctx.ui.notify("loop-guard: 같은 말이 반복돼서 끊었습니다", "warning");
+		ctx.ui.notify("loop-guard: cut off, it kept repeating itself", "warning");
 		ctx.abort();
 	});
 
@@ -46,12 +46,12 @@ export function loopGuard(pi: Api) {
 		if (!cut) return;
 		cut = false;
 		if (retries >= MAX_RETRIES) {
-			ctx.ui.notify("loop-guard: 두 번 다시 시켰는데도 반복해서 멈췄습니다", "warning");
+			ctx.ui.notify("loop-guard: stopped, it still repeated itself after two retries", "warning");
 			return;
 		}
 		retries++;
 		pi.sendUserMessage(
-			"같은 문장을 반복해서 자동으로 끊었다. 그 분석은 거기서 끝내라. 지금까지의 결론을 한 줄로 적고, 확인이 안 된 것은 '미확인'으로 두고 다음 할 일을 도구로 실행해라.",
+			"You were cut off for repeating the same passage. End that analysis there. Write your conclusion so far in one line, mark what you could not check as not checked, and do the next step with a tool.",
 		);
 	});
 }

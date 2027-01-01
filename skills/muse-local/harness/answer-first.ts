@@ -37,7 +37,7 @@ export function answerFirst(pi: Api) {
 		// A refused edit is easily taken for a done one (seen 2027-01-02: "fixed", then built the old file), so edits always run
 		if (!owed.length || spoke || refusals >= MAX_REFUSALS || ["edit", "write"].includes(event.toolName)) return;
 		refusals++;
-		return { block: true, reason: `사용자가 말했는데 아직 글로 답하지 않았다: "${owed.join(" / ").slice(-300)}"\n이 도구는 실행되지 않았다. 먼저 한두 줄로 답을 쓰고, 같은 답 안에서 이 도구를 똑같이 다시 불러라.` };
+		return { block: true, reason: `The user said something and you have not answered in writing yet: "${owed.join(" / ").slice(-300)}"\nThis tool did NOT run. First write one or two lines of answer in the user's language, then call this same tool again in the same reply.` };
 	});
 	pi.on("session_start", async () => {
 		queued = [];

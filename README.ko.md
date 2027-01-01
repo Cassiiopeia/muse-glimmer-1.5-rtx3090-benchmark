@@ -183,9 +183,17 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 
 서버 설정값, 서브에이전트 수 제한, 피드백 주는 방법: **[docs/lead-and-workers.md](docs/lead-and-workers.md)** (영어)
 
-## 바로 가져다 쓰는 스킬
+## 한 줄로 설치하는 플러그인
 
-매일 쓰면서 Muse가 자주 틀린 것과 그걸 막는 방법을 [스킬 하나](skills/muse-local/SKILL.md)로 모았습니다. 폴더 `skills/muse-local`을 쓰는 도구의 스킬 폴더에 복사하면 됩니다.
+매일 쓰면서 Muse가 자주 틀린 것과 그걸 막는 방법을 [스킬 하나](skills/muse-local/SKILL.md)로 모았습니다. 명령 한 줄이면 스킬과 하네스가 같이 들어갑니다.
+
+```bash
+# Pi
+pi install git:github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark
+
+# omp
+omp plugin install github:Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark
+```
 
 | Muse가 하는 실수 | 막는 것 |
 |---|---|
@@ -195,7 +203,7 @@ Claude Opus 5.6 `low`가 일 네 개를 나눠 주고 결과를 검토했습니�
 | 일이 남았는데 멈춘다 | Pi에 `/goal`을 더한다 (omp에는 원래 있음) |
 | 안 됐는데 됐다고 한다 | 새 대화의 Muse가 다시 검토한다 |
 
-Pi와 omp에 넣기: `python skills/muse-local/harness/install.py`, 빼기: 끝에 `--remove`. Muse에게 하는 말은 한국어입니다. 결제, 로그인, 삭제는 사람이 확인하세요.
+빼기: `pi remove` 또는 `omp plugin uninstall muse-local`. 다른 도구에서는 폴더 `skills/muse-local`을 스킬 폴더에 복사하세요(하네스는 Pi와 omp에서만 돕니다). 플러그인은 영어로 되어 있고, 답은 쓰는 사람의 언어로 합니다. 결제, 로그인, 삭제는 사람이 확인하세요.
 
 ## omp와 Pi 중 뭘 쓰나요?
 

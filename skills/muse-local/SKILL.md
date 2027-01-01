@@ -1,6 +1,6 @@
 ---
 name: muse-local
-description: "Get good work out of a local Muse Glimmer 1.5 in pi, omp or as a worker under a paid model: pick settings, give orders it can finish, catch its usual mistakes, and install a small harness that stops them. Use when the user runs Muse or another local coding model and asks how to set it up, why it loops, stops, waits or says done when it is not, or wants a strong model to lead and the local one to write. 뮤즈 설정, 로컬 모델로 코딩, 뮤즈 하네스, 뮤즈가 자꾸 멈춰, 뮤즈 워커로 써."
+description: "Get good work out of a local Muse Glimmer 1.5 in pi, omp or as a worker under a paid model: pick settings, give orders it can finish, catch its usual mistakes, and install a small harness that stops them. Use when the user runs Muse or another local coding model and asks how to set it up, why it loops, stops, waits or says done when it is not, or wants a strong model to lead and the local one to write."
 ---
 
 # Muse on your own PC
@@ -40,7 +40,13 @@ Ask for the graphics card first. RTX 3090: INT4-Q4_K, 256K, turbo-win, 250W, thi
 | Photographs the whole desktop, kills its own server | `guard.ts` |
 | Measures yesterday's build, hides the real error, breaks another caller | A second look, see 5 |
 
-Install for pi and omp: `python harness/install.py`. Remove: the same with `--remove`. It works from the next conversation on. Its messages to the model are in Korean. They are habits, not a safe: payment, logins, deleting and releases stay with a person.
+Install, with this skill, from the next conversation on:
+
+- pi: `pi install git:github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark`
+- omp: `omp plugin install github:Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark`
+- From a local copy: `python harness/install.py`, remove with `--remove`. Use one way, not both.
+
+These are habits, not a safe: payment, logins, deleting and releases stay with a person.
 
 ## 5. A second look without paid tokens
 

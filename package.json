@@ -1,0 +1,19 @@
+{
+  "name": "muse-local",
+  "version": "0.1.0",
+  "description": "A skill and a small harness that stop the usual mistakes of Muse Glimmer 1.5 and other local coding models in pi and omp.",
+  "keywords": ["pi-package", "omp-plugin", "local-llm", "muse-glimmer"],
+  "homepage": "https://github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark",
+  "repository": { "type": "git", "url": "git+https://github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark.git" },
+  "files": ["skills/"],
+  "pi": {
+    "extensions": ["./skills/muse-local/harness/pi.ts"],
+    "skills": ["./skills"]
+  },
+  "omp": {
+    "extensions": ["./skills/muse-local/harness/omp.ts"],
+    "skills": ["./skills"]
+  },
+  "peerDependencies": { "typebox": "*" },
+  "peerDependenciesMeta": { "typebox": { "optional": true } }
+}

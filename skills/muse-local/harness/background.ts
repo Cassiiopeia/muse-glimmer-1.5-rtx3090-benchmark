@@ -8,7 +8,7 @@ import type { Api, Options } from "./types";
 
 const BASH_LIMIT = 60; // seconds a command may hold the conversation
 const SLEEP_LIMIT = 15; // seconds
-const USE_BACKGROUND = "background 도구로 돌려라. 끝나면 저절로 알려 주므로 기다리거나 다시 확인하지 말고 다른 일을 해라.";
+const USE_BACKGROUND = "the `background` tool. You are told when it ends, so do not wait or poll: do something else.";
 
 /** Jobs still running; goal.ts waits for them instead of pushing on. */
 export const jobs = new Map<number, string>();
@@ -25,12 +25,12 @@ export function sleeps(command: string): number {
 export function background(pi: Api, { Type }: Options) {
 	pi.on("tool_call", async (event: any) => {
 		if (event.toolName !== "bash") return;
-		if (sleeps(event.input.command) > SLEEP_LIMIT) return { block: true, reason: `${SLEEP_LIMIT}초 넘게 기다리는 명령은 대화를 멈추게 한다. 기다릴 일이 있으면 ${USE_BACKGROUND}` };
+		if (sleeps(event.input.command) > SLEEP_LIMIT) return { block: true, reason: `A command that waits longer than ${SLEEP_LIMIT} seconds blocks the conversation. To wait for something, use ${USE_BACKGROUND}` };
 		event.input.timeout = Math.min(event.input.timeout || BASH_LIMIT, BASH_LIMIT);
 	});
 	pi.on("tool_result", async (event: any) => {
 		const said = event.content.map((c: any) => (c.type === "text" ? c.text : "")).join("");
-		if (event.toolName === "bash" && event.isError && /timed out/i.test(said)) return { content: [...event.content, { type: "text", text: `${BASH_LIMIT}초를 넘겨 끊었다. 오래 걸리는 것은 ${USE_BACKGROUND}` }] };
+		if (event.toolName === "bash" && event.isError && /timed out/i.test(said)) return { content: [...event.content, { type: "text", text: `Cut off after ${BASH_LIMIT} seconds. For anything long, use ${USE_BACKGROUND}` }] };
 	});
 
 	// Jobs that end while the agent is busy become one message: ten separate ones cost ten turns (seen 2027-01-02)
@@ -38,7 +38,7 @@ export function background(pi: Api, { Type }: Options) {
 	let unread = false;
 	const tell = (ctx: any) => {
 		if (unread || !ended.length) return;
-		const text = `${ended.splice(0).join("\n\n")}\n\n이 결과를 보고 하던 일을 이어서 해라.`;
+		const text = `${ended.splice(0).join("\n\n")}\n\nLook at this result and go on with what you were doing.`;
 		unread = true;
 		try {
 			pi.sendUserMessage(text, ctx.isIdle() ? undefined : { deliverAs: "followUp" });
@@ -89,14 +89,14 @@ export function background(pi: Api, { Type }: Options) {
 				jobs.delete(id);
 				out.end(() => {
 					const tail = readFileSync(log, "utf8").trim().split(/\r?\n/).slice(-15).join("\n").slice(-1500);
-					ended.push(`[background] ${params.name} 끝남: ${late ? "시간이 넘어 끊음" : how}, ${Date.now() - began}ms. 로그: ${log}\n${tail}`);
+					ended.push(`[background] ${params.name} ended: ${late ? "stopped at its time limit" : how}, ${Date.now() - began}ms. Log: ${log}\n${tail}`);
 					tell(ctx);
 				});
 			};
 			// "exit", not "close": a started program that keeps the pipe open must not hold this back
 			child.on("exit", (code) => setTimeout(() => end(`exit ${code}`), 200));
 			child.on("error", (error) => end(error.message));
-			return { content: [{ type: "text", text: `${params.name} 을 뒤에서 돌리기 시작했다. 끝나면 알려 준다. 로그: ${log}. 기다리지 말고 다른 일을 해라. 할 일이 없으면 지금까지 한 것을 적고 차례를 끝내라.` }], details: {} };
+			return { content: [{ type: "text", text: `${params.name} is running in the background. You are told when it ends. Log: ${log}. Do not wait: do something else. If nothing is left, write what you have done so far and end your turn.` }], details: {} };
 		},
 	});
 	pi.on("session_shutdown", async () => {

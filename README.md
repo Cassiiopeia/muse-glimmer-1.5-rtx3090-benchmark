@@ -183,9 +183,17 @@ Two at once were only 14% faster, because they share one card. The review paid o
 
 Server settings, limits for sub-agents and how to give feedback: **[docs/lead-and-workers.md](docs/lead-and-workers.md)**
 
-## A skill you can copy
+## A plugin you can install
 
-What Muse got wrong in daily use and what stops it, in [one skill](skills/muse-local/SKILL.md). Copy the folder `skills/muse-local` into the skills folder of your tool.
+What Muse got wrong in daily use and what stops it, in [one skill](skills/muse-local/SKILL.md). One command adds the skill and the harness:
+
+```bash
+# Pi
+pi install git:github.com/Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark
+
+# omp
+omp plugin install github:Cassiiopeia/muse-glimmer-1.5-rtx3090-benchmark
+```
 
 | What Muse does wrong | What stops it |
 |---|---|
@@ -195,7 +203,7 @@ What Muse got wrong in daily use and what stops it, in [one skill](skills/muse-l
 | Stops before the job is finished | Adds `/goal` to Pi (omp has its own) |
 | Says done when it is not | A fresh Muse conversation reviews it |
 
-Add it to Pi and omp: `python skills/muse-local/harness/install.py`, remove it: add `--remove`. Its messages to Muse are in Korean. Payments, logins and deleting stay with a person.
+Remove it: `pi remove` or `omp plugin uninstall muse-local`. Other tools: copy the folder `skills/muse-local` into their skills folder (the harness runs only in Pi and omp). Payments, logins and deleting stay with a person.
 
 ## omp or Pi?
 
